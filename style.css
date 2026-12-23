@@ -581,3 +581,58 @@ footer p {
     color: #FFE3B0;
     font-weight: 700;
 }
+
+
+/* MAIN INVITATION FAMILY DETAILS */
+
+.person-details {
+    margin: 24px auto;
+    text-align: center;
+}
+
+.person-details h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(38px, 5vw, 52px);
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.person-details p {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    line-height: 1.9;
+    font-weight: 400;
+}
+
+.with-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-style: italic;
+    margin: 14px 0;
+}
+
+/* MAIN FUNCTION DETAILS */
+
+.main-function {
+    margin: 25px auto;
+    text-align: center;
+}
+
+.main-function h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 25px;
+    font-weight: 600;
+}
+
+.function-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 21px;
+    font-style: italic;
+    margin: 5px 0;
+}
+
+.main-function .venue {
+    font-size: 12px;
+    letter-spacing: 1px;
+    line-height: 1.8;
+}
