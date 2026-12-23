@@ -1,0 +1,583 @@
+
+/* GENERAL SETTINGS */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #faf8f4;
+    color: #514438;
+    font-family: 'Montserrat', sans-serif;
+}
+
+:root {
+    --ivory: #faf8f4;
+    --gold: #b69a70;
+    --dark: #514438;
+    --light-gold: #e5d8c4;
+
+    /* NEW WEDDING COLOURS */
+    --warm-ivory: #FFF8E7;
+    --champagne-gold: #F5DDAA;
+    --antique-gold: #D4AF76;
+    --white: #FFFFFF;
+}
+
+
+/* NAVIGATION */
+
+.navbar {
+    height: 85px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 8%;
+    background: var(--ivory);
+}
+
+.logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    color: var(--dark);
+    text-decoration: none;
+}
+
+.logo span,
+footer span {
+    color: var(--gold);
+}
+
+nav {
+    display: flex;
+    gap: 35px;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--dark);
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.nav-button {
+    text-decoration: none;
+    border: 1px solid var(--gold);
+    padding: 12px 24px;
+    color: var(--dark);
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+
+/* DASHBOARD - COUPLE BACKGROUND */
+
+.hero {
+    position: relative;
+    min-height: 750px;
+    padding: 90px 20px 50px;
+    text-align: center;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    background-image:
+        linear-gradient(
+            rgba(250, 248, 244, 0.18),
+            rgba(250, 248, 244, 0.28)
+        ),
+        url("./couple.jpg");
+
+    background-size: cover;
+    background-position: center 20%;
+    background-repeat: no-repeat;
+}
+
+.hero-content,
+.countdown-container {
+    position: relative;
+    z-index: 2;
+}
+
+.hero-content {
+    max-width: 850px;
+}
+
+
+/* ARABIC BISMILLAH */
+
+.arabic {
+    font-size: 27px;
+    margin-bottom: 35px;
+    color: var(--warm-ivory);
+    font-weight: 700;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.65);
+}
+
+
+/* RELIGIOUS INTRODUCTION */
+
+.eyebrow {
+    font-size: 20px;
+    letter-spacing: 3px;
+    line-height: 1.6;
+    color: var(--champagne-gold);
+    font-weight: 700;
+    margin-bottom: 20px;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.75);
+}
+
+
+/* COUPLE NAMES */
+
+.hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(55px, 9vw, 100px);
+    font-weight: 600;
+    margin: 15px 0;
+    color: var(--warm-ivory);
+    text-shadow: 0 3px 7px rgba(0, 0, 0, 0.65);
+}
+
+.hero h1 span {
+    color: var(--antique-gold);
+    font-style: italic;
+}
+
+
+/* GOLD DIVIDER */
+
+.gold-line {
+    width: 75px;
+    height: 1px;
+    background: var(--antique-gold);
+    margin: 25px auto;
+}
+
+
+/* INVITATION TEXT */
+
+.invitation-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 25px;
+    line-height: 1.6;
+    color: var(--white);
+    font-weight: 600;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.75);
+}
+
+
+/* WEDDING DATE */
+
+.hero h2 {
+    margin-top: 35px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    color: var(--champagne-gold);
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.75);
+}
+
+
+/* VENUE */
+
+.venue {
+    margin-top: 12px;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--white);
+    font-weight: 700;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.75);
+}
+
+
+/* BUTTONS */
+
+.primary-button {
+    display: inline-block;
+    background: var(--gold);
+    color: white;
+    border: none;
+    padding: 16px 30px;
+    margin-top: 35px;
+    text-decoration: none;
+    font-size: 10px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.primary-button:hover {
+    background: var(--dark);
+}
+
+
+/* COUNTDOWN */
+
+.countdown-container {
+    margin-top: 70px;
+}
+
+.countdown-container > p {
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-bottom: 25px;
+    color: var(--warm-ivory);
+    font-weight: 700;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.75);
+}
+
+.countdown {
+    display: flex;
+    justify-content: center;
+    gap: 35px;
+}
+
+.countdown div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.countdown span {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 35px;
+    color: var(--warm-ivory);
+    font-weight: 600;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.75);
+}
+
+.countdown small {
+    font-size: 10px;
+    color: var(--champagne-gold);
+    font-weight: 700;
+}
+
+
+/* GENERAL SECTIONS */
+
+.section-padding {
+    padding: 100px 10%;
+    text-align: center;
+}
+
+.section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 55px;
+    font-weight: 400;
+}
+
+.section-description {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 23px;
+    max-width: 550px;
+    margin: 0 auto 50px;
+    line-height: 1.6;
+}
+
+
+/* EVENTS */
+
+.events {
+    background: #f0ebe3;
+}
+
+.event-list {
+    max-width: 750px;
+    margin: auto;
+    text-align: left;
+}
+
+.event-item {
+    display: flex;
+    gap: 35px;
+    align-items: flex-start;
+    padding: 35px 15px;
+    border-bottom: 1px solid var(--light-gold);
+}
+
+.event-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 35px;
+    color: var(--gold);
+}
+
+.event-item h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.event-item p {
+    font-size: 13px;
+    line-height: 2;
+}
+
+.event-item a {
+    color: #b08d57;
+    text-decoration: underline;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.event-item a:hover {
+    color: #8c6b3f;
+}
+
+
+/* RSVP */
+
+.rsvp form {
+    max-width: 500px;
+    margin: auto;
+    text-align: left;
+}
+
+.rsvp label {
+    display: block;
+    font-size: 12px;
+    margin: 22px 0 10px;
+}
+
+.rsvp input,
+.rsvp select,
+.rsvp textarea {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid var(--light-gold);
+    background: transparent;
+    font-family: inherit;
+    font-size: 13px;
+    color: var(--dark);
+    outline: none;
+}
+
+.rsvp textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.rsvp button {
+    width: 100%;
+}
+
+#responseMessage {
+    margin-top: 20px;
+    font-size: 13px;
+}
+
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    background: #eee7dd;
+    padding: 55px 20px;
+}
+
+footer h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 42px;
+    font-weight: 400;
+    margin-bottom: 15px;
+}
+
+footer p {
+    font-size: 12px;
+    line-height: 2;
+}
+
+.footer-date {
+    margin-top: 15px;
+    letter-spacing: 3px;
+}
+
+.copyright {
+    margin-top: 35px;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 700px) {
+
+    .navbar {
+        padding: 15px 5%;
+        height: auto;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    nav {
+        gap: 15px;
+    }
+
+    nav a {
+        font-size: 10px;
+        letter-spacing: 1px;
+    }
+
+    .nav-button {
+        display: none;
+    }
+
+    .hero {
+        min-height: 680px;
+        padding: 70px 15px 40px;
+        background-position: center 30%;
+    }
+
+    .hero-content {
+        max-width: 100%;
+    }
+
+    .arabic {
+        font-size: 23px;
+        margin-bottom: 25px;
+    }
+
+    .eyebrow {
+        font-size: 13px;
+        letter-spacing: 2px;
+    }
+
+    .hero h1 {
+        font-size: clamp(48px, 11vw, 70px);
+    }
+
+    .invitation-text {
+        font-size: 20px;
+    }
+
+    .hero h2 {
+        font-size: 27px;
+    }
+
+    .venue {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+    .countdown-container {
+        margin-top: 50px;
+    }
+
+    .countdown {
+        gap: 20px;
+    }
+
+    .countdown span {
+        font-size: 28px;
+    }
+
+    .section-padding {
+        padding: 75px 7%;
+    }
+
+    .section-title {
+        font-size: 43px;
+    }
+
+    .event-item {
+        gap: 20px;
+    }
+}
+
+
+/* IMPROVED TEXT VISIBILITY */
+
+/* Slightly darker photo overlay */
+.hero {
+    background-image:
+        linear-gradient(
+            rgba(20, 25, 18, 0.22),
+            rgba(20, 25, 18, 0.30)
+        ),
+        url("./couple.jpg");
+}
+
+/* Bismillah */
+.arabic {
+    color: #FFF8E7;
+    font-weight: 700;
+    text-shadow: 2px 2px 6px #182018,
+                 0 0 10px rgba(0, 0, 0, 0.7);
+}
+
+/* Religious introduction */
+.eyebrow {
+    color: #FFE3B0;
+    font-weight: 700;
+    text-shadow: 2px 2px 6px #182018,
+                 0 0 10px rgba(0, 0, 0, 0.8);
+}
+
+/* Couple names */
+.hero h1 {
+    color: #FFF8E7;
+    font-weight: 700;
+    text-shadow: 2px 3px 7px rgba(0, 0, 0, 0.75);
+}
+
+.hero h1 span {
+    color: #D4AF76;
+}
+
+/* Invitation sentence */
+.invitation-text {
+    color: #FFFFFF;
+    font-weight: 700;
+    text-shadow: 2px 2px 6px #182018,
+                 0 0 10px rgba(0, 0, 0, 0.85);
+}
+
+/* Wedding date */
+.hero h2 {
+    color: #FFE3B0;
+    font-weight: 700;
+    text-shadow: 2px 2px 6px #182018,
+                 0 0 10px rgba(0, 0, 0, 0.8);
+}
+
+/* Venue */
+.venue {
+    color: #FFFFFF;
+    font-weight: 700;
+    text-shadow: 2px 2px 6px #182018,
+                 0 0 10px rgba(0, 0, 0, 0.85);
+}
+
+/* Countdown background */
+.countdown-container {
+    background: rgba(25, 30, 24, 0.48);
+    padding: 18px 30px;
+    border-radius: 8px;
+}
+
+/* Countdown heading */
+.countdown-container > p {
+    color: #FFF8E7;
+    font-weight: 700;
+    text-shadow: none;
+}
+
+/* Countdown numbers */
+.countdown span {
+    color: #FFFFFF;
+    font-weight: 700;
+    text-shadow: none;
+}
+
+/* Countdown labels */
+.countdown small {
+    color: #FFE3B0;
+    font-weight: 700;
+}
