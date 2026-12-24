@@ -1674,3 +1674,27 @@ footer p {
         padding: 0 12px;
     }
 }
+/* KEEP CONSTELLATION CONTENT HIDDEN UNTIL TOUCH */
+
+#constellation-intro:not(.started) .constellation-content {
+    opacity: 0 !important;
+    visibility: hidden !important;
+}
+
+#constellation-intro.started .constellation-content {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transition: opacity 1s ease;
+}
+
+/* KEEP TOUCH MESSAGE VISIBLE UNTIL TOUCH */
+
+#star-touch-message {
+    opacity: 1;
+    visibility: visible;
+}
+
+#star-touch-message.message-hidden {
+    opacity: 0;
+    visibility: hidden;
+}
