@@ -1583,3 +1583,24 @@ footer p {
     }
 
 }
+
+/* MUSIC BUTTON - MOBILE VISIBILITY */
+.music-btn {
+    display: block !important;
+    position: fixed !important;
+    bottom: 20px !important;
+    right: 15px !important;
+    z-index: 100000 !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+}
+
+@media (max-width: 768px) {
+    .music-btn {
+        bottom: 15px !important;
+        right: 12px !important;
+        padding: 9px 15px !important;
+        font-size: 12px !important;
+    }
+}
