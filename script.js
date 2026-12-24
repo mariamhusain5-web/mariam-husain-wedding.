@@ -46,10 +46,15 @@ function updateCountdown() {
         (difference % (1000 * 60)) / 1000
     );
 
-    document.getElementById("days").textContent = days;
-    document.getElementById("hours").textContent = hours;
-    document.getElementById("minutes").textContent = minutes;
-    document.getElementById("seconds").textContent = seconds;
+    const daysElement = document.getElementById("days");
+    const hoursElement = document.getElementById("hours");
+    const minutesElement = document.getElementById("minutes");
+    const secondsElement = document.getElementById("seconds");
+
+    if (daysElement) daysElement.textContent = days;
+    if (hoursElement) hoursElement.textContent = hours;
+    if (minutesElement) minutesElement.textContent = minutes;
+    if (secondsElement) secondsElement.textContent = seconds;
 }
 
 updateCountdown();
@@ -95,16 +100,22 @@ if (rsvpForm) {
 
         if (!guestData.name || !guestData.attendance) {
 
-            responseMessage.textContent =
-                "Please complete all required fields.";
+            if (responseMessage) {
+                responseMessage.textContent =
+                    "Please complete all required fields.";
+            }
 
             return;
         }
 
-        submitButton.disabled = true;
-        submitButton.textContent = "SUBMITTING...";
+        if (submitButton) {
+            submitButton.disabled = true;
+            submitButton.textContent = "SUBMITTING...";
+        }
 
-        responseMessage.textContent = "";
+        if (responseMessage) {
+            responseMessage.textContent = "";
+        }
 
         try {
 
@@ -122,9 +133,11 @@ if (rsvpForm) {
 
             });
 
-            responseMessage.textContent =
-                "Thank you, " + guestData.name +
-                "! Your response has been sent. Please contact us if you need to confirm your RSVP.";
+            if (responseMessage) {
+                responseMessage.textContent =
+                    "Thank you, " + guestData.name +
+                    "! Your response has been sent. Please contact us if you need to confirm your RSVP.";
+            }
 
             rsvpForm.reset();
 
@@ -132,8 +145,10 @@ if (rsvpForm) {
 
         catch (error) {
 
-            responseMessage.textContent =
-                "Unable to send your response. Please try again.";
+            if (responseMessage) {
+                responseMessage.textContent =
+                    "Unable to send your response. Please try again.";
+            }
 
             console.error("RSVP submission error:", error);
 
@@ -141,8 +156,10 @@ if (rsvpForm) {
 
         finally {
 
-            submitButton.disabled = false;
-            submitButton.textContent = "SUBMIT RSVP";
+            if (submitButton) {
+                submitButton.disabled = false;
+                submitButton.textContent = "SUBMIT RSVP";
+            }
 
         }
 
@@ -441,20 +458,12 @@ async function loadWeddingWeather() {
 // 5. AUTOMATIC WEATHER REFRESH
 // ==========================================
 
-// Load weather when the website opens.
-
 loadWeddingWeather();
-
-
-// Refresh weather and clothing advice every 30 minutes.
 
 setInterval(
     loadWeddingWeather,
     30 * 60 * 1000
 );
-
-
-// Refresh when visitors return to the website tab.
 
 document.addEventListener("visibilitychange", function() {
 
@@ -464,9 +473,10 @@ document.addEventListener("visibilitychange", function() {
 
 });
 
-/* =========================================
-   6. MARIAM & HUSAIN CONSTELLATION
-========================================= */
+
+// ==========================================
+// 6. MARIAM & HUSAIN CONSTELLATION
+// ==========================================
 
 (function () {
 
@@ -510,9 +520,7 @@ document.addEventListener("visibilitychange", function() {
         document.body.style.overflow = "hidden";
 
 
-        /* =================================
-           CANVAS RESIZE
-        ================================= */
+        // CANVAS RESIZE
 
         function resizeCanvas() {
 
@@ -538,9 +546,7 @@ document.addEventListener("visibilitychange", function() {
         }
 
 
-        /* =================================
-           BACKGROUND STARS
-        ================================= */
+        // BACKGROUND STARS
 
         function createStars() {
 
@@ -573,9 +579,7 @@ document.addEventListener("visibilitychange", function() {
         }
 
 
-        /* =================================
-           MILKY WAY EFFECT
-        ================================= */
+        // MILKY WAY EFFECT
 
         function drawMilkyWay() {
 
@@ -611,9 +615,7 @@ document.addEventListener("visibilitychange", function() {
         }
 
 
-        /* =================================
-           SHOOTING STARS
-        ================================= */
+        // SHOOTING STARS
 
         function createShootingStar() {
 
@@ -688,7 +690,7 @@ document.addEventListener("visibilitychange", function() {
                     ctx.shadowBlur = 0;
 
 
-                    /* Shooting star head */
+                    // Shooting star head
 
                     ctx.beginPath();
 
@@ -705,7 +707,7 @@ document.addEventListener("visibilitychange", function() {
                     ctx.fill();
 
 
-                    /* Movement */
+                    // Movement
 
                     star.x +=
                         Math.cos(star.angle) *
@@ -737,9 +739,7 @@ document.addEventListener("visibilitychange", function() {
         }
 
 
-        /* =================================
-           TWO MAIN CONSTELLATION STARS
-        ================================= */
+        // TWO MAIN CONSTELLATION STARS
 
         function getConstellationPoints() {
 
@@ -760,9 +760,7 @@ document.addEventListener("visibilitychange", function() {
         }
 
 
-        /* =================================
-           GLOWING STAR DRAWING
-        ================================= */
+        // GLOWING STAR DRAWING
 
         function drawMainStar(
             x,
@@ -831,9 +829,7 @@ document.addEventListener("visibilitychange", function() {
         }
 
 
-        /* =================================
-           MAIN ANIMATION
-        ================================= */
+        // MAIN ANIMATION
 
         function animate(now) {
 
@@ -846,12 +842,12 @@ document.addEventListener("visibilitychange", function() {
             const elapsed = now - startTime;
 
 
-            /* Milky Way */
+            // Milky Way
 
             drawMilkyWay();
 
 
-            /* Background twinkling stars */
+            // Background twinkling stars
 
             stars.forEach(function (star) {
 
@@ -880,7 +876,7 @@ document.addEventListener("visibilitychange", function() {
             });
 
 
-            /* Shooting stars appear occasionally */
+            // Shooting stars appear occasionally
 
             if (
                 now - lastShootingStar > 1800 &&
@@ -901,7 +897,7 @@ document.addEventListener("visibilitychange", function() {
                 getConstellationPoints();
 
 
-            /* Two special stars appear */
+            // Two special stars appear
 
             if (elapsed > 1200) {
 
@@ -931,7 +927,7 @@ document.addEventListener("visibilitychange", function() {
             }
 
 
-            /* Golden connecting constellation line */
+            // Golden connecting constellation line
 
             if (elapsed > 2500) {
 
@@ -981,9 +977,7 @@ document.addEventListener("visibilitychange", function() {
         }
 
 
-        /* =================================
-           ENTER WEDDING INVITATION
-        ================================= */
+        // ENTER WEDDING INVITATION
 
         function enterInvitation() {
 
@@ -1021,7 +1015,7 @@ document.addEventListener("visibilitychange", function() {
         );
 
 
-        /* Start animation */
+        // Start animation
 
         window.addEventListener(
             "resize",
@@ -1036,7 +1030,7 @@ document.addEventListener("visibilitychange", function() {
     }
 
 
-    /* Wait until HTML is ready */
+    // Wait until HTML is ready
 
     if (
         document.readyState === "loading"
@@ -1054,6 +1048,8 @@ document.addEventListener("visibilitychange", function() {
     }
 
 })();
+
+
 // ==========================================
 // 7. AUTOMATIC WEDDING BACKGROUND MUSIC
 // ==========================================
@@ -1064,58 +1060,132 @@ const musicToggle = document.getElementById("musicToggle");
 if (music) {
 
     music.volume = 0.35;
+    music.loop = true;
 
-    // Attempt autoplay as soon as website opens
-    music.play().then(() => {
+
+    // UPDATE MUSIC BUTTON
+
+    function updateMusicButton() {
 
         if (musicToggle) {
-            musicToggle.innerHTML = "♫ Pause Music";
+
+            musicToggle.textContent =
+                music.paused
+                    ? "♫ Play Music"
+                    : "♫ Pause Music";
+
         }
 
-    }).catch(() => {
+    }
 
-        // If autoplay is blocked, start on first interaction
-        function startMusic() {
 
-            music.play().then(() => {
+    // PLAY MUSIC SAFELY
 
-                if (musicToggle) {
-                    musicToggle.innerHTML = "♫ Pause Music";
-                }
+    function playWeddingMusic() {
 
-            }).catch(error => {
-                console.log("Music playback unavailable:", error);
+        music.play()
+            .then(function() {
+
+                updateMusicButton();
+
+            })
+            .catch(function(error) {
+
+                console.log(
+                    "Music playback unavailable:",
+                    error
+                );
+
+                updateMusicButton();
+
             });
 
-            document.removeEventListener("click", startMusic);
-            document.removeEventListener("touchstart", startMusic);
+    }
 
+
+    // ATTEMPT AUTOPLAY WHEN WEBSITE OPENS
+
+    playWeddingMusic();
+
+
+    // FALLBACK IF BROWSER BLOCKS AUTOPLAY
+
+    function firstInteraction(event) {
+
+        // Let the music button handle its own click.
+        if (
+            event.target.closest &&
+            event.target.closest("#musicToggle")
+        ) {
+            return;
         }
-
-        document.addEventListener("click", startMusic);
-        document.addEventListener("touchstart", startMusic);
-
-    });
-
-}
-
-// Music pause/play button
-if (music && musicToggle) {
-
-    musicToggle.addEventListener("click", function () {
 
         if (music.paused) {
-
-            music.play();
-            musicToggle.innerHTML = "♫ Pause Music";
-
-        } else {
-
-            music.pause();
-            musicToggle.innerHTML = "♫ Play Music";
-
+            playWeddingMusic();
         }
 
-    });
+        document.removeEventListener(
+            "pointerdown",
+            firstInteraction
+        );
+
+        document.removeEventListener(
+            "keydown",
+            firstInteraction
+        );
+
+    }
+
+
+    document.addEventListener(
+        "pointerdown",
+        firstInteraction
+    );
+
+    document.addEventListener(
+        "keydown",
+        firstInteraction
+    );
+
+
+    // PLAY / PAUSE BUTTON
+
+    if (musicToggle) {
+
+        musicToggle.addEventListener(
+            "click",
+            function(event) {
+
+                event.stopPropagation();
+
+                if (music.paused) {
+
+                    playWeddingMusic();
+
+                } else {
+
+                    music.pause();
+
+                    updateMusicButton();
+
+                }
+
+            }
+        );
+
+    }
+
+
+    // KEEP BUTTON TEXT IN SYNC
+
+    music.addEventListener(
+        "play",
+        updateMusicButton
+    );
+
+    music.addEventListener(
+        "pause",
+        updateMusicButton
+    );
 
 }
