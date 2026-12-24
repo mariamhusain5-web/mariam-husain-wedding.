@@ -748,3 +748,37 @@ footer p {
     opacity: 1 !important;
     text-shadow: 0 2px 5px rgba(0, 0, 0, 0.8) !important;
 }
+
+
+/* MAIN FUNCTION DETAILS - IMPROVED VISIBILITY */
+
+.hero-content .main-function {
+    background: rgba(20, 15, 12, 0.58);
+    padding: 18px 22px;
+    margin: 20px auto;
+    max-width: 550px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.18);
+}
+
+/* Dates and timings */
+.hero-content .main-function h2 {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.7);
+}
+
+/* Function names */
+.hero-content .main-function .function-title {
+    color: #f3d9a5 !important;
+    -webkit-text-fill-color: #f3d9a5 !important;
+}
+
+/* Venue names */
+.hero-content .main-function .venue {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    font-weight: 600;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.8);
+}
