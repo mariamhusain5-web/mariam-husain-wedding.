@@ -1079,12 +1079,23 @@ document.addEventListener("visibilitychange", function() {
         // FIRST TOUCH / CLICK / TAP
         // ======================================
 
-        intro.addEventListener(
-            "pointerdown",
-            beginCelebration,
-            { once: true }
-        );
+      // ======================================
+// FIRST TOUCH / CLICK / TAP - DESKTOP + MOBILE
+// ======================================
 
+intro.addEventListener("pointerdown", function(event) {
+    if (event.button !== 0 && event.pointerType === "mouse") {
+        return;
+    }
+
+    beginCelebration(event);
+});
+
+intro.addEventListener("click", function(event) {
+    if (!celebrationStarted) {
+        beginCelebration(event);
+    }
+});
 
         // ======================================
         // START ANIMATION
