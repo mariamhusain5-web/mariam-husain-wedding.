@@ -755,13 +755,13 @@ footer p {
 
 /* THEKEDAR & KOTWALA FAMILIES - EMPHASIS */
 
+
 .family-invitation {
+    color: #000000 !important;
     font-size: 21px !important;
     font-weight: 800 !important;
     letter-spacing: 3px;
-    color: #FFFFFF !important;
-    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
-    margin: 20px 0 28px;
+    text-shadow: none !important;
 }
 
 @media (max-width: 700px) {
@@ -770,3 +770,4 @@ footer p {
         letter-spacing: 2px;
     }
 }
+
