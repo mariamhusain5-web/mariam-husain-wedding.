@@ -656,3 +656,37 @@ footer p {
         font-size: 12px;
     }
 }
+
+
+/* FINAL FIX - SHOW PHOTO BEHIND INVITATION */
+
+.hero-content {
+    background: rgba(250, 248, 244, 0.12) !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* Keep all invitation text dark and readable */
+
+.hero-content .arabic,
+.hero-content .eyebrow,
+.hero-content .invitation-text,
+.hero-content h1,
+.hero-content h2,
+.hero-content .person-details p,
+.hero-content .with-text,
+.hero-content .function-title,
+.hero-content .venue {
+    color: #35291F !important;
+    text-shadow: 0 1px 3px rgba(255, 255, 255, 0.45);
+}
+
+/* Keep gold accents */
+
+.hero-content .gold-line {
+    background: #A78345;
+}
+
+.hero-content .with-text {
+    color: #967342 !important;
+}
