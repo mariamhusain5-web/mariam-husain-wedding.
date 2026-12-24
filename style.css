@@ -78,7 +78,7 @@ nav a {
 
 
 /* =====================================
-   HERO / INVITATION BACKGROUND
+   HERO SECTION AND BACKGROUND IMAGE
 ===================================== */
 
 .hero {
@@ -92,16 +92,36 @@ nav a {
     align-items: center;
     justify-content: center;
 
+    background-image: none !important;
+    background-size: cover;
+    background-position: center 20%;
+    background-repeat: no-repeat;
+
+    overflow: hidden;
+    isolation: isolate;
+}
+
+/* Blurred background photograph */
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: -8px;
+    z-index: -1;
+
     background-image:
         linear-gradient(
-            rgba(250, 248, 244, 0.12),
-            rgba(250, 248, 244, 0.18)
+            rgba(20, 20, 20, 0.18),
+            rgba(20, 20, 20, 0.22)
         ),
         url("./couple.jpg");
 
     background-size: cover;
     background-position: center 20%;
     background-repeat: no-repeat;
+
+    filter: blur(3px);
+    transform: scale(1.02);
 }
 
 .hero-content,
@@ -115,24 +135,28 @@ nav a {
     width: 100%;
     padding: 35px 30px;
 
-    /* Photograph remains visible behind the invitation */
-    background: rgba(250, 248, 244, 0.42);
+    background: rgba(250, 248, 244, 0.12);
 
-    border: 1px solid rgba(167, 131, 69, 0.35);
-    box-shadow: 0 8px 30px rgba(53, 41, 31, 0.08);
+    border: none;
+    box-shadow: none;
 }
 
 
 /* =====================================
-   ARABIC BISMILLAH
+   BISMILLAH
 ===================================== */
 
-.arabic {
-    font-size: 27px;
+.hero-content .arabic {
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+    font-size: 36px;
+    font-weight: 800;
+
+    text-shadow:
+        0 2px 5px rgba(0, 0, 0, 0.9),
+        0 0 12px rgba(0, 0, 0, 0.55);
+
     margin-bottom: 30px;
-    color: var(--heading);
-    font-weight: 700;
-    text-shadow: none;
 }
 
 
@@ -140,14 +164,17 @@ nav a {
    RELIGIOUS INTRODUCTION
 ===================================== */
 
-.eyebrow {
+.hero-content .eyebrow {
     font-size: 15px;
     letter-spacing: 2px;
     line-height: 1.8;
-    color: var(--gold);
     font-weight: 700;
+
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
     margin-bottom: 20px;
-    text-shadow: none;
 }
 
 
@@ -156,12 +183,42 @@ nav a {
 ===================================== */
 
 .family-invitation {
-    font-family: 'Montserrat', sans-serif;
-    font-size: 15px;
+    display: inline-block;
+
+    background: rgba(255, 255, 255, 0.88);
+
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+
+    font-size: 21px;
+    font-weight: 900;
     letter-spacing: 3px;
-    font-weight: 700;
-    color: var(--gold);
-    margin: 15px 0 25px;
+
+    padding: 12px 24px;
+    margin: 20px 0 28px;
+
+    border: 1px solid #FFFFFF;
+    border-radius: 3px;
+
+    text-shadow: none !important;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+}
+
+
+/* =====================================
+   INVITATION TEXT
+===================================== */
+
+.invitation-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 25px;
+    line-height: 1.6;
+    font-weight: 600;
+
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.7);
 }
 
 
@@ -173,16 +230,30 @@ nav a {
 .couple-names h1 {
     font-family: 'Cormorant Garamond', serif;
     font-size: clamp(55px, 8vw, 85px);
-    font-weight: 600;
+    font-weight: 700;
     margin: 15px 0;
-    color: var(--heading);
-    text-shadow: none;
+
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+
+    text-shadow: none !important;
 }
 
-.hero h1 span,
-.couple-names h1 span {
-    color: var(--antique-gold);
+/* Ampersand remains white */
+
+.hero-content .ampersand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 58px;
     font-style: italic;
+    font-weight: 700;
+    margin: 12px 0;
+
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+
+    text-shadow:
+        0 2px 6px rgba(0, 0, 0, 0.9),
+        0 0 12px rgba(0, 0, 0, 0.55);
 }
 
 
@@ -199,27 +270,12 @@ nav a {
 
 
 /* =====================================
-   INVITATION TEXT
-===================================== */
-
-.invitation-text {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 25px;
-    line-height: 1.6;
-    color: var(--dark);
-    font-weight: 600;
-    text-shadow: none;
-}
-
-
-/* =====================================
    BRIDE AND GROOM DETAILS
 ===================================== */
 
 .person-details {
     margin: 18px auto;
     text-align: center;
-    color: var(--dark);
 }
 
 .person-details h1 {
@@ -227,7 +283,8 @@ nav a {
     font-size: clamp(38px, 5vw, 52px);
     font-weight: 600;
     margin-bottom: 8px;
-    color: var(--heading);
+
+    color: #000000 !important;
 }
 
 .person-details p {
@@ -235,15 +292,11 @@ nav a {
     font-size: 13px;
     line-height: 1.9;
     font-weight: 500;
-    color: var(--dark);
-}
 
-.with-text {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 22px;
-    font-style: italic;
-    margin: 18px 0;
-    color: var(--gold);
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.7);
 }
 
 
@@ -254,44 +307,45 @@ nav a {
 .main-function {
     margin: 28px auto;
     text-align: center;
-    color: var(--dark);
 }
 
 .main-function h2 {
     font-family: 'Cormorant Garamond', serif;
     font-size: 32px;
-    font-weight: 700;
+    font-weight: 800;
     letter-spacing: 3px;
-    color: var(--heading);
+
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+
+    text-shadow: none !important;
 }
 
 .function-title {
     font-family: 'Cormorant Garamond', serif;
     font-size: 22px;
     font-style: italic;
+    font-weight: 700;
     margin: 5px 0;
-    color: var(--secondary);
+
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+
+    text-shadow: none !important;
 }
 
-.main-function .venue {
-    font-size: 12px;
-    letter-spacing: 2px;
-    line-height: 1.8;
-    color: var(--dark);
-}
-
-
-/* =====================================
-   VENUE
-===================================== */
-
-.venue {
+.main-function .venue,
+.hero-content .venue {
     margin-top: 12px;
     font-size: 12px;
     letter-spacing: 2px;
-    color: var(--dark);
-    font-weight: 700;
-    text-shadow: none;
+    line-height: 1.8;
+    font-weight: 800;
+
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+
+    text-shadow: none !important;
 }
 
 
@@ -304,11 +358,14 @@ nav a {
     background: var(--gold);
     color: var(--white);
     border: none;
+
     padding: 16px 30px;
     margin-top: 35px;
+
     text-decoration: none;
     font-size: 10px;
     letter-spacing: 2px;
+
     cursor: pointer;
     transition: 0.3s;
 }
@@ -325,7 +382,8 @@ nav a {
 .countdown-container {
     margin-top: 55px;
     padding: 20px 30px;
-    background: rgba(250, 248, 244, 0.82);
+
+    background: rgba(250, 248, 244, 0.88);
     border: 1px solid rgba(167, 131, 69, 0.35);
     border-radius: 5px;
 }
@@ -334,6 +392,7 @@ nav a {
     font-size: 11px;
     letter-spacing: 3px;
     margin-bottom: 25px;
+
     color: var(--dark);
     font-weight: 700;
 }
@@ -408,6 +467,7 @@ nav a {
     display: flex;
     gap: 35px;
     align-items: flex-start;
+
     padding: 35px 15px;
     border-bottom: 1px solid var(--light-gold);
 }
@@ -462,6 +522,7 @@ nav a {
     display: block;
     font-size: 12px;
     margin: 22px 0 10px;
+
     color: var(--dark);
     font-weight: 600;
 }
@@ -471,8 +532,10 @@ nav a {
 .rsvp textarea {
     width: 100%;
     padding: 15px;
+
     border: 1px solid #BBA98E;
     background: #FFFFFF;
+
     font-family: inherit;
     font-size: 13px;
     color: var(--dark);
@@ -575,30 +638,40 @@ footer p {
         background-position: center 30%;
     }
 
+    .hero::before {
+        background-position: center 30%;
+        filter: blur(3px);
+    }
+
     .hero-content {
         max-width: 100%;
         padding: 25px 15px;
-        background: rgba(250, 248, 244, 0.48);
+        background: rgba(250, 248, 244, 0.12);
     }
 
     .arabic {
-        font-size: 23px;
+        font-size: 30px;
         margin-bottom: 22px;
     }
 
-    .eyebrow {
+    .hero-content .eyebrow {
         font-size: 12px;
         letter-spacing: 1px;
     }
 
     .family-invitation {
-        font-size: 12px;
+        font-size: 16px;
         letter-spacing: 2px;
+        padding: 10px 14px;
     }
 
     .hero h1,
     .couple-names h1 {
         font-size: clamp(45px, 11vw, 65px);
+    }
+
+    .hero-content .ampersand {
+        font-size: 48px;
     }
 
     .invitation-text {
@@ -618,7 +691,7 @@ footer p {
         font-size: 19px;
     }
 
-    .venue {
+    .main-function .venue {
         font-size: 9px;
         letter-spacing: 1px;
     }
@@ -656,217 +729,3 @@ footer p {
         font-size: 12px;
     }
 }
-
-
-/* FINAL FIX - SHOW PHOTO BEHIND INVITATION */
-
-.hero-content {
-    background: rgba(250, 248, 244, 0.12) !important;
-    border: none !important;
-    box-shadow: none !important;
-}
-
-/* Keep all invitation text dark and readable */
-
-.hero-content .arabic,
-.hero-content .eyebrow,
-.hero-content .invitation-text,
-.hero-content h1,
-.hero-content h2,
-.hero-content .person-details p,
-.hero-content .with-text,
-.hero-content .function-title,
-.hero-content .venue {
-    color: #35291F !important;
-    text-shadow: 0 1px 3px rgba(255, 255, 255, 0.45);
-}
-
-/* Keep gold accents */
-
-.hero-content .gold-line {
-    background: #A78345;
-}
-
-.hero-content .with-text {
-    color: #967342 !important;
-} 
-
-
-/* CUSTOM INVITATION TEXT COLOURS */
-
-/* With the Name of Allah... */
-.hero-content .eyebrow {
-    color: #172B55 !important; /* Dark navy blue */
-    text-shadow: none !important;
-}
-
-/* THEKEDAR & KOTWALA FAMILIES */
-.hero-content .family-invitation {
-    color: #8B1E2D !important; /* Deep elegant red */
-    text-shadow: none !important;
-} 
-
-
-/* PURE WHITE INVITATION TEXT */
-
-.hero-content .eyebrow,
-.hero-content .invitation-text,
-.hero-content .person-details h1,
-.hero-content .person-details p,
-.hero-content .with-text,
-.hero-content .main-function h2,
-.hero-content .function-title,
-.hero-content .venue {
-    color: #FFFFFF !important;
-    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
-}
-
-
-/* SOFT BLUR EFFECT ON BACKGROUND PHOTO */
-
-.hero {
-    position: relative;
-    overflow: hidden;
-    isolation: isolate;
-    background-image: none !important;
-}
-
-.hero::before {
-    content: "";
-    position: absolute;
-    inset: -6px;
-    z-index: -1;
-
-    background-image:
-        linear-gradient(
-            rgba(20, 20, 20, 0.18),
-            rgba(20, 20, 20, 0.22)
-        ),
-        url("./couple.jpg");
-
-    background-size: cover;
-    background-position: center 20%;
-    background-repeat: no-repeat;
-
-    filter: blur(3px);
-    transform: scale(1.02);
-}
-
-
-/* THEKEDAR & KOTWALA FAMILIES - EMPHASIS */
-
-
-.family-invitation {
-    color: #000000 !important;
-    font-size: 21px !important;
-    font-weight: 800 !important;
-    letter-spacing: 3px;
-    text-shadow: none !important;
-}
-
-@media (max-width: 700px) {
-    .family-invitation {
-        font-size: 17px !important;
-        letter-spacing: 2px;
-    }
-}
-
-
-/* FORCE FAMILY NAME TO PURE BLACK */
-
-.hero .hero-content p.family-invitation,
-.hero p.family-invitation,
-.family-invitation {
-    color: #000000 !important;
-    -webkit-text-fill-color: #000000 !important;
-    font-weight: 900 !important;
-    font-size: 21px !important;
-    text-shadow: none !important;
-    opacity: 1 !important;
-}
-
-@media (max-width: 700px) {
-    .hero .hero-content p.family-invitation,
-    .hero p.family-invitation,
-    .family-invitation {
-        font-size: 17px !important;
-    }
-} 
-
-
-/* WHITE HIGHLIGHT FOR FAMILY NAMES */
-
-.family-invitation {
-    display: inline-block;
-    background: rgba(255, 255, 255, 0.88);
-    color: #000000 !important;
-    -webkit-text-fill-color: #000000 !important;
-    font-size: 21px !important;
-    font-weight: 900 !important;
-    letter-spacing: 3px;
-    padding: 12px 24px;
-    border: 1px solid #FFFFFF;
-    border-radius: 3px;
-    text-shadow: none !important;
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
-}
-
-@media (max-width: 700px) {
-    .family-invitation {
-        font-size: 16px !important;
-        letter-spacing: 2px;
-        padding: 10px 14px;
-    }
-}
-
-
-/* MAKE BISMILLAH MORE VISIBLE */
-
-.hero-content .arabic {
-    color: #FFFFFF !important;
-    -webkit-text-fill-color: #FFFFFF !important;
-    font-size: 36px !important;
-    font-weight: 800 !important;
-    text-shadow:
-        0 2px 5px rgba(0, 0, 0, 0.9),
-        0 0 12px rgba(0, 0, 0, 0.55) !important;
-    margin-bottom: 30px;
-}
-
-/* MAKE AMPERSAND MORE VISIBLE */
-
-.hero-content .ampersand {
-    color: #FFFFFF !important;
-    -webkit-text-fill-color: #FFFFFF !important;
-    font-size: 58px !important;
-    font-weight: 700 !important;
-    text-shadow:
-        0 2px 6px rgba(0, 0, 0, 0.9),
-        0 0 12px rgba(0, 0, 0, 0.55) !important;
-    margin: 12px 0;
-}
-
-
-/* MAIN FUNCTION DETAILS - PURE BLACK */
-
-.hero-content .main-function h2,
-.hero-content .main-function .function-title,
-.hero-content .main-function .venue,
-.hero-content .function-title,
-.hero-content .venue {
-    color: #000000 !important;
-    -webkit-text-fill-color: #000000 !important;
-    text-shadow: none !important;
-}
-
-/* Keep the text bold and clear */
-
-.hero-content .main-function h2 {
-    font-weight: 800 !important;
-}
-
-.hero-content .main-function .venue {
-    font-weight: 800 !important;
-    letter-spacing: 2px;
-}
-
