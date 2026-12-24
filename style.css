@@ -1604,4 +1604,36 @@ footer p {
         font-size: 12px !important;
     }
 }
+#star-touch-message {
+    position: absolute;
+    top: 12%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    text-align: center;
+    color: #f5dfaa;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    letter-spacing: 1.5px;
+    line-height: 1.7;
+    z-index: 10;
+    pointer-events: none;
+    opacity: 0;
+    animation: starMessage 1.5s ease-in-out forwards;
+}
+
+#star-touch-message span {
+    display: block;
+    font-size: 15px;
+    letter-spacing: 1px;
+}
+
+@keyframes starMessage {
+    0%, 100% {
+        opacity: 0;
+    }
+    20%, 80% {
+        opacity: 1;
+    }
+}
 
