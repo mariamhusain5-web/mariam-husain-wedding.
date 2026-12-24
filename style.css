@@ -689,4 +689,20 @@ footer p {
 
 .hero-content .with-text {
     color: #967342 !important;
+} 
+
+
+/* CUSTOM INVITATION TEXT COLOURS */
+
+/* With the Name of Allah... */
+.hero-content .eyebrow {
+    color: #172B55 !important; /* Dark navy blue */
+    text-shadow: none !important;
 }
+
+/* THEKEDAR & KOTWALA FAMILIES */
+.hero-content .family-invitation {
+    color: #8B1E2D !important; /* Deep elegant red */
+    text-shadow: none !important;
+}
+
