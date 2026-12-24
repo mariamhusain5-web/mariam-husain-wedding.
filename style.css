@@ -1258,3 +1258,22 @@ footer p {
     }
 
 }
+
+.website-credit {
+    text-align: center;
+    padding: 15px 10px;
+    background: #FAF8F4;
+    color: #142B4A;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+}
+
+.website-credit p {
+    margin-bottom: 5px;
+}
+
+.website-credit a {
+    color: #967342;
+    text-decoration: none;
+    font-size: 11px;
+}
