@@ -133,3 +133,121 @@ if (rsvpForm) {
     });
 
 }
+
+
+/* =====================================
+   LIVE WEDDING WEATHER
+   BHOPAL & UJJAIN
+===================================== */
+
+async function loadWeddingWeather() {
+
+    const cities = [
+        {
+            name: "bhopal",
+            latitude: 23.2599,
+            longitude: 77.4126
+        },
+        {
+            name: "ujjain",
+            latitude: 23.1765,
+            longitude: 75.7885
+        }
+    ];
+
+    function getWeatherDescription(code) {
+
+        if (code === 0) return "CLEAR SKY";
+        if (code === 1) return "MAINLY CLEAR";
+        if (code === 2) return "PARTLY CLOUDY";
+        if (code === 3) return "CLOUDY";
+        if ([45, 48].includes(code)) return "FOGGY";
+        if ([51, 53, 55].includes(code)) return "DRIZZLE";
+        if ([61, 63, 65].includes(code)) return "RAINY";
+        if ([71, 73, 75, 77].includes(code)) return "COLD / SNOW";
+        if ([80, 81, 82].includes(code)) return "RAIN SHOWERS";
+        if ([95, 96, 99].includes(code)) return "THUNDERSTORMS";
+
+        return "PARTLY CLOUDY";
+    }
+
+    for (const city of cities) {
+
+        try {
+
+            const url = new URL(
+                "https://api.open-meteo.com/v1/forecast"
+            );
+
+            url.search = new URLSearchParams({
+                latitude: city.latitude,
+                longitude: city.longitude,
+                current: "temperature_2m,weather_code",
+                timezone: "Asia/Kolkata"
+            });
+
+            const response = await fetch(url);
+
+            if (!response.ok) {
+                throw new Error("Weather unavailable");
+            }
+
+            const data = await response.json();
+
+            const temperature = Math.round(
+                data.current.temperature_2m
+            );
+
+            const condition = getWeatherDescription(
+                data.current.weather_code
+            );
+
+            const weatherText = temperature + "°C | " + condition;
+
+            const firstTicker = document.getElementById(
+                "ticker-" + city.name
+            );
+
+            const secondTicker = document.getElementById(
+                "ticker-" + city.name + "-copy"
+            );
+
+            if (firstTicker) {
+                firstTicker.textContent = weatherText;
+            }
+
+            if (secondTicker) {
+                secondTicker.textContent = weatherText;
+            }
+
+        } catch (error) {
+
+            const firstTicker = document.getElementById(
+                "ticker-" + city.name
+            );
+
+            const secondTicker = document.getElementById(
+                "ticker-" + city.name + "-copy"
+            );
+
+            if (firstTicker) {
+                firstTicker.textContent = "UPDATE UNAVAILABLE";
+            }
+
+            if (secondTicker) {
+                secondTicker.textContent = "UPDATE UNAVAILABLE";
+            }
+
+            console.error(
+                "Weather error for " + city.name,
+                error
+            );
+        }
+    }
+}
+
+/* Load weather when website opens */
+loadWeddingWeather();
+
+/* Refresh weather every 30 minutes */
+setInterval(loadWeddingWeather, 30 * 60 * 1000);
