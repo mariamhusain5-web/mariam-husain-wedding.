@@ -5,7 +5,6 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <meta name="description" content="Join Mariam and Husain in celebrating their wedding.">
 
     <title>Mariam &amp; Husain | Wedding Invitation</title>
@@ -16,656 +15,497 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
 </head>
 
 <body>
 
-<!-- =====================================
-     CONSTELLATION INTRODUCTION
-===================================== -->
+    <!-- =====================================
+         CONSTELLATION INTRODUCTION
+    ====================================== -->
 
-<div id="constellation-intro">
+    <div id="constellation-intro">
 
-    <!-- SHOOTING STAR TOUCH MESSAGE -->
-    <div id="star-touch-message">
-        Touch a Shooting Star
-        <span>to Begin the Celebration ✨</span>
-    </div>
-
-    <canvas id="star-canvas"></canvas>
-
-    <div class="constellation-content">
-
-        <p class="celestial-subtitle">
-            A BEAUTIFUL BEGINNING
-        </p>
-
-        <div class="constellation-names">
-            <span>Mariam</span>
-            <span class="ampersand">&amp;</span>
-            <span>Husain</span>
+        <!-- STAR MESSAGE: DIRECTLY INSIDE INTRO -->
+        <div id="star-touch-message">
+            Touch a Shooting Star
+            <span>to Begin the Celebration ✨</span>
         </div>
 
-        <div class="celestial-divider"></div>
+        <canvas id="star-canvas"></canvas>
 
-        <p class="celestial-message">
-            Some stars are destined to shine together.
-        </p>
+        <div class="constellation-content">
 
-        <button id="enter-invitation" type="button">
-            ENTER INVITATION <span>✦</span>
-        </button>
-
-        <p class="tap-instruction">
-            A CELEBRATION WRITTEN IN THE STARS
-        </p>
-
-    </div>
-</div>
-
-
-<!-- =====================================
-     BACKGROUND WEDDING MUSIC
-===================================== -->
-
-<audio id="weddingMusic" loop preload="auto" playsinline>
-    <source src="./Sitara-Hai-Tu-Meri.mp3" type="audio/mpeg">
-</audio>
-
-<button
-    id="musicToggle"
-    class="music-btn"
-    type="button"
-    aria-label="Play or pause wedding music"
->
-    ♫ Play Music
-</button>
-
-
-<!-- =====================================
-     TOP WEATHER LED TICKER
-===================================== -->
-
-<div class="weather-ticker">
-
-    <div class="ticker-track">
-
-        <div class="ticker-content">
-
-            <span class="ticker-heading">✦ WEDDING WEATHER UPDATE ✦</span>
-
-            <span>
-                BHOPAL:
-                <strong id="ticker-bhopal">Loading weather...</strong>
-            </span>
-
-            <span>
-                UJJAIN:
-                <strong id="ticker-ujjain">Loading weather...</strong>
-            </span>
-
-            <span class="ticker-reminder">
-                BHOPAL DRESS GUIDE:
-                <strong id="clothing-bhopal">Checking forecast...</strong>
-            </span>
-
-            <span class="ticker-reminder">
-                UJJAIN DRESS GUIDE:
-                <strong id="clothing-ujjain">Checking forecast...</strong>
-            </span>
-
-            <span>✦ WE LOOK FORWARD TO CELEBRATING WITH YOU ✦</span>
-
-        </div>
-
-        <!-- DUPLICATE FOR CONTINUOUS ANIMATION -->
-
-        <div class="ticker-content" aria-hidden="true">
-
-            <span class="ticker-heading">✦ WEDDING WEATHER UPDATE ✦</span>
-
-            <span>
-                BHOPAL:
-                <strong id="ticker-bhopal-copy">Loading weather...</strong>
-            </span>
-
-            <span>
-                UJJAIN:
-                <strong id="ticker-ujjain-copy">Loading weather...</strong>
-            </span>
-
-            <span class="ticker-reminder">
-                BHOPAL DRESS GUIDE:
-                <strong id="clothing-bhopal-copy">Checking forecast...</strong>
-            </span>
-
-            <span class="ticker-reminder">
-                UJJAIN DRESS GUIDE:
-                <strong id="clothing-ujjain-copy">Checking forecast...</strong>
-            </span>
-
-            <span>✦ WE LOOK FORWARD TO CELEBRATING WITH YOU ✦</span>
-
-        </div>
-
-    </div>
-
-</div>
-
-
-<!-- =====================================
-     NAVIGATION
-===================================== -->
-
-<header class="navbar">
-
-    <a href="#dashboard" class="logo">M <span>&amp;</span> H</a>
-
-    <nav>
-        <a href="#dashboard">Home</a>
-        <a href="#events">Events</a>
-        <a href="#rsvp">RSVP</a>
-    </nav>
-
-    <a href="#rsvp" class="nav-button">Respond</a>
-
-</header>
-
-
-<!-- =====================================
-     MAIN INVITATION
-===================================== -->
-
-<section id="dashboard" class="hero">
-
-    <div class="hero-content">
-
-        <p class="arabic">بسم الله الرحمن الرحيم</p>
-
-        <p class="religious-intro">
-            With the Name of Allah, Wasila of Ahl al-Bayt (A.S.)
-            and Dua Mubarak of Syedna Mufaddal Saifuddin (T.U.S.)
-            &amp; with the Blessings of QUTBUDDIN KOTWALA.
-        </p>
-
-        <div class="gold-line"></div>
-
-        <p class="family-invitation">
-            THEKEDAR &amp; KOTWALA FAMILIES
-        </p>
-
-        <p class="invitation-text">
-            Solicit the honour of your gracious presence
-            on the auspicious occasion of the wedding ceremony of their beloved
-        </p>
-
-        <!-- BRIDE -->
-
-        <div class="person-details">
-
-            <h1>Mariam</h1>
-
-            <p>
-                Grand D/o of Chanda Ali (Dadi)
-                &amp; Ameena Saify (Nani)
+            <p class="celestial-subtitle">
+                A CELEBRATION WRITTEN IN THE STARS
             </p>
 
-            <p>
-                D/o Mrs. Kaneez Fatima &amp; Abbas Husain Thekedar
+            <div class="constellation-names">
+                <h1>Mariam</h1>
+                <span>&amp;</span>
+                <h1>Husain</h1>
+            </div>
+
+            <p class="celestial-message">
+                Two hearts, one beautiful journey.
             </p>
 
-            <div class="remembrance">
-                <p>Remembered with love and duas</p>
-                <p>Late [ALI HUSAIN BHAI THEKEDAR &amp; SAIFUDDIN BHAI SAIFY]</p>
+            <button id="enter-invitation" type="button">
+                ENTER INVITATION
+            </button>
+
+        </div>
+    </div>
+
+
+    <!-- =====================================
+         WEDDING BACKGROUND MUSIC
+    ====================================== -->
+
+    <audio id="weddingMusic" loop preload="auto" playsinline>
+        <source src="./Sitara-Hai-Tu-Meri.mp3" type="audio/mpeg">
+    </audio>
+
+    <button
+        id="musicToggle"
+        class="music-btn"
+        type="button"
+        aria-label="Play or pause wedding music">
+        ♫ Play Music
+    </button>
+
+
+    <!-- =====================================
+         WEATHER TICKER
+    ====================================== -->
+
+    <div class="weather-ticker">
+        <div class="ticker-track">
+
+            <div class="ticker-content">
+                <span id="bhopalWeather">BHOPAL WEATHER</span>
+                <span>✦</span>
+                <span id="ujjainWeather">UJJAIN WEATHER</span>
+                <span>✦</span>
+                <span>CELEBRATING MARIAM &amp; HUSAIN</span>
+                <span>✦</span>
+            </div>
+
+            <div class="ticker-content" aria-hidden="true">
+                <span id="bhopalWeatherDuplicate">BHOPAL WEATHER</span>
+                <span>✦</span>
+                <span id="ujjainWeatherDuplicate">UJJAIN WEATHER</span>
+                <span>✦</span>
+                <span>CELEBRATING MARIAM &amp; HUSAIN</span>
+                <span>✦</span>
             </div>
 
         </div>
+    </div>
 
-        <h2 class="ampersand">&amp;</h2>
 
-        <!-- GROOM -->
+    <!-- =====================================
+         NAVIGATION
+    ====================================== -->
 
-        <div class="person-details">
+    <header class="navbar">
 
-            <h1>Husain</h1>
-
-            <p>S/o Qutbuddin &amp; Zehra Kotwala</p>
-
-            <div class="remembrance">
-                <p>Remembered with love and duas</p>
-                <p>Late [INAYAT HUSAIN KOTWALA &amp; HUSAINA BAI KOTWALA]</p>
-            </div>
-
-        </div>
-
-        <div class="gold-line"></div>
-
-        <!-- BRIDE'S MAIN FUNCTION -->
-
-        <div class="main-function">
-
-            <h2>
-                12th March 2027 / 05 Shawwal al-Mukarram 1448H |
-                Friday | 7:30 PM onwards
-            </h2>
-
-            <p class="function-title">Bride's Main Function</p>
-
-            <p class="venue">HAIDERY JAMAAT KHANA, BHOPAL</p>
-
-        </div>
-
-        <!-- GROOM'S MAIN FUNCTION -->
-
-        <div class="main-function">
-
-            <h2>
-                14th March 2027 / 07 Shawwal al-Mukarram 1448H |
-                Sunday | 8:00 PM
-            </h2>
-
-            <p class="function-title">Groom's Main Function</p>
-
-            <p class="venue">SAIFEE MOHALLA MAWAID, UJJAIN</p>
-
-        </div>
-
-        <a href="#events" class="primary-button">
-            EXPLORE EVENTS
+        <a href="#home" class="logo">
+            M &amp; H
         </a>
 
-    </div>
+        <nav>
+            <a href="#home">HOME</a>
+            <a href="#details">DETAILS</a>
+            <a href="#events">EVENTS</a>
+            <a href="#rsvp">RSVP</a>
+        </nav>
 
-    <!-- COUNTDOWN -->
+    </header>
 
-    <div class="countdown-container">
 
-        <p>COUNTING DOWN TO FOREVER</p>
+    <!-- =====================================
+         MAIN INVITATION
+    ====================================== -->
 
-        <div class="countdown">
+    <main>
 
-            <div>
-                <span id="days">00</span>
-                <small>Days</small>
+        <section class="hero" id="home">
+
+            <div class="hero-content">
+
+                <p class="arabic">
+                    بسم الله الرحمن الرحيم
+                </p>
+
+                <p class="invitation-intro">
+                    By the grace of Allah, Wasila-e-Ahl al-Bayt (A.S.)
+                    and Duas of Da'i al-Mutlaq
+                </p>
+
+                <p class="invitation-subtitle">
+                    REQUEST THE HONOUR OF YOUR PRESENCE
+                </p>
+
+                <p class="family-invitation">
+                    At the Wedding Celebration of
+                </p>
+
+                <div class="person-details">
+
+                    <h1>Mariam</h1>
+
+                    <p>
+                        D/o Mrs. Kaniz &amp; Abbas
+                    </p>
+
+                    <span class="ampersand">&amp;</span>
+
+                    <h1>Husain</h1>
+
+                    <p>
+                        S/o Qutbuddin Kotwala &amp; Mrs. Zehra Kotwala
+                    </p>
+
+                </div>
+
+                <div class="wedding-date">
+
+                    <p class="date-label">
+                        SAVE THE DATE
+                    </p>
+
+                    <h2>12th March 2027</h2>
+
+                    <p>
+                        Friday | 05 Shawwalul Mukarram 1448 H
+                    </p>
+
+                </div>
+
+                <!-- COUNTDOWN -->
+
+                <div class="countdown" id="countdown">
+
+                    <div>
+                        <span id="days">00</span>
+                        <small>DAYS</small>
+                    </div>
+
+                    <div>
+                        <span id="hours">00</span>
+                        <small>HOURS</small>
+                    </div>
+
+                    <div>
+                        <span id="minutes">00</span>
+                        <small>MINUTES</small>
+                    </div>
+
+                    <div>
+                        <span id="seconds">00</span>
+                        <small>SECONDS</small>
+                    </div>
+
+                </div>
+
             </div>
+        </section>
 
-            <div>
-                <span id="hours">00</span>
-                <small>Hours</small>
+
+        <!-- =====================================
+             WEDDING DETAILS
+        ====================================== -->
+
+        <section class="details-section" id="details">
+
+            <div class="section-container">
+
+                <p class="section-subtitle">
+                    THE CELEBRATION
+                </p>
+
+                <h2 class="section-title">
+                    Wedding Details
+                </h2>
+
+                <div class="detail-card">
+
+                    <h3>12th March 2027</h3>
+
+                    <p>
+                        Friday | 05 Shawwalul Mukarram 1448 H
+                    </p>
+
+                    <div class="detail-divider"></div>
+
+                    <h3>Venue</h3>
+
+                    <p>
+                        Haidery Jamaat Khana
+                    </p>
+
+                    <p>
+                        Bhopal
+                    </p>
+
+                    <div class="detail-divider"></div>
+
+                    <p>
+                        Followed By
+                    </p>
+
+                    <h3>Lunch - 01:00 PM</h3>
+                    <h3>Dinner - 08:00 PM</h3>
+
+                </div>
+
             </div>
+        </section>
 
-            <div>
-                <span id="minutes">00</span>
-                <small>Minutes</small>
+
+        <!-- =====================================
+             EVENTS
+        ====================================== -->
+
+        <section class="events-section" id="events">
+
+            <div class="section-container">
+
+                <p class="section-subtitle">
+                    JOIN US
+                </p>
+
+                <h2 class="section-title">
+                    Wedding Celebrations
+                </h2>
+
+                <div class="event-list">
+
+                    <div class="event-item">
+
+                        <span class="event-number">01</span>
+
+                        <div>
+                            <h3>Mehendi</h3>
+                            <p>11th March 2027</p>
+                        </div>
+
+                    </div>
+
+                    <div class="event-item">
+
+                        <span class="event-number">02</span>
+
+                        <div>
+                            <h3>Katha &amp; Mamera</h3>
+                            <p>11th March 2027</p>
+                        </div>
+
+                    </div>
+
+                    <div class="event-item">
+
+                        <span class="event-number">03</span>
+
+                        <div>
+                            <h3>Darees</h3>
+                            <p>12th March 2027</p>
+                        </div>
+
+                    </div>
+
+                    <div class="event-item">
+
+                        <span class="event-number">04</span>
+
+                        <div>
+                            <h3>Wedding Celebration</h3>
+                            <p>12th March 2027</p>
+                            <p>Dinner - 08:00 PM</p>
+                        </div>
+
+                    </div>
+
+                </div>
+
             </div>
+        </section>
 
-            <div>
-                <span id="seconds">00</span>
-                <small>Seconds</small>
+
+        <!-- =====================================
+             RSVP
+        ====================================== -->
+
+        <section class="rsvp-section" id="rsvp">
+
+            <div class="section-container">
+
+                <p class="section-subtitle">
+                    KINDLY RESPOND
+                </p>
+
+                <h2 class="section-title">
+                    RSVP
+                </h2>
+
+                <p class="rsvp-description">
+                    We would be delighted to celebrate this special
+                    occasion with you. Kindly confirm your attendance.
+                </p>
+
+                <form id="rsvpForm">
+
+                    <div class="form-group">
+
+                        <label for="guestName">
+                            Your Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="guestName"
+                            name="name"
+                            placeholder="Enter your name"
+                            required>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="guestPhone">
+                            Contact Number
+                        </label>
+
+                        <input
+                            type="tel"
+                            id="guestPhone"
+                            name="phone"
+                            placeholder="Enter your contact number"
+                            required>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="attendance">
+                            Will you be attending?
+                        </label>
+
+                        <select
+                            id="attendance"
+                            name="attendance"
+                            required>
+
+                            <option value="">Select your response</option>
+                            <option value="Joyfully Accepts">Joyfully Accepts</option>
+                            <option value="Regretfully Declines">Regretfully Declines</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="attendees">
+                            Number of Attendees
+                        </label>
+
+                        <input
+                            type="number"
+                            id="attendees"
+                            name="attendees"
+                            min="0"
+                            placeholder="Enter number of attendees"
+                            required>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="guestMessage">
+                            Message (Optional)
+                        </label>
+
+                        <textarea
+                            id="guestMessage"
+                            name="message"
+                            placeholder="Write your wishes..."></textarea>
+
+                    </div>
+
+                    <button type="submit" class="rsvp-button">
+                        SUBMIT RSVP
+                    </button>
+
+                    <p id="rsvpStatus" aria-live="polite"></p>
+
+                </form>
+
             </div>
+        </section>
 
-        </div>
 
-    </div>
+        <!-- =====================================
+             CLOSING MESSAGE
+        ====================================== -->
 
-</section>
+        <section class="closing-section">
 
+            <p class="arabic">
+                بسم الله الرحمن الرحيم
+            </p>
 
-<!-- =====================================
-     WEDDING CELEBRATIONS
-===================================== -->
+            <h2>
+                We Look Forward to Celebrating With You
+            </h2>
 
-<section id="events" class="events section-padding">
+            <p>
+                With Best Compliments
+            </p>
 
-    <p class="eyebrow">SAVE THE DATE</p>
+            <h3>
+                Thekedar Family
+            </h3>
 
-    <h2 class="section-title">Wedding Celebrations</h2>
+            <p>
+                Relatives &amp; Friends
+            </p>
 
-    <div class="gold-line"></div>
+        </section>
 
-    <p class="section-description">
-        Two families . One beautiful bond
-        <br>
-        We would be delighted to have you join us
-        in celebrating these special moments.
-    </p>
+    </main>
 
-    <!-- BRIDE'S SIDE -->
 
-    <div class="family-events">
+    <!-- =====================================
+         FOOTER / WEBSITE CREDIT
+    ====================================== -->
 
-        <div class="family-heading">
+    <footer class="website-credit">
 
-            <p class="family-label">BRIDE'S SIDE</p>
+        <p>
+            Made with love for Mariam &amp; Husain
+        </p>
 
-            <h3>THEKEDAR FAMILY</h3>
+        <p>
+            Designed &amp; Developed by
+            <a
+                href="https://github.com/mariamhusain5-web"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="blinking-credit">
+                mariamhusain5-web
+            </a>
+        </p>
 
-            <div class="small-gold-line"></div>
+    </footer>
 
-        </div>
 
-        <div class="event-list">
+    <!-- =====================================
+         JAVASCRIPT
+    ====================================== -->
 
-            <article class="event-item">
-
-                <p class="event-number">01</p>
-
-                <div class="event-details">
-
-                    <h3>Mehendi &amp; Mama Mosala</h3>
-
-                    <p>11th March 2027</p>
-
-                    <p>8:00 AM onwards</p>
-
-                    <p>Followed by Lunch Time: 1:30 PM</p>
-
-                </div>
-
-            </article>
-
-            <article class="event-item">
-
-                <p class="event-number">02</p>
-
-                <div class="event-details">
-
-                    <h3>Darees</h3>
-
-                    <p>12th March 2027</p>
-
-                    <p>01:30 PM</p>
-
-                    <p>
-                        <a href="https://www.google.com/maps/search/?api=1&amp;query=Haidery+Masjid+Bhopal"
-                           target="_blank"
-                           rel="noopener noreferrer">
-                            View Location
-                        </a>
-                    </p>
-
-                </div>
-
-            </article>
-
-            <article class="event-item">
-
-                <p class="event-number">03</p>
-
-                <div class="event-details">
-
-                    <h3>Dawat-e-khaas</h3>
-
-                    <p>12th March 2027</p>
-
-                    <p>Dinner – 07:30 PM onwards</p>
-
-                    <p>
-                        <a href="https://www.google.com/maps/search/?api=1&amp;query=Haidery+Masjid+Bhopal"
-                           target="_blank"
-                           rel="noopener noreferrer">
-                            View Location
-                        </a>
-                    </p>
-
-                </div>
-
-            </article>
-
-        </div>
-
-    </div>
-
-    <!-- GROOM'S SIDE -->
-
-    <div class="family-events groom-events">
-
-        <div class="family-heading">
-
-            <p class="family-label">GROOM'S SIDE</p>
-
-            <h3>KOTWALA FAMILY</h3>
-
-            <div class="small-gold-line"></div>
-
-        </div>
-
-        <div class="event-list">
-
-            <article class="event-item">
-
-                <p class="event-number">04</p>
-
-                <div class="event-details">
-
-                    <h3>Mehendi</h3>
-
-                    <p>11th March 2027</p>
-
-                    <p>Followed by Lunch – 01:00 PM</p>
-
-                    <p>
-                        <a href="https://maps.app.goo.gl/L6n9Qc4xfRxj18VP8"
-                           target="_blank"
-                           rel="noopener noreferrer">
-                            View Location
-                        </a>
-                    </p>
-
-                </div>
-
-            </article>
-
-            <article class="event-item">
-
-                <p class="event-number">05</p>
-
-                <div class="event-details">
-
-                    <h3>Mama Mosala</h3>
-
-                    <p>11th March 2027</p>
-
-                    <p>Followed by Dinner – 07:00 PM onwards</p>
-
-                    <p>
-                        <a href="https://maps.app.goo.gl/L6n9Qc4xfRxj18VP8"
-                           target="_blank"
-                           rel="noopener noreferrer">
-                            View Location
-                        </a>
-                    </p>
-
-                </div>
-
-            </article>
-
-            <article class="event-item">
-
-                <p class="event-number">06</p>
-
-                <div class="event-details">
-
-                    <h3>Baraat ka Aaghaz Shaam 7:30 Baje Hoga</h3>
-
-                </div>
-
-            </article>
-
-            <article class="event-item">
-
-                <p class="event-number">07</p>
-
-                <div class="event-details">
-
-                    <h3>Nikah</h3>
-
-                    <p>13th March 2027</p>
-
-                    <p>Dinner Time: 7:30 PM</p>
-
-                    <p>
-                        <a href="https://www.google.com/maps/search/?api=1&amp;query=Saifee+Mohalla+Mawaid+Ujjain"
-                           target="_blank"
-                           rel="noopener noreferrer">
-                            View Location
-                        </a>
-                    </p>
-
-                </div>
-
-            </article>
-
-            <article class="event-item">
-
-                <p class="event-number">08</p>
-
-                <div class="event-details">
-
-                    <h3>Waleema</h3>
-
-                    <p>14th March 2027</p>
-
-                    <p>01:00 PM</p>
-
-                    <p>
-                        <a href="https://www.google.com/maps/search/?api=1&amp;query=Saifee+Mohalla+Mawaid+Ujjain"
-                           target="_blank"
-                           rel="noopener noreferrer">
-                            View Location
-                        </a>
-                    </p>
-
-                </div>
-
-            </article>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- =====================================
-     RSVP
-===================================== -->
-
-<section id="rsvp" class="rsvp section-padding">
-
-    <p class="eyebrow">YOUR PRESENCE IS OUR PRESENT</p>
-
-    <h2 class="section-title">Kindly Respond</h2>
-
-    <div class="gold-line"></div>
-
-    <p class="section-description">
-        We look forward to celebrating with you.
-        Kindly confirm your attendance.
-    </p>
-
-    <form id="rsvpForm">
-
-        <label for="guestName">Full Name</label>
-
-        <input
-            type="text"
-            id="guestName"
-            placeholder="Enter your full name"
-            required
-        >
-
-        <label for="attendance">Will you be joining us?</label>
-
-        <select id="attendance" required>
-
-            <option value="">Select your response</option>
-
-            <option value="Joyfully Accepts">Joyfully Accepts</option>
-
-            <option value="Regretfully Declines">Regretfully Declines</option>
-
-        </select>
-
-        <label for="guests">Number of Attendees</label>
-
-        <input
-            type="number"
-            id="guests"
-            min="1"
-            max="20"
-            value="1"
-            required
-        >
-
-        <label for="message">Personal Message (Optional)</label>
-
-        <textarea
-            id="message"
-            placeholder="Leave a message for the couple..."
-        ></textarea>
-
-        <button type="submit" class="primary-button">
-            SUBMIT RSVP
-        </button>
-
-    </form>
-
-    <p id="responseMessage"></p>
-
-</section>
-
-
-<!-- =====================================
-     FOOTER
-===================================== -->
-
-<footer>
-
-    <h2>Mariam <span>&amp;</span> Husain</h2>
-
-    <p>With love, duas and blessings.</p>
-
-    <p class="footer-date">
-        12 MARCH 2027 | 14 MARCH 2027
-    </p>
-
-    <p class="copyright">
-        MADE WITH LOVE · M &amp; H
-    </p>
-
-</footer>
-
-
-<!-- =====================================
-     WEBSITE CREATOR CREDIT
-===================================== -->
-
-<div class="website-credit">
-
-    <p>
-        Designed &amp; Developed with Love By
-        <strong class="blinking-credit">Mariam Husain</strong>
-    </p>
-
-    <a href="https://github.com/mariamhusain5-web"
-       target="_blank"
-       rel="noopener noreferrer">
-
-        GitHub:
-        <span class="blinking-credit">@mariamhusain5-web</span>
-
-    </a>
-
-</div>
-
-
-<!-- =====================================
-     JAVASCRIPT
-===================================== -->
-
-<script src="script.js" defer></script>
+    <script src="script.js" defer></script>
 
 </body>
 </html>
