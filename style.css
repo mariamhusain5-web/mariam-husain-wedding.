@@ -47,6 +47,7 @@ a {
 
 img {
     max-width: 100%;
+    height: auto;
 }
 
 
@@ -159,6 +160,7 @@ img {
     border: 1px solid rgba(255, 255, 255, 0.18);
     position: relative;
     z-index: 1;
+    overflow-wrap: break-word;
 }
 
 .arabic {
@@ -223,6 +225,7 @@ img {
 
 .person-details h1 {
     display: inline-block;
+    max-width: 100%;
     padding: 4px 18px;
     border-radius: 4px;
     background: rgba(255, 255, 255, 0.28);
@@ -261,10 +264,11 @@ img {
 }
 
 .hero-content .main-function {
+    width: 100%;
+    max-width: 550px;
     background: rgba(20, 15, 12, 0.58);
     padding: 18px 22px;
     margin: 20px auto;
-    max-width: 550px;
     border: 1px solid rgba(255, 255, 255, 0.35);
     border-radius: 8px;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.18);
@@ -456,6 +460,7 @@ img {
 ===================================== */
 
 .event-list {
+    width: 100%;
     max-width: 750px;
     margin: 0 auto;
     display: flex;
@@ -464,6 +469,8 @@ img {
 }
 
 .event-item {
+    width: 100%;
+    min-width: 0;
     display: flex;
     align-items: center;
     gap: 25px;
@@ -481,7 +488,7 @@ img {
 }
 
 .event-number {
-    min-width: 42px;
+    flex: 0 0 42px;
     color: var(--antique-gold);
     font-family: 'Cormorant Garamond', serif;
     font-size: 28px;
@@ -491,6 +498,7 @@ img {
 .event-details {
     flex: 1;
     min-width: 0;
+    overflow-wrap: anywhere;
 }
 
 .event-item h3 {
@@ -499,12 +507,14 @@ img {
     font-family: 'Cormorant Garamond', serif;
     font-size: 25px;
     font-weight: 600;
+    overflow-wrap: anywhere;
 }
 
 .event-item p {
     color: var(--secondary);
     font-size: 12px;
     line-height: 1.8;
+    overflow-wrap: anywhere;
 }
 
 .event-item a {
@@ -516,6 +526,7 @@ img {
     letter-spacing: 1px;
     text-decoration: underline;
     text-underline-offset: 3px;
+    overflow-wrap: anywhere;
 }
 
 .event-item a:hover {
@@ -551,7 +562,9 @@ img {
 .rsvp input,
 .rsvp select,
 .rsvp textarea {
+    display: block;
     width: 100%;
+    min-width: 0;
     padding: 13px 14px;
     border: 1px solid #D8CFC2;
     border-radius: 0;
@@ -630,6 +643,7 @@ footer p {
 
 /* =====================================
    FAMILY DETAILS / REMEMBRANCE
+   BOTH BRIDE AND GROOM SIDES
 ===================================== */
 
 .family-detail {
@@ -656,9 +670,13 @@ footer p {
     line-height: 1.8;
 }
 
-.remembrance p {
-    color: #142B4A !important;
-    -webkit-text-fill-color: #142B4A !important;
+/* White remembrance text for both sides */
+.hero-content .remembrance,
+.hero-content .remembrance p {
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+    opacity: 1 !important;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.85) !important;
 }
 
 .remembrance p:first-child {
@@ -693,8 +711,11 @@ footer p {
     display: flex;
     flex-wrap: nowrap;
     width: max-content;
+    max-width: none;
     animation: weddingTicker 30s linear infinite;
     -webkit-animation: weddingTicker 30s linear infinite;
+    -webkit-transform: translate3d(0, 0, 0);
+    transform: translate3d(0, 0, 0);
     will-change: transform;
 }
 
@@ -734,7 +755,6 @@ footer p {
     from {
         transform: translate3d(0, 0, 0);
     }
-
     to {
         transform: translate3d(-50%, 0, 0);
     }
@@ -744,7 +764,6 @@ footer p {
     from {
         -webkit-transform: translate3d(0, 0, 0);
     }
-
     to {
         -webkit-transform: translate3d(-50%, 0, 0);
     }
@@ -772,6 +791,8 @@ footer p {
 
     .hero {
         min-height: 680px;
+        padding-left: 18px;
+        padding-right: 18px;
     }
 
     .hero-content {
@@ -808,6 +829,7 @@ footer p {
         width: 100%;
         justify-content: center;
         gap: 25px;
+        flex-wrap: wrap;
     }
 
     .navbar nav a {
@@ -821,27 +843,47 @@ footer p {
     }
 
 
-    /* HERO */
+    /* HERO / INVITATION */
 
     .hero {
         min-height: auto;
-        padding: 45px 12px 40px;
+        padding: 35px 12px 35px;
+        background-position: center;
+    }
+
+    .hero::before {
+        background-position: center center;
+        filter: blur(1px) brightness(0.72);
+        transform: scale(1.04);
     }
 
     .hero-content {
-        padding: 25px 13px;
+        width: 100%;
+        padding: 22px 12px;
     }
 
     .arabic {
         font-size: 28px;
+        margin-bottom: 14px;
     }
 
     .hero-content .eyebrow {
         font-size: 9px;
         letter-spacing: 1px;
+        line-height: 1.8;
+    }
+
+    .religious-intro {
+        font-size: 10px;
+        line-height: 1.8;
+    }
+
+    .gold-line {
+        margin: 18px auto;
     }
 
     .family-invitation {
+        max-width: 100%;
         font-size: 19px;
         padding: 7px 12px;
         letter-spacing: 1px;
@@ -849,14 +891,44 @@ footer p {
 
     .invitation-text {
         font-size: 12px;
+        line-height: 1.8;
+        padding: 0 5px;
+    }
+
+    .person-details {
+        margin: 15px 0;
     }
 
     .person-details h1 {
-        font-size: 45px;
+        max-width: 100%;
+        font-size: clamp(34px, 9vw, 45px);
+        padding: 4px 12px;
     }
 
     .person-details p {
         font-size: 11px;
+        line-height: 1.8;
+    }
+
+    .family-detail {
+        margin: 8px auto;
+        line-height: 2;
+        font-size: 11px;
+    }
+
+    .name-highlight {
+        padding: 4px 7px;
+    }
+
+    .remembrance {
+        margin-top: 20px;
+        padding-top: 10px;
+        line-height: 1.8;
+        font-size: 11px;
+    }
+
+    .remembrance p {
+        overflow-wrap: anywhere;
     }
 
     .ampersand {
@@ -867,26 +939,41 @@ footer p {
     /* MAIN FUNCTION */
 
     .hero-content .main-function {
+        width: 100%;
+        max-width: 100%;
         padding: 15px 10px;
         margin: 16px auto;
-        width: 100%;
     }
 
     .hero-content .main-function h2 {
         font-size: 19px;
+        line-height: 1.4;
     }
 
     .hero-content .main-function .function-title,
     .hero-content .main-function .venue {
         font-size: 10px;
         letter-spacing: 0.5px;
+        line-height: 1.7;
+        overflow-wrap: anywhere;
+    }
+
+
+    /* BUTTONS */
+
+    .primary-button {
+        max-width: 100%;
+        padding: 12px 18px;
+        font-size: 10px;
+        letter-spacing: 1.5px;
     }
 
 
     /* COUNTDOWN */
 
     .countdown-container {
-        margin-top: 30px;
+        margin-top: 28px;
+        width: 100%;
     }
 
     .countdown-container > p {
@@ -896,11 +983,14 @@ footer p {
 
     .countdown {
         gap: 7px;
+        flex-wrap: nowrap;
     }
 
     .countdown div {
         min-width: 0;
         width: 65px;
+        flex: 1 1 0;
+        max-width: 75px;
         padding: 8px 4px;
     }
 
@@ -913,22 +1003,24 @@ footer p {
     }
 
 
-    /* EVENTS */
+    /* EVENTS SECTION */
 
     .section-padding {
-        padding: 60px 6%;
+        padding: 55px 5%;
     }
 
     .section-title {
         font-size: 38px;
+        line-height: 1.25;
     }
 
     .section-description {
         font-size: 12px;
+        line-height: 1.8;
     }
 
     .family-events {
-        margin-top: 40px;
+        margin-top: 35px;
     }
 
     .family-heading {
@@ -937,6 +1029,7 @@ footer p {
 
     .family-heading h3 {
         font-size: 25px;
+        letter-spacing: 1px;
     }
 
     .family-label {
@@ -945,52 +1038,77 @@ footer p {
     }
 
     .groom-events {
-        margin-top: 55px;
+        margin-top: 50px;
     }
 
 
     /* EVENT CARDS */
 
     .event-list {
+        width: 100%;
         gap: 12px;
     }
 
     .event-item {
-        gap: 12px;
-        padding: 17px 12px;
+        width: 100%;
+        min-width: 0;
+        gap: 10px;
+        padding: 16px 11px;
         align-items: flex-start;
     }
 
     .event-number {
+        flex: 0 0 27px;
         min-width: 27px;
         font-size: 22px;
     }
 
+    .event-details {
+        flex: 1;
+        min-width: 0;
+    }
+
     .event-item h3 {
         font-size: 20px;
+        line-height: 1.4;
     }
 
     .event-item p {
         font-size: 11px;
+        line-height: 1.7;
         overflow-wrap: anywhere;
     }
 
     .event-item a {
         font-size: 10px;
+        letter-spacing: 0.5px;
+        overflow-wrap: anywhere;
     }
 
 
     /* RSVP */
 
     .rsvp form {
+        width: 100%;
+        max-width: 100%;
         margin-top: 25px;
+    }
+
+    .rsvp label {
+        font-size: 12px;
     }
 
     .rsvp input,
     .rsvp select,
     .rsvp textarea {
-        font-size: 14px;
+        width: 100%;
+        min-width: 0;
+        font-size: 16px;
         padding: 12px;
+    }
+
+    .rsvp form .primary-button {
+        width: 100%;
     }
 
 
@@ -1009,7 +1127,7 @@ footer p {
     }
 
 
-    /* WEATHER TICKER MOBILE FIX */
+    /* WEATHER TICKER MOBILE */
 
     .weather-ticker {
         display: block;
@@ -1017,14 +1135,18 @@ footer p {
         overflow: hidden;
         padding: 11px 0;
         white-space: nowrap;
+        -webkit-mask-image: -webkit-linear-gradient(white, white);
     }
 
     .ticker-track {
         display: flex;
         flex-wrap: nowrap;
         width: max-content;
+        max-width: none;
         animation: weddingTicker 25s linear infinite !important;
         -webkit-animation: weddingTicker 25s linear infinite !important;
+        -webkit-transform: translate3d(0, 0, 0);
+        transform: translate3d(0, 0, 0);
         will-change: transform;
     }
 
@@ -1065,6 +1187,14 @@ footer p {
         font-size: 9px;
     }
 
+    .hero {
+        padding: 25px 8px 30px;
+    }
+
+    .hero-content {
+        padding: 20px 9px;
+    }
+
     .person-details h1 {
         font-size: 37px;
     }
@@ -1093,6 +1223,21 @@ footer p {
         font-size: 33px;
     }
 
+    .event-item {
+        gap: 7px;
+        padding: 14px 8px;
+    }
+
+    .event-number {
+        flex-basis: 24px;
+        min-width: 24px;
+        font-size: 20px;
+    }
+
+    .event-item h3 {
+        font-size: 18px;
+    }
+
 }
 
 
@@ -1102,9 +1247,10 @@ footer p {
 
 @media (prefers-reduced-motion: reduce) {
 
+    /* Keep ticker moving on mobile and desktop */
     .ticker-track {
-        animation: none !important;
-        -webkit-animation: none !important;
+        animation-duration: 30s !important;
+        -webkit-animation-duration: 30s !important;
     }
 
     * {
