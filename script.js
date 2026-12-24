@@ -58,7 +58,6 @@ function updateCountdown() {
 }
 
 updateCountdown();
-
 setInterval(updateCountdown, 1000);
 
 
@@ -302,21 +301,10 @@ async function loadWeddingWeather() {
             "clothing-" + city + "-copy"
         );
 
-        if (firstWeather) {
-            firstWeather.textContent = weatherText;
-        }
-
-        if (secondWeather) {
-            secondWeather.textContent = weatherText;
-        }
-
-        if (firstClothing) {
-            firstClothing.textContent = clothingAdvice;
-        }
-
-        if (secondClothing) {
-            secondClothing.textContent = clothingAdvice;
-        }
+        if (firstWeather) firstWeather.textContent = weatherText;
+        if (secondWeather) secondWeather.textContent = weatherText;
+        if (firstClothing) firstClothing.textContent = clothingAdvice;
+        if (secondClothing) secondClothing.textContent = clothingAdvice;
     }
 
 
@@ -333,7 +321,6 @@ async function loadWeddingWeather() {
             url.search = new URLSearchParams({
 
                 latitude: city.latitude,
-
                 longitude: city.longitude,
 
                 current: "temperature_2m,weather_code",
@@ -346,7 +333,6 @@ async function loadWeddingWeather() {
 
             });
 
-
             const response = await fetch(url);
 
             if (!response.ok) {
@@ -355,9 +341,6 @@ async function loadWeddingWeather() {
 
             const data = await response.json();
 
-
-            // CURRENT WEATHER
-
             const currentTemp = Math.round(
                 data.current.temperature_2m
             );
@@ -365,9 +348,6 @@ async function loadWeddingWeather() {
             const currentCondition = getWeatherDescription(
                 data.current.weather_code
             );
-
-
-            // DAILY FORECAST
 
             const minTemp = Math.round(
                 data.daily.temperature_2m_min[0]
@@ -383,17 +363,11 @@ async function loadWeddingWeather() {
             const forecastCode =
                 data.daily.weather_code[0];
 
-
-            // WEATHER DISPLAY
-
             const weatherText =
                 currentTemp + "°C | " +
                 currentCondition +
                 " | HIGH " + maxTemp + "°C" +
                 " / LOW " + minTemp + "°C";
-
-
-            // CLOTHING DISPLAY
 
             const clothingAdvice = getClothingAdvice(
                 minTemp,
@@ -402,15 +376,11 @@ async function loadWeddingWeather() {
                 forecastCode
             );
 
-
-            // UPDATE TICKER
-
             updateTicker(
                 city.name,
                 weatherText,
                 clothingAdvice
             );
-
 
             console.log(
                 city.name.toUpperCase() +
@@ -659,23 +629,16 @@ document.addEventListener("visibilitychange", function() {
                     ctx.beginPath();
 
                     ctx.moveTo(tailX, tailY);
-
                     ctx.lineTo(star.x, star.y);
 
                     ctx.strokeStyle = gradient;
-
                     ctx.lineWidth = 1.3;
-
                     ctx.shadowBlur = 8;
-
                     ctx.shadowColor = "#ffe2a8";
 
                     ctx.stroke();
 
                     ctx.shadowBlur = 0;
-
-
-                    // SHOOTING STAR HEAD
 
                     ctx.beginPath();
 
@@ -688,22 +651,15 @@ document.addEventListener("visibilitychange", function() {
                     );
 
                     ctx.fillStyle = "#fff8e8";
-
                     ctx.fill();
 
-
-                    // MOVEMENT
-
                     star.x +=
-                        Math.cos(star.angle) *
-                        star.speed;
+                        Math.cos(star.angle) * star.speed;
 
                     star.y +=
-                        Math.sin(star.angle) *
-                        star.speed;
+                        Math.sin(star.angle) * star.speed;
 
                     star.opacity -= 0.008;
-
 
                     if (
                         star.opacity <= 0 ||
@@ -711,10 +667,7 @@ document.addEventListener("visibilitychange", function() {
                         star.y > height + 100
                     ) {
 
-                        shootingStars.splice(
-                            index,
-                            1
-                        );
+                        shootingStars.splice(index, 1);
 
                     }
 
@@ -747,17 +700,11 @@ document.addEventListener("visibilitychange", function() {
 
         // GLOWING STAR DRAWING
 
-        function drawMainStar(
-            x,
-            y,
-            size,
-            glow
-        ) {
+        function drawMainStar(x, y, size, glow) {
 
             ctx.save();
 
             ctx.shadowBlur = glow;
-
             ctx.shadowColor = "#f7d99b";
 
             const gradient =
@@ -766,31 +713,16 @@ document.addEventListener("visibilitychange", function() {
                     x, y, size * 4
                 );
 
-            gradient.addColorStop(
-                0,
-                "#ffffff"
-            );
-
-            gradient.addColorStop(
-                0.3,
-                "#ffe9b8"
-            );
-
-            gradient.addColorStop(
-                1,
-                "rgba(255,220,150,0)"
-            );
+            gradient.addColorStop(0, "#ffffff");
+            gradient.addColorStop(0.3, "#ffe9b8");
+            gradient.addColorStop(1, "rgba(255,220,150,0)");
 
             ctx.fillStyle = gradient;
 
             ctx.beginPath();
 
             ctx.arc(
-                x,
-                y,
-                size * 4,
-                0,
-                Math.PI * 2
+                x, y, size * 4, 0, Math.PI * 2
             );
 
             ctx.fill();
@@ -800,11 +732,7 @@ document.addEventListener("visibilitychange", function() {
             ctx.beginPath();
 
             ctx.arc(
-                x,
-                y,
-                size,
-                0,
-                Math.PI * 2
+                x, y, size, 0, Math.PI * 2
             );
 
             ctx.fill();
@@ -820,26 +748,17 @@ document.addEventListener("visibilitychange", function() {
 
             if (isClosed) return;
 
-            ctx.clearRect(
-                0, 0, width, height
-            );
+            ctx.clearRect(0, 0, width, height);
 
             const elapsed = now - startTime;
 
-
-            // MILKY WAY
-
             drawMilkyWay();
-
-
-            // BACKGROUND TWINKLING STARS
 
             stars.forEach(function (star) {
 
                 const twinkle =
                     0.55 +
-                    Math.sin(now * star.speed) *
-                    0.35;
+                    Math.sin(now * star.speed) * 0.35;
 
                 ctx.beginPath();
 
@@ -860,9 +779,6 @@ document.addEventListener("visibilitychange", function() {
 
             });
 
-
-            // SHOOTING STARS APPEAR OCCASIONALLY
-
             if (
                 now - lastShootingStar > 1800 &&
                 Math.random() < 0.035 &&
@@ -870,19 +786,13 @@ document.addEventListener("visibilitychange", function() {
             ) {
 
                 createShootingStar();
-
                 lastShootingStar = now;
 
             }
 
             drawShootingStars();
 
-
-            const points =
-                getConstellationPoints();
-
-
-            // TWO SPECIAL STARS APPEAR
+            const points = getConstellationPoints();
 
             if (elapsed > 1200) {
 
@@ -910,9 +820,6 @@ document.addEventListener("visibilitychange", function() {
                 ctx.globalAlpha = 1;
 
             }
-
-
-            // GOLDEN CONNECTING CONSTELLATION LINE
 
             if (elapsed > 2500) {
 
@@ -944,9 +851,7 @@ document.addEventListener("visibilitychange", function() {
                     "rgba(224,194,135,0.8)";
 
                 ctx.lineWidth = 1;
-
                 ctx.shadowBlur = 10;
-
                 ctx.shadowColor = "#e4c987";
 
                 ctx.stroke();
@@ -954,7 +859,6 @@ document.addEventListener("visibilitychange", function() {
                 ctx.shadowBlur = 0;
 
             }
-
 
             animationFrame =
                 requestAnimationFrame(animate);
@@ -970,23 +874,18 @@ document.addEventListener("visibilitychange", function() {
 
             isClosed = true;
 
-            intro.classList.add(
-                "intro-hidden"
-            );
+            intro.classList.add("intro-hidden");
 
             document.body.style.overflow =
                 originalOverflow;
 
-            cancelAnimationFrame(
-                animationFrame
-            );
+            cancelAnimationFrame(animationFrame);
 
             setTimeout(function () {
 
                 intro.style.display = "none";
 
                 shootingStars = [];
-
                 stars = [];
 
             }, 1900);
@@ -1002,10 +901,7 @@ document.addEventListener("visibilitychange", function() {
 
         // START ANIMATION
 
-        window.addEventListener(
-            "resize",
-            resizeCanvas
-        );
+        window.addEventListener("resize", resizeCanvas);
 
         resizeCanvas();
 
@@ -1015,11 +911,7 @@ document.addEventListener("visibilitychange", function() {
     }
 
 
-    // WAIT UNTIL HTML IS READY
-
-    if (
-        document.readyState === "loading"
-    ) {
+    if (document.readyState === "loading") {
 
         document.addEventListener(
             "DOMContentLoaded",
@@ -1037,14 +929,17 @@ document.addEventListener("visibilitychange", function() {
 
 // ==========================================
 // 7. WEDDING BACKGROUND MUSIC
-// AUTOPLAY + FIRST TOUCH + MUSIC BUTTON
+// AUTOPLAY + FINGER SWIPE + SCROLL + BUTTON
 // ==========================================
 
 (function () {
 
     const music = document.getElementById("weddingMusic");
+
     const musicToggle = document.getElementById("musicToggle");
+
     const intro = document.getElementById("constellation-intro");
+
     const enterButton = document.getElementById("enter-invitation");
 
     if (!music) return;
@@ -1053,6 +948,8 @@ document.addEventListener("visibilitychange", function() {
     music.volume = 0.35;
 
     let userStartedMusic = false;
+    let userPausedMusic = false;
+    let playRequestPending = false;
 
 
     // UPDATE MUSIC BUTTON
@@ -1096,6 +993,30 @@ document.addEventListener("visibilitychange", function() {
             true
         );
 
+        if (intro) {
+
+            intro.removeEventListener(
+                "touchstart",
+                handleFirstInteraction
+            );
+
+            intro.removeEventListener(
+                "touchmove",
+                handleFirstInteraction
+            );
+
+            intro.removeEventListener(
+                "pointerdown",
+                handleFirstInteraction
+            );
+
+            intro.removeEventListener(
+                "wheel",
+                handleFirstInteraction
+            );
+
+        }
+
     }
 
 
@@ -1103,7 +1024,15 @@ document.addEventListener("visibilitychange", function() {
 
     function playWeddingMusic() {
 
-        if (!music.paused) return;
+        if (
+            !music.paused ||
+            playRequestPending ||
+            userPausedMusic
+        ) {
+            return;
+        }
+
+        playRequestPending = true;
 
         const playPromise = music.play();
 
@@ -1113,14 +1042,13 @@ document.addEventListener("visibilitychange", function() {
                 .then(function () {
 
                     userStartedMusic = true;
+                    userPausedMusic = false;
 
                     updateMusicButton();
 
                     removeInteractionListeners();
 
-                    console.log(
-                        "Wedding music is playing."
-                    );
+                    console.log("Wedding music is playing.");
 
                 })
                 .catch(function (error) {
@@ -1132,23 +1060,33 @@ document.addEventListener("visibilitychange", function() {
                         error
                     );
 
+                })
+                .finally(function () {
+
+                    playRequestPending = false;
+
                 });
+
+        } else {
+
+            playRequestPending = false;
 
         }
 
     }
 
 
-    // 1. ATTEMPT AUTOPLAY AS SOON AS WEBSITE OPENS
+    // 1. ATTEMPT AUTOPLAY WHEN WEBSITE OPENS
 
     playWeddingMusic();
 
 
-    // 2. START MUSIC ON FIRST TOUCH / CLICK ANYWHERE
+    // 2. FIRST TOUCH, SWIPE, SCROLL OR CLICK
 
     function handleFirstInteraction(event) {
 
-        // Ignore the music button because it has its own handler
+        // Ignore music button: it has its own handler
+
         if (
             event.target instanceof Element &&
             event.target.closest("#musicToggle")
@@ -1156,9 +1094,10 @@ document.addEventListener("visibilitychange", function() {
             return;
         }
 
-        if (!userStartedMusic && music.paused) {
+        if (!userStartedMusic && !userPausedMusic) {
 
-            // Call play() directly during the user interaction
+            // Call play directly during the interaction
+
             playWeddingMusic();
 
         }
@@ -1166,19 +1105,38 @@ document.addEventListener("visibilitychange", function() {
     }
 
 
-    // Listen for first touch, click, or keyboard interaction
+    // FINGER TOUCH ON STAR INTRO
 
-    document.addEventListener(
-        "pointerdown",
-        handleFirstInteraction,
-        true
-    );
+    if (intro) {
 
-    document.addEventListener(
-        "touchend",
-        handleFirstInteraction,
-        true
-    );
+        intro.addEventListener(
+            "touchstart",
+            handleFirstInteraction,
+            { passive: true, once: true }
+        );
+
+        intro.addEventListener(
+            "touchmove",
+            handleFirstInteraction,
+            { passive: true, once: true }
+        );
+
+        intro.addEventListener(
+            "pointerdown",
+            handleFirstInteraction,
+            { passive: true, once: true }
+        );
+
+        intro.addEventListener(
+            "wheel",
+            handleFirstInteraction,
+            { passive: true, once: true }
+        );
+
+    }
+
+
+    // ALSO SUPPORT CLICK AND KEYBOARD
 
     document.addEventListener(
         "click",
@@ -1193,7 +1151,7 @@ document.addEventListener("visibilitychange", function() {
     );
 
 
-    // 3. START MUSIC WHEN ENTER INVITATION IS PRESSED
+    // 3. ENTER INVITATION
 
     if (enterButton) {
 
@@ -1201,10 +1159,8 @@ document.addEventListener("visibilitychange", function() {
             "click",
             function () {
 
-                if (!userStartedMusic && music.paused) {
-
+                if (!userStartedMusic && !userPausedMusic) {
                     playWeddingMusic();
-
                 }
 
             }
@@ -1213,7 +1169,26 @@ document.addEventListener("visibilitychange", function() {
     }
 
 
-    // 4. PLAY / PAUSE BACKUP BUTTON
+    // 4. KEEP MUSIC PLAYING DURING SCROLLING
+
+    window.addEventListener(
+        "scroll",
+        function () {
+
+            if (
+                music.paused &&
+                userStartedMusic &&
+                !userPausedMusic
+            ) {
+                playWeddingMusic();
+            }
+
+        },
+        { passive: true }
+    );
+
+
+    // 5. PLAY / PAUSE BUTTON
 
     if (musicToggle) {
 
@@ -1225,9 +1200,13 @@ document.addEventListener("visibilitychange", function() {
 
                 if (music.paused) {
 
+                    userPausedMusic = false;
+
                     playWeddingMusic();
 
                 } else {
+
+                    userPausedMusic = true;
 
                     music.pause();
 
@@ -1241,38 +1220,21 @@ document.addEventListener("visibilitychange", function() {
     }
 
 
-    // 5. KEEP BUTTON TEXT SYNCHRONISED WITH MUSIC
+    // 6. SYNCHRONISE BUTTON WITH AUDIO
 
-    music.addEventListener(
-        "play",
-        function () {
+    music.addEventListener("play", function () {
 
-            userStartedMusic = true;
+        userStartedMusic = true;
 
-            updateMusicButton();
+        updateMusicButton();
 
-            removeInteractionListeners();
+        removeInteractionListeners();
 
-        }
-    );
+    });
 
-    music.addEventListener(
-        "pause",
-        function () {
+    music.addEventListener("pause", updateMusicButton);
 
-            updateMusicButton();
-
-        }
-    );
-
-    music.addEventListener(
-        "ended",
-        function () {
-
-            updateMusicButton();
-
-        }
-    );
+    music.addEventListener("ended", updateMusicButton);
 
     updateMusicButton();
 
