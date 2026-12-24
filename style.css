@@ -21,9 +21,19 @@
     --secondary: #625448;
     --light-gold: #D8C9B1;
     --white: #FFFFFF;
+    --navy: #142B4A;
+    --navy-light: #1D3A5E;
+}
+
+html {
+    width: 100%;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
 }
 
 body {
+    width: 100%;
+    overflow-x: hidden;
     background: var(--ivory);
     color: var(--text);
     font-family: 'Montserrat', sans-serif;
@@ -33,6 +43,10 @@ body {
 a {
     text-decoration: none;
     color: inherit;
+}
+
+img {
+    max-width: 100%;
 }
 
 
@@ -66,6 +80,7 @@ a {
 
 .navbar nav {
     display: flex;
+    align-items: center;
     gap: 35px;
 }
 
@@ -124,7 +139,7 @@ a {
     background-position: center;
     background-size: cover;
     background-repeat: no-repeat;
-    filter: blur(3px);
+    filter: blur(1px) brightness(0.80);
     transform: scale(1.03);
 }
 
@@ -133,7 +148,7 @@ a {
     position: absolute;
     inset: 0;
     z-index: -1;
-    background: rgba(20, 20, 20, 0.28);
+    background: rgba(0, 0, 0, 0.25);
 }
 
 .hero-content {
@@ -161,13 +176,18 @@ a {
     line-height: 1.9;
 }
 
-/* Religious introduction in black */
-.hero-content .eyebrow,
-.hero-content .eyebrow * {
-    color: #000000 !important;
-    -webkit-text-fill-color: #000000 !important;
-    text-shadow: none !important;
+.hero-content .eyebrow {
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.8);
     font-weight: 700;
+}
+
+.hero .hero-content .religious-intro {
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+    opacity: 1 !important;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.8) !important;
 }
 
 .gold-line {
@@ -240,28 +260,42 @@ a {
     margin: 22px auto;
 }
 
-.main-function h2 {
-    color: #000000;
+.hero-content .main-function {
+    background: rgba(20, 15, 12, 0.58);
+    padding: 18px 22px;
+    margin: 20px auto;
+    max-width: 550px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.18);
+}
+
+.hero-content .main-function h2 {
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
     font-family: 'Cormorant Garamond', serif;
     font-size: 25px;
     font-weight: 700;
-    text-shadow: 0 1px 3px rgba(255, 255, 255, 0.7);
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.7);
 }
 
-.function-title {
+.hero-content .main-function .function-title {
     margin-top: 4px;
-    color: #000000;
+    color: #F3D9A5 !important;
+    -webkit-text-fill-color: #F3D9A5 !important;
     font-size: 13px;
     font-weight: 700;
     letter-spacing: 1px;
 }
 
-.venue {
+.hero-content .main-function .venue {
     margin-top: 4px;
-    color: #000000;
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
     font-size: 13px;
-    font-weight: 700;
+    font-weight: 600;
     letter-spacing: 1px;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.8);
 }
 
 
@@ -456,6 +490,7 @@ a {
 
 .event-details {
     flex: 1;
+    min-width: 0;
 }
 
 .event-item h3 {
@@ -594,10 +629,169 @@ footer p {
 
 
 /* =====================================
+   FAMILY DETAILS / REMEMBRANCE
+===================================== */
+
+.family-detail {
+    margin: 9px auto;
+    line-height: 2;
+}
+
+.name-highlight {
+    display: inline;
+    background: #142B4A !important;
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-weight: 600;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+    text-shadow: none !important;
+}
+
+.remembrance {
+    margin-top: 28px;
+    padding-top: 12px;
+    line-height: 1.8;
+}
+
+.remembrance p {
+    color: #142B4A !important;
+    -webkit-text-fill-color: #142B4A !important;
+}
+
+.remembrance p:first-child {
+    margin-bottom: 12px;
+    font-style: italic;
+}
+
+.remembrance p:last-child {
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+
+/* =====================================
+   CONTINUOUS WEATHER LED TICKER
+===================================== */
+
+.weather-ticker {
+    display: block;
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+    background: #142B4A;
+    color: #E8D5B2;
+    padding: 12px 0;
+    white-space: nowrap;
+    border-bottom: 2px solid #A78345;
+    z-index: 999;
+}
+
+.ticker-track {
+    display: flex;
+    flex-wrap: nowrap;
+    width: max-content;
+    animation: weddingTicker 30s linear infinite;
+    -webkit-animation: weddingTicker 30s linear infinite;
+    will-change: transform;
+}
+
+.ticker-content {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 45px;
+    padding-right: 45px;
+    white-space: nowrap;
+}
+
+.ticker-content span {
+    display: inline-block;
+    flex: 0 0 auto;
+    white-space: nowrap;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    color: #E8D5B2;
+}
+
+.ticker-content strong {
+    color: #FFFFFF;
+    font-weight: 700;
+}
+
+.ticker-heading {
+    color: #FFFFFF !important;
+}
+
+.ticker-reminder {
+    color: #F5E6C9 !important;
+}
+
+@keyframes weddingTicker {
+    from {
+        transform: translate3d(0, 0, 0);
+    }
+
+    to {
+        transform: translate3d(-50%, 0, 0);
+    }
+}
+
+@-webkit-keyframes weddingTicker {
+    from {
+        -webkit-transform: translate3d(0, 0, 0);
+    }
+
+    to {
+        -webkit-transform: translate3d(-50%, 0, 0);
+    }
+}
+
+.weather-ticker:hover .ticker-track {
+    animation-play-state: paused;
+    -webkit-animation-play-state: paused;
+}
+
+
+/* =====================================
+   TABLET RESPONSIVENESS
+===================================== */
+
+@media (max-width: 900px) {
+
+    .navbar {
+        padding: 15px 4%;
+    }
+
+    .navbar nav {
+        gap: 20px;
+    }
+
+    .hero {
+        min-height: 680px;
+    }
+
+    .hero-content {
+        max-width: 750px;
+    }
+
+    .section-padding {
+        padding: 70px 5%;
+    }
+
+}
+
+
+/* =====================================
    MOBILE RESPONSIVENESS
 ===================================== */
 
 @media (max-width: 700px) {
+
+    /* NAVIGATION */
 
     .navbar {
         padding: 13px 5%;
@@ -618,12 +812,16 @@ footer p {
 
     .navbar nav a {
         font-size: 10px;
+        letter-spacing: 1px;
     }
 
     .nav-button {
         padding: 7px 13px;
         font-size: 9px;
     }
+
+
+    /* HERO */
 
     .hero {
         min-height: auto;
@@ -661,13 +859,39 @@ footer p {
         font-size: 11px;
     }
 
-    .main-function h2 {
+    .ampersand {
+        font-size: 34px;
+    }
+
+
+    /* MAIN FUNCTION */
+
+    .hero-content .main-function {
+        padding: 15px 10px;
+        margin: 16px auto;
+        width: 100%;
+    }
+
+    .hero-content .main-function h2 {
         font-size: 19px;
     }
 
-    .function-title,
-    .venue {
-        font-size: 11px;
+    .hero-content .main-function .function-title,
+    .hero-content .main-function .venue {
+        font-size: 10px;
+        letter-spacing: 0.5px;
+    }
+
+
+    /* COUNTDOWN */
+
+    .countdown-container {
+        margin-top: 30px;
+    }
+
+    .countdown-container > p {
+        font-size: 10px;
+        letter-spacing: 2px;
     }
 
     .countdown {
@@ -675,8 +899,9 @@ footer p {
     }
 
     .countdown div {
-        min-width: 62px;
-        padding: 8px 5px;
+        min-width: 0;
+        width: 65px;
+        padding: 8px 4px;
     }
 
     .countdown span {
@@ -686,6 +911,9 @@ footer p {
     .countdown small {
         font-size: 8px;
     }
+
+
+    /* EVENTS */
 
     .section-padding {
         padding: 60px 6%;
@@ -703,191 +931,184 @@ footer p {
         margin-top: 40px;
     }
 
+    .family-heading {
+        padding: 20px 10px 15px;
+    }
+
     .family-heading h3 {
-        font-size: 26px;
+        font-size: 25px;
     }
 
-    .event-item {
-        gap: 14px;
-        padding: 18px 15px;
-    }
-
-    .event-number {
-        min-width: 30px;
-        font-size: 23px;
-    }
-
-    .event-item h3 {
-        font-size: 21px;
-    }
-
-    .event-item p {
-        font-size: 11px;
+    .family-label {
+        font-size: 9px;
+        letter-spacing: 2px;
     }
 
     .groom-events {
         margin-top: 55px;
     }
 
+
+    /* EVENT CARDS */
+
+    .event-list {
+        gap: 12px;
+    }
+
+    .event-item {
+        gap: 12px;
+        padding: 17px 12px;
+        align-items: flex-start;
+    }
+
+    .event-number {
+        min-width: 27px;
+        font-size: 22px;
+    }
+
+    .event-item h3 {
+        font-size: 20px;
+    }
+
+    .event-item p {
+        font-size: 11px;
+        overflow-wrap: anywhere;
+    }
+
+    .event-item a {
+        font-size: 10px;
+    }
+
+
+    /* RSVP */
+
+    .rsvp form {
+        margin-top: 25px;
+    }
+
+    .rsvp input,
+    .rsvp select,
+    .rsvp textarea {
+        font-size: 14px;
+        padding: 12px;
+    }
+
+
+    /* FOOTER */
+
+    footer {
+        padding: 35px 15px;
+    }
+
     footer h2 {
         font-size: 32px;
     }
-}
 
-
-/* Make the religious introduction pure white */
-.hero-content .eyebrow {
-    color: #ffffff !important;
-    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
-}
-
-/* RELIGIOUS INTRODUCTION */
-.hero .hero-content .religious-intro {
-    color: #ffffff !important;
-    -webkit-text-fill-color: #ffffff !important;
-    opacity: 1 !important;
-    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.8) !important;
-}
-
-
-/* MAIN FUNCTION DETAILS - IMPROVED VISIBILITY */
-
-.hero-content .main-function {
-    background: rgba(20, 15, 12, 0.58);
-    padding: 18px 22px;
-    margin: 20px auto;
-    max-width: 550px;
-    border: 1px solid rgba(255, 255, 255, 0.35);
-    border-radius: 8px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.18);
-}
-
-/* Dates and timings */
-.hero-content .main-function h2 {
-    color: #ffffff !important;
-    -webkit-text-fill-color: #ffffff !important;
-    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.7);
-}
-
-/* Function names */
-.hero-content .main-function .function-title {
-    color: #f3d9a5 !important;
-    -webkit-text-fill-color: #f3d9a5 !important;
-}
-
-/* Venue names */
-.hero-content .main-function .venue {
-    color: #ffffff !important;
-    -webkit-text-fill-color: #ffffff !important;
-    font-weight: 600;
-    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.8);
-}
-
-
-/* MAKE BACKGROUND PHOTO MORE VISIBLE */
-
-.hero::before {
-    filter: blur(1px) brightness(0.80);
-    opacity: 1;
-}
-
-.hero::after {
-    background: rgba(0, 0, 0, 0.25);
-}
-
-
-/* SPACE BEFORE GRANDPARENTS REMEMBRANCE */
-.remembrance {
-    margin-top: 28px;
-    padding-top: 12px;
-    line-height: 1.8;
-}
-
-/* =====================================
-   WEDDING WEATHER LED TICKER
-===================================== */
-
-.weather-ticker {
-    width: 100%;
-    overflow: hidden;
-    background: #142B4A;
-    color: #E8D5B2;
-    padding: 12px 0;
-    white-space: nowrap;
-    border-bottom: 2px solid #A78345;
-    position: relative;
-    z-index: 999;
-}
-
-.ticker-track {
-    display: flex;
-    width: max-content;
-    animation: weddingTicker 35s linear infinite;
-    will-change: transform;
-}
-
-.ticker-content {
-    display: flex;
-    align-items: center;
-    flex-shrink: 0;
-    gap: 55px;
-    padding-right: 55px;
-}
-
-.ticker-content span {
-    display: inline-block;
-    flex-shrink: 0;
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 1.5px;
-    color: #E8D5B2;
-}
-
-.ticker-content strong {
-    color: #ffffff;
-    font-weight: 700;
-}
-
-.ticker-heading {
-    color: #ffffff !important;
-}
-
-.ticker-reminder {
-    color: #F5E6C9 !important;
-}
-
-@keyframes weddingTicker {
-    from {
-        transform: translateX(0);
+    footer p {
+        font-size: 11px;
     }
 
-    to {
-        transform: translateX(-50%);
-    }
-}
 
-.weather-ticker:hover .ticker-track {
-    animation-play-state: paused;
-}
+    /* WEATHER TICKER MOBILE FIX */
 
-@media (max-width: 600px) {
     .weather-ticker {
-        padding: 10px 0;
+        display: block;
+        width: 100%;
+        overflow: hidden;
+        padding: 11px 0;
+        white-space: nowrap;
+    }
+
+    .ticker-track {
+        display: flex;
+        flex-wrap: nowrap;
+        width: max-content;
+        animation: weddingTicker 25s linear infinite !important;
+        -webkit-animation: weddingTicker 25s linear infinite !important;
+        will-change: transform;
     }
 
     .ticker-content {
+        display: flex;
+        flex: 0 0 auto;
         gap: 30px;
         padding-right: 30px;
+        white-space: nowrap;
     }
 
     .ticker-content span {
+        display: inline-block;
+        flex: 0 0 auto;
         font-size: 10px;
         letter-spacing: 1px;
+        white-space: nowrap;
     }
+
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .ticker-track {
-        animation: none;
+
+/* =====================================
+   SMALL MOBILE SCREENS
+===================================== */
+
+@media (max-width: 380px) {
+
+    .logo {
+        font-size: 22px;
     }
+
+    .navbar nav {
+        gap: 16px;
+    }
+
+    .navbar nav a {
+        font-size: 9px;
+    }
+
+    .person-details h1 {
+        font-size: 37px;
+    }
+
+    .arabic {
+        font-size: 24px;
+    }
+
+    .countdown {
+        gap: 5px;
+    }
+
+    .countdown div {
+        width: 58px;
+    }
+
+    .countdown span {
+        font-size: 21px;
+    }
+
+    .family-invitation {
+        font-size: 16px;
+    }
+
+    .section-title {
+        font-size: 33px;
+    }
+
+}
+
+
+/* =====================================
+   ACCESSIBILITY
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .ticker-track {
+        animation: none !important;
+        -webkit-animation: none !important;
+    }
+
+    * {
+        scroll-behavior: auto;
+    }
+
 }
