@@ -740,3 +740,11 @@ footer p {
     color: #ffffff !important;
     text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
 }
+
+/* RELIGIOUS INTRODUCTION */
+.hero .hero-content .religious-intro {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    opacity: 1 !important;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.8) !important;
+}
