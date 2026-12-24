@@ -929,7 +929,7 @@ document.addEventListener("visibilitychange", function() {
 
 // ==========================================
 // 7. WEDDING BACKGROUND MUSIC
-// AUTOPLAY + FINGER SWIPE + SCROLL + BUTTON
+// SHOOTING STAR TOUCH + PLAY/PAUSE
 // ==========================================
 
 (function () {
@@ -941,6 +941,8 @@ document.addEventListener("visibilitychange", function() {
     const intro = document.getElementById("constellation-intro");
 
     const enterButton = document.getElementById("enter-invitation");
+
+    const starMessage = document.getElementById("star-touch-message");
 
     if (!music) return;
 
@@ -965,55 +967,13 @@ document.addEventListener("visibilitychange", function() {
     }
 
 
-    // REMOVE FIRST-INTERACTION LISTENERS
+    // HIDE SHOOTING STAR MESSAGE
 
-    function removeInteractionListeners() {
+    function hideStarMessage() {
 
-        document.removeEventListener(
-            "pointerdown",
-            handleFirstInteraction,
-            true
-        );
+        if (starMessage) {
 
-        document.removeEventListener(
-            "touchend",
-            handleFirstInteraction,
-            true
-        );
-
-        document.removeEventListener(
-            "click",
-            handleFirstInteraction,
-            true
-        );
-
-        document.removeEventListener(
-            "keydown",
-            handleFirstInteraction,
-            true
-        );
-
-        if (intro) {
-
-            intro.removeEventListener(
-                "touchstart",
-                handleFirstInteraction
-            );
-
-            intro.removeEventListener(
-                "touchmove",
-                handleFirstInteraction
-            );
-
-            intro.removeEventListener(
-                "pointerdown",
-                handleFirstInteraction
-            );
-
-            intro.removeEventListener(
-                "wheel",
-                handleFirstInteraction
-            );
+            starMessage.style.display = "none";
 
         }
 
@@ -1034,7 +994,25 @@ document.addEventListener("visibilitychange", function() {
 
         playRequestPending = true;
 
-        const playPromise = music.play();
+        let playPromise;
+
+        try {
+
+            // Play directly during the visitor's interaction
+
+            playPromise = music.play();
+
+        } catch (error) {
+
+            playRequestPending = false;
+
+            console.log("Music playback error:", error);
+
+            updateMusicButton();
+
+            return;
+
+        }
 
         if (playPromise !== undefined) {
 
@@ -1042,11 +1020,10 @@ document.addEventListener("visibilitychange", function() {
                 .then(function () {
 
                     userStartedMusic = true;
+
                     userPausedMusic = false;
 
                     updateMusicButton();
-
-                    removeInteractionListeners();
 
                     console.log("Wedding music is playing.");
 
@@ -1076,27 +1053,24 @@ document.addEventListener("visibilitychange", function() {
     }
 
 
-    // 1. ATTEMPT AUTOPLAY WHEN WEBSITE OPENS
+    // ATTEMPT AUTOPLAY ON WEBSITE LOAD
 
     playWeddingMusic();
 
 
-    // 2. FIRST TOUCH, SWIPE, SCROLL OR CLICK
+    // ======================================
+    // FIRST TOUCH ON SHOOTING STAR INTRO
+    // ======================================
 
-    function handleFirstInteraction(event) {
+    function handleStarTouch(event) {
 
-        // Ignore music button: it has its own handler
+        if (userPausedMusic) return;
 
-        if (
-            event.target instanceof Element &&
-            event.target.closest("#musicToggle")
-        ) {
-            return;
-        }
+        hideStarMessage();
 
-        if (!userStartedMusic && !userPausedMusic) {
+        // Attempt playback during the actual touch
 
-            // Call play directly during the interaction
+        if (!userStartedMusic && music.paused) {
 
             playWeddingMusic();
 
@@ -1105,53 +1079,22 @@ document.addEventListener("visibilitychange", function() {
     }
 
 
-    // FINGER TOUCH ON STAR INTRO
+    // TOUCH / POINTER INTERACTION ON INTRO
 
     if (intro) {
 
         intro.addEventListener(
-            "touchstart",
-            handleFirstInteraction,
-            { passive: true, once: true }
-        );
-
-        intro.addEventListener(
-            "touchmove",
-            handleFirstInteraction,
-            { passive: true, once: true }
-        );
-
-        intro.addEventListener(
             "pointerdown",
-            handleFirstInteraction,
-            { passive: true, once: true }
-        );
-
-        intro.addEventListener(
-            "wheel",
-            handleFirstInteraction,
+            handleStarTouch,
             { passive: true, once: true }
         );
 
     }
 
 
-    // ALSO SUPPORT CLICK AND KEYBOARD
-
-    document.addEventListener(
-        "click",
-        handleFirstInteraction,
-        true
-    );
-
-    document.addEventListener(
-        "keydown",
-        handleFirstInteraction,
-        true
-    );
-
-
-    // 3. ENTER INVITATION
+    // ======================================
+    // ENTER INVITATION BUTTON
+    // ======================================
 
     if (enterButton) {
 
@@ -1159,8 +1102,12 @@ document.addEventListener("visibilitychange", function() {
             "click",
             function () {
 
-                if (!userStartedMusic && !userPausedMusic) {
+                hideStarMessage();
+
+                if (!userPausedMusic && music.paused) {
+
                     playWeddingMusic();
+
                 }
 
             }
@@ -1169,7 +1116,51 @@ document.addEventListener("visibilitychange", function() {
     }
 
 
-    // 4. KEEP MUSIC PLAYING DURING SCROLLING
+    // ======================================
+    // OTHER FIRST USER INTERACTIONS
+    // ======================================
+
+    function handleOtherInteraction(event) {
+
+        if (
+            event.target instanceof Element &&
+            event.target.closest("#musicToggle")
+        ) {
+            return;
+        }
+
+        if (
+            intro &&
+            intro.contains(event.target)
+        ) {
+            return;
+        }
+
+        if (!userPausedMusic && music.paused) {
+
+            playWeddingMusic();
+
+        }
+
+    }
+
+
+    document.addEventListener(
+        "click",
+        handleOtherInteraction,
+        true
+    );
+
+    document.addEventListener(
+        "keydown",
+        handleOtherInteraction,
+        true
+    );
+
+
+    // ======================================
+    // RECOVER IF MUSIC STOPS UNEXPECTEDLY
+    // ======================================
 
     window.addEventListener(
         "scroll",
@@ -1180,7 +1171,9 @@ document.addEventListener("visibilitychange", function() {
                 userStartedMusic &&
                 !userPausedMusic
             ) {
+
                 playWeddingMusic();
+
             }
 
         },
@@ -1188,7 +1181,9 @@ document.addEventListener("visibilitychange", function() {
     );
 
 
-    // 5. PLAY / PAUSE BUTTON
+    // ======================================
+    // PLAY / PAUSE BUTTON
+    // ======================================
 
     if (musicToggle) {
 
@@ -1220,15 +1215,15 @@ document.addEventListener("visibilitychange", function() {
     }
 
 
-    // 6. SYNCHRONISE BUTTON WITH AUDIO
+    // ======================================
+    // AUDIO EVENT SYNCHRONISATION
+    // ======================================
 
     music.addEventListener("play", function () {
 
         userStartedMusic = true;
 
         updateMusicButton();
-
-        removeInteractionListeners();
 
     });
 
