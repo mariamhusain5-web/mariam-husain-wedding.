@@ -1055,27 +1055,59 @@ document.addEventListener("visibilitychange", function() {
 
 })();
 // ==========================================
-// 7. BACKGROUND WEDDING MUSIC
+// 7. AUTOMATIC WEDDING BACKGROUND MUSIC
 // ==========================================
 
 const music = document.getElementById("weddingMusic");
 const musicToggle = document.getElementById("musicToggle");
 
-if (music && musicToggle) {
+if (music) {
 
     music.volume = 0.35;
+
+    // Attempt autoplay as soon as website opens
+    music.play().then(() => {
+
+        if (musicToggle) {
+            musicToggle.innerHTML = "♫ Pause Music";
+        }
+
+    }).catch(() => {
+
+        // If autoplay is blocked, start on first interaction
+        function startMusic() {
+
+            music.play().then(() => {
+
+                if (musicToggle) {
+                    musicToggle.innerHTML = "♫ Pause Music";
+                }
+
+            }).catch(error => {
+                console.log("Music playback unavailable:", error);
+            });
+
+            document.removeEventListener("click", startMusic);
+            document.removeEventListener("touchstart", startMusic);
+
+        }
+
+        document.addEventListener("click", startMusic);
+        document.addEventListener("touchstart", startMusic);
+
+    });
+
+}
+
+// Music pause/play button
+if (music && musicToggle) {
 
     musicToggle.addEventListener("click", function () {
 
         if (music.paused) {
 
-            music.play()
-                .then(() => {
-                    musicToggle.innerHTML = "♫ Pause Music";
-                })
-                .catch(error => {
-                    console.error("Music playback failed:", error);
-                });
+            music.play();
+            musicToggle.innerHTML = "♫ Pause Music";
 
         } else {
 
