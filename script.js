@@ -463,3 +463,594 @@ document.addEventListener("visibilitychange", function() {
     }
 
 });
+
+/* =========================================
+   6. MARIAM & HUSAIN CONSTELLATION
+========================================= */
+
+(function () {
+
+    function startConstellation() {
+
+        const intro = document.getElementById(
+            "constellation-intro"
+        );
+
+        const canvas = document.getElementById(
+            "star-canvas"
+        );
+
+        const enterButton = document.getElementById(
+            "enter-invitation"
+        );
+
+        if (!intro || !canvas || !enterButton) return;
+
+        const ctx = canvas.getContext("2d");
+
+        if (!ctx) return;
+
+        let width;
+        let height;
+
+        let stars = [];
+        let shootingStars = [];
+
+        let animationFrame;
+
+        let lastShootingStar = 0;
+
+        let isClosed = false;
+
+        const startTime = performance.now();
+
+        const originalOverflow =
+            document.body.style.overflow;
+
+        document.body.style.overflow = "hidden";
+
+
+        /* =================================
+           CANVAS RESIZE
+        ================================= */
+
+        function resizeCanvas() {
+
+            const dpr = Math.min(
+                window.devicePixelRatio || 1,
+                2
+            );
+
+            width = window.innerWidth;
+            height = window.innerHeight;
+
+            canvas.width = width * dpr;
+            canvas.height = height * dpr;
+
+            canvas.style.width = width + "px";
+            canvas.style.height = height + "px";
+
+            ctx.setTransform(
+                dpr, 0, 0, dpr, 0, 0
+            );
+
+            createStars();
+        }
+
+
+        /* =================================
+           BACKGROUND STARS
+        ================================= */
+
+        function createStars() {
+
+            stars = [];
+
+            const totalStars = Math.min(
+                300,
+                Math.floor(
+                    (width * height) / 3500
+                )
+            );
+
+            for (let i = 0; i < totalStars; i++) {
+
+                stars.push({
+
+                    x: Math.random() * width,
+
+                    y: Math.random() * height,
+
+                    radius: Math.random() * 1.3 + 0.3,
+
+                    opacity: Math.random() * 0.65 + 0.2,
+
+                    speed: Math.random() * 0.002 + 0.001
+
+                });
+
+            }
+        }
+
+
+        /* =================================
+           MILKY WAY EFFECT
+        ================================= */
+
+        function drawMilkyWay() {
+
+            const glow = ctx.createRadialGradient(
+                width * 0.5,
+                height * 0.4,
+                10,
+                width * 0.5,
+                height * 0.4,
+                width * 0.65
+            );
+
+            glow.addColorStop(
+                0,
+                "rgba(100, 130, 170, 0.09)"
+            );
+
+            glow.addColorStop(
+                0.5,
+                "rgba(90, 115, 150, 0.035)"
+            );
+
+            glow.addColorStop(
+                1,
+                "rgba(0, 0, 0, 0)"
+            );
+
+            ctx.fillStyle = glow;
+
+            ctx.fillRect(
+                0, 0, width, height
+            );
+        }
+
+
+        /* =================================
+           SHOOTING STARS
+        ================================= */
+
+        function createShootingStar() {
+
+            shootingStars.push({
+
+                x: Math.random() * width * 0.8,
+
+                y: Math.random() * height * 0.45,
+
+                length: Math.random() * 65 + 35,
+
+                speed: Math.random() * 4 + 4,
+
+                opacity: 1,
+
+                angle: Math.PI / 5
+
+            });
+
+        }
+
+
+        function drawShootingStars() {
+
+            shootingStars.forEach(
+                function (star, index) {
+
+                    const tailX =
+                        star.x -
+                        Math.cos(star.angle) *
+                        star.length;
+
+                    const tailY =
+                        star.y -
+                        Math.sin(star.angle) *
+                        star.length;
+
+                    const gradient =
+                        ctx.createLinearGradient(
+                            tailX,
+                            tailY,
+                            star.x,
+                            star.y
+                        );
+
+                    gradient.addColorStop(
+                        0,
+                        "rgba(255, 220, 160, 0)"
+                    );
+
+                    gradient.addColorStop(
+                        1,
+                        `rgba(255, 239, 200, ${star.opacity})`
+                    );
+
+                    ctx.beginPath();
+
+                    ctx.moveTo(tailX, tailY);
+
+                    ctx.lineTo(star.x, star.y);
+
+                    ctx.strokeStyle = gradient;
+
+                    ctx.lineWidth = 1.3;
+
+                    ctx.shadowBlur = 8;
+
+                    ctx.shadowColor = "#ffe2a8";
+
+                    ctx.stroke();
+
+                    ctx.shadowBlur = 0;
+
+
+                    /* Shooting star head */
+
+                    ctx.beginPath();
+
+                    ctx.arc(
+                        star.x,
+                        star.y,
+                        1.7,
+                        0,
+                        Math.PI * 2
+                    );
+
+                    ctx.fillStyle = "#fff8e8";
+
+                    ctx.fill();
+
+
+                    /* Movement */
+
+                    star.x +=
+                        Math.cos(star.angle) *
+                        star.speed;
+
+                    star.y +=
+                        Math.sin(star.angle) *
+                        star.speed;
+
+                    star.opacity -= 0.008;
+
+
+                    if (
+                        star.opacity <= 0 ||
+                        star.x > width + 100 ||
+                        star.y > height + 100
+                    ) {
+
+                        shootingStars.splice(
+                            index,
+                            1
+                        );
+
+                    }
+
+                }
+            );
+
+        }
+
+
+        /* =================================
+           TWO MAIN CONSTELLATION STARS
+        ================================= */
+
+        function getConstellationPoints() {
+
+            return {
+
+                first: {
+                    x: width * 0.34,
+                    y: height * 0.39
+                },
+
+                second: {
+                    x: width * 0.66,
+                    y: height * 0.39
+                }
+
+            };
+
+        }
+
+
+        /* =================================
+           GLOWING STAR DRAWING
+        ================================= */
+
+        function drawMainStar(
+            x,
+            y,
+            size,
+            glow
+        ) {
+
+            ctx.save();
+
+            ctx.shadowBlur = glow;
+
+            ctx.shadowColor = "#f7d99b";
+
+            const gradient =
+                ctx.createRadialGradient(
+                    x, y, 0,
+                    x, y, size * 4
+                );
+
+            gradient.addColorStop(
+                0,
+                "#ffffff"
+            );
+
+            gradient.addColorStop(
+                0.3,
+                "#ffe9b8"
+            );
+
+            gradient.addColorStop(
+                1,
+                "rgba(255,220,150,0)"
+            );
+
+            ctx.fillStyle = gradient;
+
+            ctx.beginPath();
+
+            ctx.arc(
+                x,
+                y,
+                size * 4,
+                0,
+                Math.PI * 2
+            );
+
+            ctx.fill();
+
+            ctx.fillStyle = "#fff9e9";
+
+            ctx.beginPath();
+
+            ctx.arc(
+                x,
+                y,
+                size,
+                0,
+                Math.PI * 2
+            );
+
+            ctx.fill();
+
+            ctx.restore();
+
+        }
+
+
+        /* =================================
+           MAIN ANIMATION
+        ================================= */
+
+        function animate(now) {
+
+            if (isClosed) return;
+
+            ctx.clearRect(
+                0, 0, width, height
+            );
+
+            const elapsed = now - startTime;
+
+
+            /* Milky Way */
+
+            drawMilkyWay();
+
+
+            /* Background twinkling stars */
+
+            stars.forEach(function (star) {
+
+                const twinkle =
+                    0.55 +
+                    Math.sin(now * star.speed) *
+                    0.35;
+
+                ctx.beginPath();
+
+                ctx.arc(
+                    star.x,
+                    star.y,
+                    star.radius,
+                    0,
+                    Math.PI * 2
+                );
+
+                ctx.fillStyle =
+                    `rgba(255,245,220,${
+                        star.opacity * twinkle
+                    })`;
+
+                ctx.fill();
+
+            });
+
+
+            /* Shooting stars appear occasionally */
+
+            if (
+                now - lastShootingStar > 1800 &&
+                Math.random() < 0.035 &&
+                shootingStars.length < 2
+            ) {
+
+                createShootingStar();
+
+                lastShootingStar = now;
+
+            }
+
+            drawShootingStars();
+
+
+            const points =
+                getConstellationPoints();
+
+
+            /* Two special stars appear */
+
+            if (elapsed > 1200) {
+
+                const appear = Math.min(
+                    1,
+                    (elapsed - 1200) / 1200
+                );
+
+                ctx.globalAlpha = appear;
+
+                drawMainStar(
+                    points.first.x,
+                    points.first.y,
+                    2.5,
+                    28
+                );
+
+                drawMainStar(
+                    points.second.x,
+                    points.second.y,
+                    2.5,
+                    28
+                );
+
+                ctx.globalAlpha = 1;
+
+            }
+
+
+            /* Golden connecting constellation line */
+
+            if (elapsed > 2500) {
+
+                const progress = Math.min(
+                    1,
+                    (elapsed - 2500) / 1800
+                );
+
+                const lineEnd =
+                    points.first.x +
+                    (
+                        points.second.x -
+                        points.first.x
+                    ) * progress;
+
+                ctx.beginPath();
+
+                ctx.moveTo(
+                    points.first.x,
+                    points.first.y
+                );
+
+                ctx.lineTo(
+                    lineEnd,
+                    points.second.y
+                );
+
+                ctx.strokeStyle =
+                    "rgba(224,194,135,0.8)";
+
+                ctx.lineWidth = 1;
+
+                ctx.shadowBlur = 10;
+
+                ctx.shadowColor = "#e4c987";
+
+                ctx.stroke();
+
+                ctx.shadowBlur = 0;
+
+            }
+
+
+            animationFrame =
+                requestAnimationFrame(animate);
+
+        }
+
+
+        /* =================================
+           ENTER WEDDING INVITATION
+        ================================= */
+
+        function enterInvitation() {
+
+            if (isClosed) return;
+
+            isClosed = true;
+
+            intro.classList.add(
+                "intro-hidden"
+            );
+
+            document.body.style.overflow =
+                originalOverflow;
+
+            cancelAnimationFrame(
+                animationFrame
+            );
+
+            setTimeout(function () {
+
+                intro.style.display = "none";
+
+                shootingStars = [];
+
+                stars = [];
+
+            }, 1900);
+
+        }
+
+
+        enterButton.addEventListener(
+            "click",
+            enterInvitation
+        );
+
+
+        /* Start animation */
+
+        window.addEventListener(
+            "resize",
+            resizeCanvas
+        );
+
+        resizeCanvas();
+
+        animationFrame =
+            requestAnimationFrame(animate);
+
+    }
+
+
+    /* Wait until HTML is ready */
+
+    if (
+        document.readyState === "loading"
+    ) {
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            startConstellation
+        );
+
+    } else {
+
+        startConstellation();
+
+    }
+
+})();
