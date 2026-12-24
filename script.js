@@ -1,3 +1,4 @@
+
 // ==========================================
 // MARIAM & HUSAIN WEDDING WEBSITE
 // ==========================================
@@ -460,6 +461,7 @@ document.addEventListener("visibilitychange", function() {
 
 // ==========================================
 // 6. MARIAM & HUSAIN CONSTELLATION
+// TOUCH TO BEGIN
 // ==========================================
 
 (function () {
@@ -476,6 +478,10 @@ document.addEventListener("visibilitychange", function() {
 
         const enterButton = document.getElementById(
             "enter-invitation"
+        );
+
+        const touchMessage = document.getElementById(
+            "star-touch-message"
         );
 
         if (!intro || !canvas || !enterButton) return;
@@ -496,7 +502,11 @@ document.addEventListener("visibilitychange", function() {
 
         let isClosed = false;
 
-        const startTime = performance.now();
+        // CELEBRATION STARTS ONLY AFTER FIRST TOUCH
+
+        let celebrationStarted = false;
+
+        let startTime = 0;
 
         const originalOverflow =
             document.body.style.overflow;
@@ -504,7 +514,46 @@ document.addEventListener("visibilitychange", function() {
         document.body.style.overflow = "hidden";
 
 
+        // ======================================
+        // START CELEBRATION ON FIRST INTERACTION
+        // ======================================
+
+        function beginCelebration(event) {
+
+            if (celebrationStarted || isClosed) return;
+
+            // Ignore interactions outside the intro
+            if (
+                event &&
+                event.target instanceof Element &&
+                !event.target.closest("#constellation-intro")
+            ) {
+                return;
+            }
+
+            celebrationStarted = true;
+
+            // Start animation timing from the actual touch
+            startTime = performance.now();
+
+            // Reveal the constellation content
+            intro.classList.add("started");
+
+            // Hide the introductory message
+            if (touchMessage) {
+                touchMessage.classList.add("message-hidden");
+            }
+
+            console.log(
+                "Mariam & Husain celebration has begun!"
+            );
+
+        }
+
+
+        // ======================================
         // CANVAS RESIZE
+        // ======================================
 
         function resizeCanvas() {
 
@@ -530,7 +579,9 @@ document.addEventListener("visibilitychange", function() {
         }
 
 
+        // ======================================
         // BACKGROUND STARS
+        // ======================================
 
         function createStars() {
 
@@ -563,7 +614,9 @@ document.addEventListener("visibilitychange", function() {
         }
 
 
+        // ======================================
         // MILKY WAY EFFECT
+        // ======================================
 
         function drawMilkyWay() {
 
@@ -599,7 +652,9 @@ document.addEventListener("visibilitychange", function() {
         }
 
 
+        // ======================================
         // SHOOTING STARS
+        // ======================================
 
         function createShootingStar() {
 
@@ -723,7 +778,9 @@ document.addEventListener("visibilitychange", function() {
         }
 
 
+        // ======================================
         // TWO MAIN CONSTELLATION STARS
+        // ======================================
 
         function getConstellationPoints() {
 
@@ -744,7 +801,9 @@ document.addEventListener("visibilitychange", function() {
         }
 
 
+        // ======================================
         // GLOWING STAR DRAWING
+        // ======================================
 
         function drawMainStar(
             x,
@@ -813,7 +872,9 @@ document.addEventListener("visibilitychange", function() {
         }
 
 
+        // ======================================
         // MAIN ANIMATION
+        // ======================================
 
         function animate(now) {
 
@@ -822,8 +883,6 @@ document.addEventListener("visibilitychange", function() {
             ctx.clearRect(
                 0, 0, width, height
             );
-
-            const elapsed = now - startTime;
 
 
             // MILKY WAY
@@ -876,6 +935,21 @@ document.addEventListener("visibilitychange", function() {
 
             drawShootingStars();
 
+
+            // DO NOT SHOW MAIN STARS OR CONNECTING LINE
+            // UNTIL THE VISITOR TOUCHES THE INTRO SCREEN
+
+            if (!celebrationStarted) {
+
+                animationFrame =
+                    requestAnimationFrame(animate);
+
+                return;
+
+            }
+
+
+            const elapsed = now - startTime;
 
             const points =
                 getConstellationPoints();
@@ -961,7 +1035,9 @@ document.addEventListener("visibilitychange", function() {
         }
 
 
+        // ======================================
         // ENTER WEDDING INVITATION
+        // ======================================
 
         function enterInvitation() {
 
@@ -999,7 +1075,20 @@ document.addEventListener("visibilitychange", function() {
         );
 
 
+        // ======================================
+        // FIRST TOUCH / CLICK / TAP
+        // ======================================
+
+        intro.addEventListener(
+            "pointerdown",
+            beginCelebration,
+            { once: true }
+        );
+
+
+        // ======================================
         // START ANIMATION
+        // ======================================
 
         window.addEventListener(
             "resize",
@@ -1042,8 +1131,11 @@ document.addEventListener("visibilitychange", function() {
 (function () {
 
     const music = document.getElementById("weddingMusic");
+
     const musicToggle = document.getElementById("musicToggle");
+
     const intro = document.getElementById("constellation-intro");
+
     const enterButton = document.getElementById("enter-invitation");
 
     if (!music) return;
@@ -1054,7 +1146,9 @@ document.addEventListener("visibilitychange", function() {
     let userStartedMusic = false;
 
 
+    // ======================================
     // UPDATE MUSIC BUTTON
+    // ======================================
 
     function updateMusicButton() {
 
@@ -1067,7 +1161,9 @@ document.addEventListener("visibilitychange", function() {
     }
 
 
+    // ======================================
     // REMOVE FIRST-INTERACTION LISTENERS
+    // ======================================
 
     function removeInteractionListeners() {
 
@@ -1098,7 +1194,9 @@ document.addEventListener("visibilitychange", function() {
     }
 
 
+    // ======================================
     // PLAY MUSIC
+    // ======================================
 
     function playWeddingMusic() {
 
@@ -1138,16 +1236,20 @@ document.addEventListener("visibilitychange", function() {
     }
 
 
-    // 1. ATTEMPT AUTOPLAY AS SOON AS WEBSITE OPENS
+    // ======================================
+    // 1. ATTEMPT AUTOPLAY ON WEBSITE OPEN
+    // ======================================
 
     playWeddingMusic();
 
 
-    // 2. START MUSIC ON FIRST TOUCH / CLICK ANYWHERE
+    // ======================================
+    // 2. START MUSIC ON FIRST INTRO TOUCH
+    // ======================================
 
     function handleFirstInteraction(event) {
 
-        // Ignore the music button because it has its own handler
+        // Ignore the music button.
         if (
             event.target instanceof Element &&
             event.target.closest("#musicToggle")
@@ -1155,9 +1257,34 @@ document.addEventListener("visibilitychange", function() {
             return;
         }
 
+
+        // While the intro is waiting for its first touch,
+        // only an interaction on the intro should start music.
+
+        if (
+            intro &&
+            !intro.classList.contains("started")
+        ) {
+
+            if (
+                event.target instanceof Element &&
+                event.target.closest("#constellation-intro")
+            ) {
+
+                playWeddingMusic();
+
+            }
+
+            return;
+
+        }
+
+
+        // After the intro has started, allow other interactions
+        // to retry playback if the browser previously blocked it.
+
         if (!userStartedMusic && music.paused) {
 
-            // Call play() directly during the user interaction
             playWeddingMusic();
 
         }
@@ -1165,7 +1292,7 @@ document.addEventListener("visibilitychange", function() {
     }
 
 
-    // Listen for first touch, click, or keyboard interaction
+    // FIRST USER INTERACTION LISTENERS
 
     document.addEventListener(
         "pointerdown",
@@ -1192,7 +1319,9 @@ document.addEventListener("visibilitychange", function() {
     );
 
 
-    // 3. START MUSIC WHEN ENTER INVITATION IS PRESSED
+    // ======================================
+    // 3. MUSIC BACKUP WHEN ENTERING INVITATION
+    // ======================================
 
     if (enterButton) {
 
@@ -1212,7 +1341,9 @@ document.addEventListener("visibilitychange", function() {
     }
 
 
-    // 4. PLAY / PAUSE BACKUP BUTTON
+    // ======================================
+    // 4. PLAY / PAUSE MUSIC BUTTON
+    // ======================================
 
     if (musicToggle) {
 
@@ -1240,7 +1371,9 @@ document.addEventListener("visibilitychange", function() {
     }
 
 
-    // 5. KEEP BUTTON TEXT SYNCHRONISED WITH MUSIC
+    // ======================================
+    // 5. KEEP BUTTON TEXT SYNCHRONISED
+    // ======================================
 
     music.addEventListener(
         "play",
