@@ -802,3 +802,92 @@ footer p {
     padding-top: 12px;
     line-height: 1.8;
 }
+
+/* =====================================
+   WEDDING WEATHER LED TICKER
+===================================== */
+
+.weather-ticker {
+    width: 100%;
+    overflow: hidden;
+    background: #142B4A;
+    color: #E8D5B2;
+    padding: 12px 0;
+    white-space: nowrap;
+    border-bottom: 2px solid #A78345;
+    position: relative;
+    z-index: 999;
+}
+
+.ticker-track {
+    display: flex;
+    width: max-content;
+    animation: weddingTicker 35s linear infinite;
+    will-change: transform;
+}
+
+.ticker-content {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    gap: 55px;
+    padding-right: 55px;
+}
+
+.ticker-content span {
+    display: inline-block;
+    flex-shrink: 0;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    color: #E8D5B2;
+}
+
+.ticker-content strong {
+    color: #ffffff;
+    font-weight: 700;
+}
+
+.ticker-heading {
+    color: #ffffff !important;
+}
+
+.ticker-reminder {
+    color: #F5E6C9 !important;
+}
+
+@keyframes weddingTicker {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+.weather-ticker:hover .ticker-track {
+    animation-play-state: paused;
+}
+
+@media (max-width: 600px) {
+    .weather-ticker {
+        padding: 10px 0;
+    }
+
+    .ticker-content {
+        gap: 30px;
+        padding-right: 30px;
+    }
+
+    .ticker-content span {
+        font-size: 10px;
+        letter-spacing: 1px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ticker-track {
+        animation: none;
+    }
+}
