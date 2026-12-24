@@ -753,3 +753,15 @@ footer p {
     -webkit-text-fill-color: #FFFFFF !important;
     box-shadow: none !important;
 }
+
+
+/* RELIGIOUS INTRODUCTION - PURE BLACK */
+
+.hero-content .eyebrow,
+.hero-content .eyebrow *,
+.hero-content .religious-text {
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+    font-weight: 700 !important;
+    text-shadow: none !important;
+}
