@@ -1608,63 +1608,69 @@ footer p {
    STAR SCREEN INTRO MESSAGE
 ===================================== */
 
+/* =====================================
+   SILVER STAR TOUCH MESSAGE
+===================================== */
+
 #star-touch-message {
     position: fixed;
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
 
-    width: 90%;
-    max-width: 520px;
+    width: 92%;
+    max-width: 650px;
 
     text-align: center;
-
     z-index: 100001;
+
+    font-size: clamp(22px, 3vw, 32px);
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    line-height: 1.5;
+
+    color: #E8E8F0;
+
+    background: linear-gradient(
+        120deg,
+        #AEB4C0,
+        #FFFFFF,
+        #C5CAD5,
+        #FFFFFF,
+        #AEB4C0
+    );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    text-shadow:
+        0 0 8px rgba(220, 225, 240, 0.65),
+        0 0 18px rgba(210, 220, 255, 0.45),
+        0 0 30px rgba(255, 255, 255, 0.25);
 
     opacity: 1;
     visibility: visible;
-
     pointer-events: none;
 
-    animation: none;
-
-    transition:
-        opacity 0.5s ease,
-        visibility 0.5s ease;
+    transition: opacity 0.5s ease, visibility 0.5s ease;
 }
 
-/* HIDE MESSAGE AFTER FIRST TOUCH */
+/* HIDE AFTER TOUCH */
 
 #star-touch-message.message-hidden {
     opacity: 0;
     visibility: hidden;
 }
 
-/* HIDE NAMES BEFORE TOUCH */
-
-#constellation-intro:not(.started) .constellation-content {
-    opacity: 0;
-    visibility: hidden;
-}
-
-/* REVEAL NAMES AFTER TOUCH */
-
-#constellation-intro.started .constellation-content {
-    opacity: 1;
-    visibility: visible;
-
-    transition: opacity 1s ease;
-}
-
-/* MOBILE RESPONSIVENESS */
+/* MOBILE */
 
 @media screen and (max-width: 768px) {
-
     #star-touch-message {
         width: 90%;
-        max-width: 400px;
-        font-size: 15px;
-        padding: 0 10px;
+        max-width: 450px;
+        font-size: clamp(21px, 5vw, 27px);
+        letter-spacing: 1px;
+        padding: 0 12px;
     }
-
 }
