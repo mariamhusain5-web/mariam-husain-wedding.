@@ -787,7 +787,7 @@ footer p {
 /* MAKE BACKGROUND PHOTO MORE VISIBLE */
 
 .hero::before {
-    filter: blur(2px) brightness(0.85);
+    filter: blur(1px) brightness(0.80);
     opacity: 1;
 }
 
