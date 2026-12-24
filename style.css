@@ -847,3 +847,26 @@ footer p {
 }
 
 
+/* MAIN FUNCTION DETAILS - PURE BLACK */
+
+.hero-content .main-function h2,
+.hero-content .main-function .function-title,
+.hero-content .main-function .venue,
+.hero-content .function-title,
+.hero-content .venue {
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+    text-shadow: none !important;
+}
+
+/* Keep the text bold and clear */
+
+.hero-content .main-function h2 {
+    font-weight: 800 !important;
+}
+
+.hero-content .main-function .venue {
+    font-weight: 800 !important;
+    letter-spacing: 2px;
+}
+
