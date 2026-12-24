@@ -1054,19 +1054,36 @@ document.addEventListener("visibilitychange", function() {
     }
 
 })();
+// ==========================================
+// 7. BACKGROUND WEDDING MUSIC
+// ==========================================
+
 const music = document.getElementById("weddingMusic");
 const musicToggle = document.getElementById("musicToggle");
 
-music.volume = 0.35;
+if (music && musicToggle) {
 
-musicToggle.addEventListener("click", function () {
+    music.volume = 0.35;
 
-    if (music.paused) {
-        music.play();
-        musicToggle.innerHTML = "♫ Pause Music";
-    } else {
-        music.pause();
-        musicToggle.innerHTML = "♫ Play Music";
-    }
+    musicToggle.addEventListener("click", function () {
 
-});
+        if (music.paused) {
+
+            music.play()
+                .then(() => {
+                    musicToggle.innerHTML = "♫ Pause Music";
+                })
+                .catch(error => {
+                    console.error("Music playback failed:", error);
+                });
+
+        } else {
+
+            music.pause();
+            musicToggle.innerHTML = "♫ Play Music";
+
+        }
+
+    });
+
+}
