@@ -192,8 +192,6 @@ async function loadWeddingWeather() {
     ];
 
 
-    // WEATHER DESCRIPTION
-
     function getWeatherDescription(code) {
 
         if (code === 0) return "CLEAR SKY";
@@ -222,8 +220,6 @@ async function loadWeddingWeather() {
         return "PARTLY CLOUDY";
     }
 
-
-    // CLOTHING RECOMMENDATION
 
     function getClothingAdvice(
         minTemp,
@@ -282,8 +278,6 @@ async function loadWeddingWeather() {
     }
 
 
-    // UPDATE BOTH TICKER COPIES
-
     function updateTicker(city, weatherText, clothingAdvice) {
 
         const firstWeather = document.getElementById(
@@ -320,8 +314,6 @@ async function loadWeddingWeather() {
     }
 
 
-    // FETCH WEATHER FOR EACH CITY
-
     for (const city of cities) {
 
         try {
@@ -350,15 +342,11 @@ async function loadWeddingWeather() {
             const response = await fetch(url);
 
             if (!response.ok) {
-
                 throw new Error("Weather unavailable");
-
             }
 
             const data = await response.json();
 
-
-            // CURRENT WEATHER
 
             const currentTemp = Math.round(
                 data.current.temperature_2m
@@ -368,8 +356,6 @@ async function loadWeddingWeather() {
                 data.current.weather_code
             );
 
-
-            // DAILY FORECAST
 
             const minTemp = Math.round(
                 data.daily.temperature_2m_min[0]
@@ -386,8 +372,6 @@ async function loadWeddingWeather() {
                 data.daily.weather_code[0];
 
 
-            // WEATHER DISPLAY
-
             const weatherText =
                 currentTemp + "°C | " +
                 currentCondition +
@@ -395,31 +379,18 @@ async function loadWeddingWeather() {
                 " / LOW " + minTemp + "°C";
 
 
-            // CLOTHING DISPLAY
-
             const clothingAdvice = getClothingAdvice(
-
                 minTemp,
-
                 maxTemp,
-
                 rainChance,
-
                 forecastCode
-
             );
 
 
-            // UPDATE TICKER
-
             updateTicker(
-
                 city.name,
-
                 weatherText,
-
                 clothingAdvice
-
             );
 
 
@@ -438,13 +409,9 @@ async function loadWeddingWeather() {
             );
 
             updateTicker(
-
                 city.name,
-
                 "UPDATE UNAVAILABLE",
-
                 "Please check the local weather forecast."
-
             );
 
         }
@@ -520,8 +487,6 @@ document.addEventListener("visibilitychange", function() {
         document.body.style.overflow = "hidden";
 
 
-        // CANVAS RESIZE
-
         function resizeCanvas() {
 
             const dpr = Math.min(
@@ -545,8 +510,6 @@ document.addEventListener("visibilitychange", function() {
             createStars();
         }
 
-
-        // BACKGROUND STARS
 
         function createStars() {
 
@@ -578,8 +541,6 @@ document.addEventListener("visibilitychange", function() {
             }
         }
 
-
-        // MILKY WAY EFFECT
 
         function drawMilkyWay() {
 
@@ -614,8 +575,6 @@ document.addEventListener("visibilitychange", function() {
             );
         }
 
-
-        // SHOOTING STARS
 
         function createShootingStar() {
 
@@ -690,8 +649,6 @@ document.addEventListener("visibilitychange", function() {
                     ctx.shadowBlur = 0;
 
 
-                    // Shooting star head
-
                     ctx.beginPath();
 
                     ctx.arc(
@@ -706,8 +663,6 @@ document.addEventListener("visibilitychange", function() {
 
                     ctx.fill();
 
-
-                    // Movement
 
                     star.x +=
                         Math.cos(star.angle) *
@@ -739,8 +694,6 @@ document.addEventListener("visibilitychange", function() {
         }
 
 
-        // TWO MAIN CONSTELLATION STARS
-
         function getConstellationPoints() {
 
             return {
@@ -759,8 +712,6 @@ document.addEventListener("visibilitychange", function() {
 
         }
 
-
-        // GLOWING STAR DRAWING
 
         function drawMainStar(
             x,
@@ -829,8 +780,6 @@ document.addEventListener("visibilitychange", function() {
         }
 
 
-        // MAIN ANIMATION
-
         function animate(now) {
 
             if (isClosed) return;
@@ -841,13 +790,8 @@ document.addEventListener("visibilitychange", function() {
 
             const elapsed = now - startTime;
 
-
-            // Milky Way
-
             drawMilkyWay();
 
-
-            // Background twinkling stars
 
             stars.forEach(function (star) {
 
@@ -876,8 +820,6 @@ document.addEventListener("visibilitychange", function() {
             });
 
 
-            // Shooting stars appear occasionally
-
             if (
                 now - lastShootingStar > 1800 &&
                 Math.random() < 0.035 &&
@@ -896,8 +838,6 @@ document.addEventListener("visibilitychange", function() {
             const points =
                 getConstellationPoints();
 
-
-            // Two special stars appear
 
             if (elapsed > 1200) {
 
@@ -926,8 +866,6 @@ document.addEventListener("visibilitychange", function() {
 
             }
 
-
-            // Golden connecting constellation line
 
             if (elapsed > 2500) {
 
@@ -977,8 +915,6 @@ document.addEventListener("visibilitychange", function() {
         }
 
 
-        // ENTER WEDDING INVITATION
-
         function enterInvitation() {
 
             if (isClosed) return;
@@ -1015,8 +951,6 @@ document.addEventListener("visibilitychange", function() {
         );
 
 
-        // Start animation
-
         window.addEventListener(
             "resize",
             resizeCanvas
@@ -1029,8 +963,6 @@ document.addEventListener("visibilitychange", function() {
 
     }
 
-
-    // Wait until HTML is ready
 
     if (
         document.readyState === "loading"
@@ -1051,87 +983,111 @@ document.addEventListener("visibilitychange", function() {
 
 
 // ==========================================
-// 7. AUTOMATIC WEDDING BACKGROUND MUSIC
+// 7. WEDDING BACKGROUND MUSIC
+// AUTOPLAY + FIRST TOUCH + MUSIC BUTTON
 // ==========================================
 
-const music = document.getElementById("weddingMusic");
-const musicToggle = document.getElementById("musicToggle");
+(function () {
 
-if (music) {
+    const music = document.getElementById("weddingMusic");
+
+    const musicToggle = document.getElementById("musicToggle");
+
+    const intro = document.getElementById("constellation-intro");
+
+    if (!music) return;
 
     music.volume = 0.35;
     music.loop = true;
 
+    let musicStarted = false;
 
-    // UPDATE MUSIC BUTTON
+
+    // UPDATE BUTTON TEXT
 
     function updateMusicButton() {
 
-        if (musicToggle) {
+        if (!musicToggle) return;
 
-            musicToggle.textContent =
-                music.paused
-                    ? "♫ Play Music"
-                    : "♫ Pause Music";
+        musicToggle.textContent = music.paused
+            ? "♫ Play Music"
+            : "♫ Pause Music";
+
+    }
+
+
+    // PLAY MUSIC
+
+    function playWeddingMusic() {
+
+        const playPromise = music.play();
+
+        if (playPromise !== undefined) {
+
+            playPromise
+                .then(function () {
+
+                    musicStarted = true;
+
+                    updateMusicButton();
+
+                    console.log("Wedding music started.");
+
+                })
+                .catch(function (error) {
+
+                    updateMusicButton();
+
+                    console.log(
+                        "Browser waiting for user interaction:",
+                        error
+                    );
+
+                });
 
         }
 
     }
 
 
-    // PLAY MUSIC SAFELY
-
-    function playWeddingMusic() {
-
-        music.play()
-            .then(function() {
-
-                updateMusicButton();
-
-            })
-            .catch(function(error) {
-
-                console.log(
-                    "Music playback unavailable:",
-                    error
-                );
-
-                updateMusicButton();
-
-            });
-
-    }
-
-
-    // ATTEMPT AUTOPLAY WHEN WEBSITE OPENS
+    // TRY AUTOPLAY ON WEBSITE OPEN
 
     playWeddingMusic();
 
 
-    // FALLBACK IF BROWSER BLOCKS AUTOPLAY
+    // START MUSIC ON FIRST TOUCH / CLICK
 
-    function firstInteraction(event) {
+    function startMusicOnFirstTouch() {
 
-        // Let the music button handle its own click.
-        if (
-            event.target.closest &&
-            event.target.closest("#musicToggle")
-        ) {
-            return;
-        }
+        if (!musicStarted && music.paused) {
 
-        if (music.paused) {
             playWeddingMusic();
+
         }
+
+        removeFirstTouchListeners();
+
+    }
+
+
+    function removeFirstTouchListeners() {
 
         document.removeEventListener(
             "pointerdown",
-            firstInteraction
+            startMusicOnFirstTouch,
+            true
+        );
+
+        document.removeEventListener(
+            "touchstart",
+            startMusicOnFirstTouch,
+            true
         );
 
         document.removeEventListener(
             "keydown",
-            firstInteraction
+            startMusicOnFirstTouch,
+            true
         );
 
     }
@@ -1139,22 +1095,55 @@ if (music) {
 
     document.addEventListener(
         "pointerdown",
-        firstInteraction
+        startMusicOnFirstTouch,
+        true
+    );
+
+    document.addEventListener(
+        "touchstart",
+        startMusicOnFirstTouch,
+        {
+            capture: true,
+            passive: true
+        }
     );
 
     document.addEventListener(
         "keydown",
-        firstInteraction
+        startMusicOnFirstTouch,
+        true
     );
 
 
-    // PLAY / PAUSE BUTTON
+    // ENTER INVITATION ALSO STARTS MUSIC
+
+    const enterButton = document.getElementById(
+        "enter-invitation"
+    );
+
+    if (enterButton) {
+
+        enterButton.addEventListener(
+            "click",
+            function () {
+
+                if (music.paused) {
+                    playWeddingMusic();
+                }
+
+            }
+        );
+
+    }
+
+
+    // MANUAL PLAY / PAUSE BUTTON
 
     if (musicToggle) {
 
         musicToggle.addEventListener(
             "click",
-            function(event) {
+            function (event) {
 
                 event.stopPropagation();
 
@@ -1176,11 +1165,17 @@ if (music) {
     }
 
 
-    // KEEP BUTTON TEXT IN SYNC
+    // KEEP BUTTON SYNCHRONISED
 
     music.addEventListener(
         "play",
-        updateMusicButton
+        function () {
+
+            musicStarted = true;
+
+            updateMusicButton();
+
+        }
     );
 
     music.addEventListener(
@@ -1188,4 +1183,11 @@ if (music) {
         updateMusicButton
     );
 
-}
+    music.addEventListener(
+        "ended",
+        updateMusicButton
+    );
+
+    updateMusicButton();
+
+})();
