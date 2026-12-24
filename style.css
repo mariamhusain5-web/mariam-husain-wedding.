@@ -1317,3 +1317,220 @@ footer p {
     }
 
 }
+
+/* =========================================
+   CONSTELLATION INTRODUCTION
+========================================= */
+
+#constellation-intro {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    z-index: 99999;
+    overflow: hidden;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 45%,
+            #172b49 0%,
+            #0b1930 48%,
+            #030914 100%
+        );
+
+    opacity: 1;
+    visibility: visible;
+
+    transition:
+        opacity 1.8s ease,
+        visibility 1.8s ease;
+}
+
+#star-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.constellation-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    padding: 25px;
+    text-align: center;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.celestial-subtitle {
+    color: #d7bd83;
+    font-size: 11px;
+    letter-spacing: 5px;
+    margin-bottom: 35px;
+    opacity: 0;
+
+    animation: celestialText 2s ease 1s forwards;
+}
+
+.constellation-names {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    color: #f1dfb6;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(38px, 8vw, 76px);
+    font-weight: 400;
+
+    text-shadow:
+        0 0 12px rgba(255, 221, 160, 0.4),
+        0 0 30px rgba(255, 221, 160, 0.2);
+
+    opacity: 0;
+    animation: celestialText 2s ease 3s forwards;
+}
+
+.constellation-names .ampersand {
+    color: #c9a86b;
+    font-style: italic;
+}
+
+.celestial-divider {
+    width: 0;
+    height: 1px;
+    margin: 25px auto;
+
+    background: linear-gradient(
+        to right,
+        transparent,
+        #d7bd83,
+        transparent
+    );
+
+    animation: dividerGrow 1.8s ease 3.8s forwards;
+}
+
+.celestial-message {
+    color: #e2d6bd;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(13px, 3vw, 18px);
+    letter-spacing: 1px;
+    opacity: 0;
+
+    animation: celestialText 2s ease 4.2s forwards;
+}
+
+#enter-invitation {
+    margin-top: 42px;
+    padding: 15px 30px;
+
+    border: 1px solid rgba(215, 189, 131, 0.8);
+    border-radius: 2px;
+
+    background: rgba(215, 189, 131, 0.07);
+    color: #e8d5a9;
+
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+
+    cursor: pointer;
+    opacity: 0;
+
+    animation: celestialText 1.5s ease 5.2s forwards;
+
+    transition: all 0.4s ease;
+}
+
+#enter-invitation span {
+    margin-left: 8px;
+    color: #e4c987;
+}
+
+#enter-invitation:hover {
+    background: rgba(215, 189, 131, 0.2);
+    box-shadow: 0 0 25px rgba(215, 189, 131, 0.3);
+    transform: translateY(-3px);
+}
+
+.tap-instruction {
+    position: absolute;
+    top: calc(100% + 65px);
+    width: 100%;
+
+    color: rgba(230, 216, 188, 0.55);
+    font-size: 9px;
+    letter-spacing: 3px;
+}
+
+@keyframes celestialText {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes dividerGrow {
+    from { width: 0; }
+    to { width: 180px; }
+}
+
+/* Smooth reveal */
+
+#constellation-intro.intro-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+
+    .celestial-subtitle {
+        font-size: 9px;
+        letter-spacing: 3px;
+    }
+
+    .constellation-names {
+        gap: 7px;
+    }
+
+    .celestial-message {
+        max-width: 290px;
+        line-height: 1.8;
+    }
+
+    #enter-invitation {
+        padding: 14px 23px;
+        font-size: 10px;
+    }
+}
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #constellation-intro *,
+    #constellation-intro {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
