@@ -27,6 +27,12 @@ body {
     background: var(--ivory);
     color: var(--text);
     font-family: 'Montserrat', sans-serif;
+    line-height: 1.7;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
 }
 
 
@@ -35,268 +41,194 @@ body {
 ===================================== */
 
 .navbar {
-    min-height: 85px;
+    width: 100%;
+    padding: 16px 7%;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0 8%;
     background: var(--ivory);
+    position: relative;
+    z-index: 10;
+    border-bottom: 1px solid rgba(150, 115, 66, 0.2);
 }
 
 .logo {
     font-family: 'Cormorant Garamond', serif;
-    font-size: 32px;
-    color: var(--dark);
-    text-decoration: none;
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--heading);
+    letter-spacing: 2px;
 }
 
-.logo span,
-footer span {
-    color: var(--gold);
+.logo span {
+    color: var(--antique-gold);
 }
 
-nav {
+.navbar nav {
     display: flex;
     gap: 35px;
 }
 
-nav a {
-    text-decoration: none;
-    color: var(--dark);
+.navbar nav a {
     font-size: 12px;
-    letter-spacing: 2px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--dark);
+    transition: 0.3s;
+}
+
+.navbar nav a:hover {
+    color: var(--antique-gold);
 }
 
 .nav-button {
-    text-decoration: none;
     border: 1px solid var(--gold);
-    padding: 12px 24px;
-    color: var(--dark);
+    padding: 9px 22px;
+    color: var(--heading);
     font-size: 11px;
-    letter-spacing: 2px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    transition: 0.3s;
+}
+
+.nav-button:hover {
+    background: var(--gold);
+    color: var(--white);
 }
 
 
 /* =====================================
-   HERO SECTION AND BACKGROUND IMAGE
+   HERO / INVITATION
 ===================================== */
 
 .hero {
     position: relative;
+    isolation: isolate;
     min-height: 750px;
-    padding: 70px 20px 50px;
-    text-align: center;
-
+    padding: 75px 20px 55px;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-
-    background-image: none !important;
-    background-size: cover;
-    background-position: center 20%;
-    background-repeat: no-repeat;
-
+    text-align: center;
     overflow: hidden;
-    isolation: isolate;
+    background: #4B4037;
 }
-
-/* Blurred background photograph */
 
 .hero::before {
     content: "";
     position: absolute;
     inset: -8px;
-    z-index: -1;
-
-    background-image:
-        linear-gradient(
-            rgba(20, 20, 20, 0.18),
-            rgba(20, 20, 20, 0.22)
-        ),
-        url("./couple.jpg");
-
+    z-index: -2;
+    background-image: url("./couple.jpg");
+    background-position: center;
     background-size: cover;
-    background-position: center 20%;
     background-repeat: no-repeat;
-
     filter: blur(3px);
-    transform: scale(1.02);
+    transform: scale(1.03);
 }
 
-.hero-content,
-.countdown-container {
-    position: relative;
-    z-index: 2;
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: rgba(20, 20, 20, 0.28);
 }
 
 .hero-content {
-    max-width: 850px;
     width: 100%;
-    padding: 35px 30px;
-
+    max-width: 900px;
+    padding: 35px 25px;
     background: rgba(250, 248, 244, 0.12);
-
-    border: none;
-    box-shadow: none;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    position: relative;
+    z-index: 1;
 }
 
-
-/* =====================================
-   BISMILLAH
-===================================== */
-
-.hero-content .arabic {
-    color: #FFFFFF !important;
-    -webkit-text-fill-color: #FFFFFF !important;
+.arabic {
+    color: #FFFFFF;
     font-size: 36px;
-    font-weight: 800;
-
-    text-shadow:
-        0 2px 5px rgba(0, 0, 0, 0.9),
-        0 0 12px rgba(0, 0, 0, 0.55);
-
-    margin-bottom: 30px;
-}
-
-
-/* =====================================
-   RELIGIOUS INTRODUCTION
-===================================== */
-
-.hero-content .eyebrow {
-    font-size: 15px;
-    letter-spacing: 2px;
     line-height: 1.8;
-    font-weight: 700;
-
-    color: #FFFFFF !important;
-    -webkit-text-fill-color: #FFFFFF !important;
-
-    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
     margin-bottom: 20px;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
 }
 
+.eyebrow {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    line-height: 1.9;
+}
 
-/* =====================================
-   FAMILY INVITATION
-===================================== */
-
-.family-invitation {
-    display: inline-block;
-
-    background: rgba(255, 255, 255, 0.88);
-
+/* Religious introduction in black */
+.hero-content .eyebrow,
+.hero-content .eyebrow * {
     color: #000000 !important;
     -webkit-text-fill-color: #000000 !important;
-
-    font-size: 21px;
-    font-weight: 900;
-    letter-spacing: 3px;
-
-    padding: 12px 24px;
-    margin: 20px 0 28px;
-
-    border: 1px solid #FFFFFF;
-    border-radius: 3px;
-
     text-shadow: none !important;
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
-}
-
-
-/* =====================================
-   INVITATION TEXT
-===================================== */
-
-.invitation-text {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 25px;
-    line-height: 1.6;
-    font-weight: 600;
-
-    color: #FFFFFF !important;
-    -webkit-text-fill-color: #FFFFFF !important;
-
-    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.7);
-}
-
-
-/* =====================================
-   COUPLE NAMES
-===================================== */
-
-.hero h1,
-.couple-names h1 {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(55px, 8vw, 85px);
     font-weight: 700;
-    margin: 15px 0;
-
-    color: #000000 !important;
-    -webkit-text-fill-color: #000000 !important;
-
-    text-shadow: none !important;
 }
-
-/* Ampersand remains white */
-
-.hero-content .ampersand {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 58px;
-    font-style: italic;
-    font-weight: 700;
-    margin: 12px 0;
-
-    color: #FFFFFF !important;
-    -webkit-text-fill-color: #FFFFFF !important;
-
-    text-shadow:
-        0 2px 6px rgba(0, 0, 0, 0.9),
-        0 0 12px rgba(0, 0, 0, 0.55);
-}
-
-
-/* =====================================
-   GOLD DIVIDER
-===================================== */
 
 .gold-line {
     width: 75px;
-    height: 2px;
+    height: 1px;
     background: var(--antique-gold);
-    margin: 25px auto;
+    margin: 24px auto;
 }
 
+.family-invitation {
+    display: inline-block;
+    padding: 8px 22px;
+    margin: 12px auto 20px;
+    background: rgba(255, 255, 255, 0.88);
+    color: #000000;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
 
-/* =====================================
-   BRIDE AND GROOM DETAILS
-===================================== */
+.invitation-text {
+    max-width: 650px;
+    margin: 0 auto 25px;
+    color: #FFFFFF;
+    font-size: 15px;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.8);
+}
 
 .person-details {
-    margin: 18px auto;
-    text-align: center;
+    margin: 18px 0;
 }
 
 .person-details h1 {
+    display: inline-block;
+    padding: 4px 18px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.28);
+    color: #000000;
     font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(38px, 5vw, 52px);
+    font-size: 58px;
     font-weight: 600;
-    margin-bottom: 8px;
-
-    color: #000000 !important;
+    line-height: 1.2;
+    text-shadow: none;
+    box-shadow: 0 2px 10px rgba(255, 255, 255, 0.15);
 }
 
 .person-details p {
-    font-family: 'Montserrat', sans-serif;
+    margin-top: 5px;
+    color: #FFFFFF;
     font-size: 13px;
-    line-height: 1.9;
-    font-weight: 500;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.9);
+}
 
-    color: #FFFFFF !important;
-    -webkit-text-fill-color: #FFFFFF !important;
-
-    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.7);
+.ampersand {
+    margin: 8px 0;
+    color: #FFFFFF;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 42px;
+    font-weight: 400;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
 }
 
 
@@ -305,47 +237,31 @@ nav a {
 ===================================== */
 
 .main-function {
-    margin: 28px auto;
-    text-align: center;
+    margin: 22px auto;
 }
 
 .main-function h2 {
+    color: #000000;
     font-family: 'Cormorant Garamond', serif;
-    font-size: 32px;
-    font-weight: 800;
-    letter-spacing: 3px;
-
-    color: #000000 !important;
-    -webkit-text-fill-color: #000000 !important;
-
-    text-shadow: none !important;
+    font-size: 25px;
+    font-weight: 700;
+    text-shadow: 0 1px 3px rgba(255, 255, 255, 0.7);
 }
 
 .function-title {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 22px;
-    font-style: italic;
+    margin-top: 4px;
+    color: #000000;
+    font-size: 13px;
     font-weight: 700;
-    margin: 5px 0;
-
-    color: #000000 !important;
-    -webkit-text-fill-color: #000000 !important;
-
-    text-shadow: none !important;
+    letter-spacing: 1px;
 }
 
-.main-function .venue,
-.hero-content .venue {
-    margin-top: 12px;
-    font-size: 12px;
-    letter-spacing: 2px;
-    line-height: 1.8;
-    font-weight: 800;
-
-    color: #000000 !important;
-    -webkit-text-fill-color: #000000 !important;
-
-    text-shadow: none !important;
+.venue {
+    margin-top: 4px;
+    color: #000000;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
 }
 
 
@@ -355,23 +271,22 @@ nav a {
 
 .primary-button {
     display: inline-block;
-    background: var(--gold);
-    color: var(--white);
-    border: none;
-
-    padding: 16px 30px;
-    margin-top: 35px;
-
-    text-decoration: none;
-    font-size: 10px;
+    margin-top: 22px;
+    padding: 13px 30px;
+    border: 1px solid var(--antique-gold);
+    background: var(--antique-gold);
+    color: #FFFFFF;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
     letter-spacing: 2px;
-
     cursor: pointer;
     transition: 0.3s;
 }
 
 .primary-button:hover {
-    background: var(--dark);
+    background: transparent;
+    color: var(--heading);
 }
 
 
@@ -380,122 +295,192 @@ nav a {
 ===================================== */
 
 .countdown-container {
-    margin-top: 55px;
-    padding: 20px 30px;
-
-    background: rgba(250, 248, 244, 0.88);
-    border: 1px solid rgba(167, 131, 69, 0.35);
-    border-radius: 5px;
+    position: relative;
+    z-index: 1;
+    margin-top: 40px;
+    text-align: center;
+    color: #FFFFFF;
 }
 
 .countdown-container > p {
+    margin-bottom: 15px;
     font-size: 11px;
     letter-spacing: 3px;
-    margin-bottom: 25px;
-
-    color: var(--dark);
-    font-weight: 700;
+    font-weight: 500;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.8);
 }
 
 .countdown {
     display: flex;
     justify-content: center;
-    gap: 35px;
+    gap: 16px;
 }
 
 .countdown div {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
+    min-width: 75px;
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.85);
+    color: var(--heading);
 }
 
 .countdown span {
+    display: block;
     font-family: 'Cormorant Garamond', serif;
-    font-size: 35px;
-    color: var(--heading);
-    font-weight: 700;
+    font-size: 30px;
+    font-weight: 600;
 }
 
 .countdown small {
+    display: block;
     font-size: 10px;
-    color: var(--gold);
-    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
 }
 
 
 /* =====================================
-   GENERAL SECTIONS
+   EVENTS SECTION
 ===================================== */
 
 .section-padding {
-    padding: 100px 10%;
+    padding: 85px 8%;
+}
+
+.events {
+    background: #F0EBE3;
     text-align: center;
 }
 
+.events > .eyebrow,
+.rsvp > .eyebrow {
+    color: var(--gold);
+    font-weight: 600;
+}
+
 .section-title {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 55px;
-    font-weight: 400;
+    margin-top: 8px;
     color: var(--heading);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 48px;
+    font-weight: 600;
 }
 
 .section-description {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 23px;
-    max-width: 550px;
-    margin: 0 auto 50px;
-    line-height: 1.6;
-    color: var(--text);
+    max-width: 650px;
+    margin: 0 auto 35px;
+    color: var(--secondary);
+    font-size: 14px;
 }
 
 
 /* =====================================
-   EVENTS
+   FAMILY HEADINGS
 ===================================== */
 
-.events {
-    background: #F0EBE3;
+.family-events {
+    max-width: 850px;
+    margin: 55px auto 0;
 }
+
+.family-heading {
+    margin-bottom: 25px;
+    padding: 25px 15px 18px;
+    border-top: 1px solid rgba(150, 115, 66, 0.35);
+    border-bottom: 1px solid rgba(150, 115, 66, 0.35);
+}
+
+.family-label {
+    color: var(--gold);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 3px;
+}
+
+.family-heading h3 {
+    margin-top: 4px;
+    color: var(--heading);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 31px;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+.small-gold-line {
+    width: 45px;
+    height: 1px;
+    margin: 12px auto 0;
+    background: var(--antique-gold);
+}
+
+.groom-events {
+    margin-top: 75px;
+}
+
+
+/* =====================================
+   EVENT CARDS
+===================================== */
 
 .event-list {
     max-width: 750px;
-    margin: auto;
-    text-align: left;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
 }
 
 .event-item {
     display: flex;
-    gap: 35px;
-    align-items: flex-start;
+    align-items: center;
+    gap: 25px;
+    padding: 24px 30px;
+    background: rgba(255, 255, 255, 0.65);
+    border: 1px solid rgba(150, 115, 66, 0.16);
+    text-align: left;
+    transition: 0.3s;
+}
 
-    padding: 35px 15px;
-    border-bottom: 1px solid var(--light-gold);
+.event-item:hover {
+    background: #FFFFFF;
+    border-color: rgba(150, 115, 66, 0.45);
+    transform: translateY(-2px);
 }
 
 .event-number {
+    min-width: 42px;
+    color: var(--antique-gold);
     font-family: 'Cormorant Garamond', serif;
-    font-size: 35px;
-    color: var(--gold);
+    font-size: 28px;
+    font-weight: 600;
+}
+
+.event-details {
+    flex: 1;
 }
 
 .event-item h3 {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 30px;
-    margin-bottom: 10px;
+    margin-bottom: 5px;
     color: var(--heading);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 25px;
+    font-weight: 600;
 }
 
 .event-item p {
-    font-size: 13px;
-    line-height: 2;
-    color: var(--text);
+    color: var(--secondary);
+    font-size: 12px;
+    line-height: 1.8;
 }
 
 .event-item a {
-    color: #76552F;
-    text-decoration: underline;
-    cursor: pointer;
+    display: inline-block;
+    margin-top: 5px;
+    color: var(--gold);
+    font-size: 11px;
     font-weight: 600;
+    letter-spacing: 1px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
 }
 
 .event-item a:hover {
@@ -504,68 +489,65 @@ nav a {
 
 
 /* =====================================
-   RSVP
+   RSVP SECTION
 ===================================== */
 
 .rsvp {
     background: var(--ivory);
-    color: var(--dark);
+    text-align: center;
 }
 
 .rsvp form {
-    max-width: 500px;
-    margin: auto;
+    width: 100%;
+    max-width: 520px;
+    margin: 35px auto 0;
+    display: flex;
+    flex-direction: column;
     text-align: left;
 }
 
 .rsvp label {
-    display: block;
+    margin: 15px 0 7px;
+    color: var(--heading);
     font-size: 12px;
-    margin: 22px 0 10px;
-
-    color: var(--dark);
-    font-weight: 600;
+    font-weight: 500;
 }
 
 .rsvp input,
 .rsvp select,
 .rsvp textarea {
     width: 100%;
-    padding: 15px;
-
-    border: 1px solid #BBA98E;
-    background: #FFFFFF;
-
-    font-family: inherit;
-    font-size: 13px;
-    color: var(--dark);
+    padding: 13px 14px;
+    border: 1px solid #D8CFC2;
+    border-radius: 0;
     outline: none;
+    background: #FFFFFF;
+    color: var(--dark);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
 }
 
 .rsvp input:focus,
 .rsvp select:focus,
 .rsvp textarea:focus {
-    border-color: var(--gold);
-}
-
-.rsvp input::placeholder,
-.rsvp textarea::placeholder {
-    color: #776B5F;
+    border-color: var(--antique-gold);
 }
 
 .rsvp textarea {
-    min-height: 100px;
+    min-height: 110px;
     resize: vertical;
 }
 
-.rsvp button {
+.rsvp form .primary-button {
     width: 100%;
+    margin-top: 25px;
 }
 
 #responseMessage {
     margin-top: 20px;
+    color: var(--heading);
     font-size: 13px;
-    color: var(--dark);
+    font-weight: 500;
 }
 
 
@@ -574,33 +556,38 @@ nav a {
 ===================================== */
 
 footer {
+    padding: 45px 20px;
+    background: #35291F;
+    color: #FFFFFF;
     text-align: center;
-    background: #EEE7DD;
-    padding: 55px 20px;
-    color: var(--dark);
 }
 
 footer h2 {
+    color: #FFFFFF;
     font-family: 'Cormorant Garamond', serif;
-    font-size: 42px;
-    font-weight: 400;
-    margin-bottom: 15px;
-    color: var(--heading);
+    font-size: 38px;
+    font-weight: 500;
+}
+
+footer h2 span {
+    color: #D8B77D;
 }
 
 footer p {
+    margin-top: 8px;
+    color: #E7DCCB;
     font-size: 12px;
-    line-height: 2;
-    color: var(--text);
 }
 
 .footer-date {
-    margin-top: 15px;
-    letter-spacing: 3px;
+    margin-top: 18px;
+    letter-spacing: 2px;
+    font-size: 10px;
 }
 
 .copyright {
-    margin-top: 35px;
+    margin-top: 25px;
+    color: #BDA987;
     font-size: 9px;
     letter-spacing: 2px;
 }
@@ -613,69 +600,61 @@ footer p {
 @media (max-width: 700px) {
 
     .navbar {
-        padding: 15px 5%;
-        height: auto;
+        padding: 13px 5%;
         flex-wrap: wrap;
-        gap: 15px;
+        gap: 12px;
     }
 
-    nav {
-        gap: 15px;
+    .logo {
+        font-size: 25px;
     }
 
-    nav a {
+    .navbar nav {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        gap: 25px;
+    }
+
+    .navbar nav a {
         font-size: 10px;
-        letter-spacing: 1px;
     }
 
     .nav-button {
-        display: none;
+        padding: 7px 13px;
+        font-size: 9px;
     }
 
     .hero {
-        min-height: 680px;
-        padding: 55px 12px 35px;
-        background-position: center 30%;
-    }
-
-    .hero::before {
-        background-position: center 30%;
-        filter: blur(3px);
+        min-height: auto;
+        padding: 45px 12px 40px;
     }
 
     .hero-content {
-        max-width: 100%;
-        padding: 25px 15px;
-        background: rgba(250, 248, 244, 0.12);
+        padding: 25px 13px;
     }
 
     .arabic {
-        font-size: 30px;
-        margin-bottom: 22px;
+        font-size: 28px;
     }
 
     .hero-content .eyebrow {
-        font-size: 12px;
+        font-size: 9px;
         letter-spacing: 1px;
     }
 
     .family-invitation {
-        font-size: 16px;
-        letter-spacing: 2px;
-        padding: 10px 14px;
-    }
-
-    .hero h1,
-    .couple-names h1 {
-        font-size: clamp(45px, 11vw, 65px);
-    }
-
-    .hero-content .ampersand {
-        font-size: 48px;
+        font-size: 19px;
+        padding: 7px 12px;
+        letter-spacing: 1px;
     }
 
     .invitation-text {
-        font-size: 20px;
+        font-size: 12px;
+    }
+
+    .person-details h1 {
+        font-size: 45px;
     }
 
     .person-details p {
@@ -683,76 +662,74 @@ footer p {
     }
 
     .main-function h2 {
-        font-size: 25px;
-        letter-spacing: 2px;
-    }
-
-    .function-title {
         font-size: 19px;
     }
 
-    .main-function .venue {
-        font-size: 9px;
-        letter-spacing: 1px;
-    }
-
-    .countdown-container {
-        margin-top: 40px;
-        padding: 15px;
+    .function-title,
+    .venue {
+        font-size: 11px;
     }
 
     .countdown {
-        gap: 20px;
+        gap: 7px;
+    }
+
+    .countdown div {
+        min-width: 62px;
+        padding: 8px 5px;
     }
 
     .countdown span {
-        font-size: 28px;
+        font-size: 24px;
+    }
+
+    .countdown small {
+        font-size: 8px;
     }
 
     .section-padding {
-        padding: 75px 7%;
+        padding: 60px 6%;
     }
 
     .section-title {
-        font-size: 43px;
+        font-size: 38px;
+    }
+
+    .section-description {
+        font-size: 12px;
+    }
+
+    .family-events {
+        margin-top: 40px;
+    }
+
+    .family-heading h3 {
+        font-size: 26px;
     }
 
     .event-item {
-        gap: 20px;
+        gap: 14px;
+        padding: 18px 15px;
+    }
+
+    .event-number {
+        min-width: 30px;
+        font-size: 23px;
     }
 
     .event-item h3 {
-        font-size: 25px;
+        font-size: 21px;
     }
 
     .event-item p {
-        font-size: 12px;
+        font-size: 11px;
+    }
+
+    .groom-events {
+        margin-top: 55px;
+    }
+
+    footer h2 {
+        font-size: 32px;
     }
 }
-
-
-/* SOFT WHITE HIGHLIGHT BEHIND MARIAM & HUSAIN */
-
-.hero-content h1,
-.hero-content .couple-names h1 {
-    display: inline-block;
-    background: rgba(255, 255, 255, 0.28);
-    padding: 4px 18px;
-    border-radius: 4px;
-    color: #000000 !important;
-    -webkit-text-fill-color: #000000 !important;
-    text-shadow: none !important;
-    box-shadow: 0 2px 10px rgba(255, 255, 255, 0.15);
-}
-
-/* Keep ampersand white without a highlight */
-
-.hero-content .ampersand {
-    background: transparent !important;
-    color: #FFFFFF !important;
-    -webkit-text-fill-color: #FFFFFF !important;
-    box-shadow: none !important;
-}
-
-
-
