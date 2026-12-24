@@ -771,3 +771,25 @@ footer p {
     }
 }
 
+
+/* FORCE FAMILY NAME TO PURE BLACK */
+
+.hero .hero-content p.family-invitation,
+.hero p.family-invitation,
+.family-invitation {
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+    font-weight: 900 !important;
+    font-size: 21px !important;
+    text-shadow: none !important;
+    opacity: 1 !important;
+}
+
+@media (max-width: 700px) {
+    .hero .hero-content p.family-invitation,
+    .hero p.family-invitation,
+    .family-invitation {
+        font-size: 17px !important;
+    }
+}
+
