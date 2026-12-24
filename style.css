@@ -791,5 +791,32 @@ footer p {
     .family-invitation {
         font-size: 17px !important;
     }
+} 
+
+
+/* WHITE HIGHLIGHT FOR FAMILY NAMES */
+
+.family-invitation {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.88);
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+    font-size: 21px !important;
+    font-weight: 900 !important;
+    letter-spacing: 3px;
+    padding: 12px 24px;
+    border: 1px solid #FFFFFF;
+    border-radius: 3px;
+    text-shadow: none !important;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
 }
+
+@media (max-width: 700px) {
+    .family-invitation {
+        font-size: 16px !important;
+        letter-spacing: 2px;
+        padding: 10px 14px;
+    }
+}
+
 
