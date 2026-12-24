@@ -1,7 +1,5 @@
-
 // ==========================================
 // MARIAM & HUSAIN WEDDING WEBSITE
-// COMPLETE CORRECTED SCRIPT.JS
 // ==========================================
 
 
@@ -12,657 +10,1051 @@
 const weddingDate = new Date("March 12, 2027 00:00:00").getTime();
 
 function updateCountdown() {
+
     const now = Date.now();
     const difference = weddingDate - now;
 
-    const days = document.getElementById("days");
-    const hours = document.getElementById("hours");
-    const minutes = document.getElementById("minutes");
-    const seconds = document.getElementById("seconds");
-
     if (difference <= 0) {
-        if (days) days.textContent = "00";
-        if (hours) hours.textContent = "00";
-        if (minutes) minutes.textContent = "00";
-        if (seconds) seconds.textContent = "00";
+
+        const countdownContainer =
+            document.querySelector(".countdown-container");
+
+        if (countdownContainer) {
+            countdownContainer.innerHTML =
+                "<h2>Our special day has arrived!</h2>";
+        }
+
         return;
     }
 
-    const d = Math.floor(difference / (1000 * 60 * 60 * 24));
-    const h = Math.floor((difference / (1000 * 60 * 60)) % 24);
-    const m = Math.floor((difference / (1000 * 60)) % 60);
-    const s = Math.floor((difference / 1000) % 60);
+    const days = Math.floor(
+        difference / (1000 * 60 * 60 * 24)
+    );
 
-    if (days) days.textContent = String(d).padStart(2, "0");
-    if (hours) hours.textContent = String(h).padStart(2, "0");
-    if (minutes) minutes.textContent = String(m).padStart(2, "0");
-    if (seconds) seconds.textContent = String(s).padStart(2, "0");
+    const hours = Math.floor(
+        (difference % (1000 * 60 * 60 * 24)) /
+        (1000 * 60 * 60)
+    );
+
+    const minutes = Math.floor(
+        (difference % (1000 * 60 * 60)) /
+        (1000 * 60)
+    );
+
+    const seconds = Math.floor(
+        (difference % (1000 * 60)) / 1000
+    );
+
+    const daysElement = document.getElementById("days");
+    const hoursElement = document.getElementById("hours");
+    const minutesElement = document.getElementById("minutes");
+    const secondsElement = document.getElementById("seconds");
+
+    if (daysElement) daysElement.textContent = days;
+    if (hoursElement) hoursElement.textContent = hours;
+    if (minutesElement) minutesElement.textContent = minutes;
+    if (secondsElement) secondsElement.textContent = seconds;
 }
 
 updateCountdown();
+
 setInterval(updateCountdown, 1000);
 
 
 // ==========================================
-// 2. RSVP FORM - GOOGLE SHEETS
+// 2. GOOGLE SHEETS DATABASE
 // ==========================================
 
 const scriptURL = "https://script.google.com/macros/s/AKfycbzjk9sctlUyNdO1c_kdmaCAGx1eFkG3pIAzUUnjvOKYoLOdWmy9l2kDXAMr3EiiMKAJ/exec";
+
+
+// ==========================================
+// 3. RSVP FORM CONNECTION
+// ==========================================
 
 const rsvpForm = document.getElementById("rsvpForm");
 
 if (rsvpForm) {
 
-    rsvpForm.addEventListener("submit", async function (e) {
-        e.preventDefault();
+    rsvpForm.addEventListener("submit", async function(event) {
 
-        const guestName = document.getElementById("guestName");
-        const attendance = document.getElementById("attendance");
-        const guests = document.getElementById("guests");
-        const message = document.getElementById("message");
-        const responseMessage = document.getElementById("responseMessage");
+        event.preventDefault();
+
+        const submitButton = rsvpForm.querySelector("button");
+
+        const responseMessage =
+            document.getElementById("responseMessage");
 
         const guestData = {
-            name: guestName ? guestName.value.trim() : "",
-            attendance: attendance ? attendance.value : "",
-            guests: guests ? guests.value : "",
-            message: message ? message.value.trim() : ""
+
+            name: document.getElementById("guestName").value.trim(),
+
+            attendance: document.getElementById("attendance").value,
+
+            guests: document.getElementById("guests").value,
+
+            message: document.getElementById("message").value.trim()
+
         };
 
         if (!guestData.name || !guestData.attendance) {
+
             if (responseMessage) {
                 responseMessage.textContent =
-                    "Please complete the required fields.";
+                    "Please complete all required fields.";
             }
+
             return;
         }
 
-        const submitButton = rsvpForm.querySelector(
-            'button[type="submit"], input[type="submit"]'
-        );
-
-        const originalButtonText = submitButton
-            ? (submitButton.tagName === "BUTTON"
-                ? submitButton.textContent
-                : submitButton.value)
-            : "";
-
         if (submitButton) {
             submitButton.disabled = true;
-
-            if (submitButton.tagName === "BUTTON") {
-                submitButton.textContent = "Submitting...";
-            } else {
-                submitButton.value = "Submitting...";
-            }
+            submitButton.textContent = "SUBMITTING...";
         }
 
         if (responseMessage) {
-            responseMessage.textContent = "Submitting your response...";
+            responseMessage.textContent = "";
         }
 
         try {
 
             await fetch(scriptURL, {
+
                 method: "POST",
+
                 mode: "no-cors",
+
                 headers: {
                     "Content-Type": "text/plain;charset=utf-8"
                 },
+
                 body: JSON.stringify(guestData)
+
             });
 
-            // no-cors responses are opaque. This means the browser
-            // cannot verify whether Google Sheets saved the response.
             if (responseMessage) {
                 responseMessage.textContent =
-                    "Thank you! Your response has been submitted.";
+                    "Thank you, " + guestData.name +
+                    "! Your response has been sent. Please contact us if you need to confirm your RSVP.";
             }
 
             rsvpForm.reset();
 
-        } catch (error) {
+        }
 
-            console.error("RSVP submission error:", error);
+        catch (error) {
 
             if (responseMessage) {
                 responseMessage.textContent =
-                    "Something went wrong. Please try again.";
+                    "Unable to send your response. Please try again.";
             }
 
-        } finally {
+            console.error("RSVP submission error:", error);
+
+        }
+
+        finally {
 
             if (submitButton) {
                 submitButton.disabled = false;
-
-                if (submitButton.tagName === "BUTTON") {
-                    submitButton.textContent = originalButtonText || "Submit RSVP";
-                } else {
-                    submitButton.value = originalButtonText || "Submit RSVP";
-                }
+                submitButton.textContent = "SUBMIT RSVP";
             }
+
         }
+
     });
+
 }
 
 
 // ==========================================
-// 3. WEATHER - BHOPAL & UJJAIN
+// 4. LIVE WEDDING WEATHER
+// BHOPAL & UJJAIN
 // ==========================================
 
-const weatherLocations = [
-    {
-        name: "Bhopal",
-        latitude: 23.2599,
-        longitude: 77.4126
-    },
-    {
-        name: "Ujjain",
-        latitude: 23.1765,
-        longitude: 75.7885
+async function loadWeddingWeather() {
+
+    const cities = [
+
+        {
+            name: "bhopal",
+            latitude: 23.2599,
+            longitude: 77.4126
+        },
+
+        {
+            name: "ujjain",
+            latitude: 23.1765,
+            longitude: 75.7885
+        }
+
+    ];
+
+
+    // WEATHER DESCRIPTION
+
+    function getWeatherDescription(code) {
+
+        if (code === 0) return "CLEAR SKY";
+        if (code === 1) return "MAINLY CLEAR";
+        if (code === 2) return "PARTLY CLOUDY";
+        if (code === 3) return "CLOUDY";
+
+        if ([45, 48].includes(code))
+            return "FOGGY";
+
+        if ([51, 53, 55].includes(code))
+            return "DRIZZLE";
+
+        if ([61, 63, 65].includes(code))
+            return "RAINY";
+
+        if ([71, 73, 75, 77].includes(code))
+            return "COLD";
+
+        if ([80, 81, 82].includes(code))
+            return "RAIN SHOWERS";
+
+        if ([95, 96, 99].includes(code))
+            return "THUNDERSTORMS";
+
+        return "PARTLY CLOUDY";
     }
-];
 
-function getWeatherDescription(code) {
 
-    if (code === 0) return "Clear Sky";
-    if (code === 1) return "Mainly Clear";
-    if (code === 2) return "Partly Cloudy";
-    if (code === 3) return "Overcast";
-    if ([45, 48].includes(code)) return "Foggy";
-    if ([51, 53, 55].includes(code)) return "Drizzle";
-    if ([56, 57].includes(code)) return "Freezing Drizzle";
-    if ([61, 63, 65].includes(code)) return "Rain";
-    if ([66, 67].includes(code)) return "Freezing Rain";
-    if ([71, 73, 75, 77].includes(code)) return "Snow";
-    if ([80, 81, 82].includes(code)) return "Rain Showers";
-    if ([85, 86].includes(code)) return "Snow Showers";
-    if (code === 95) return "Thunderstorm";
-    if ([96, 99].includes(code)) return "Thunderstorm with Hail";
+    // CLOTHING RECOMMENDATION
 
-    return "Weather Update";
-}
-
-function getClothingSuggestion(temp, rainChance, code) {
-
-    if (
-        rainChance >= 50 ||
-        [61, 63, 65, 80, 81, 82, 95, 96, 99].includes(code)
+    function getClothingAdvice(
+        minTemp,
+        maxTemp,
+        rainChance,
+        weatherCode
     ) {
-        return "Carry an umbrella or rain protection.";
-    }
 
-    if (temp < 15) {
-        return "A warm outfit or light jacket is recommended.";
-    }
+        const rainExpected =
+            rainChance >= 50 ||
+            [51, 53, 55, 61, 63, 65, 80, 81, 82, 95, 96, 99]
+                .includes(weatherCode);
 
-    if (temp < 23) {
-        return "A light jacket or comfortable outfit may be suitable.";
-    }
+        let advice = "";
 
-    if (temp < 32) {
-        return "Light and comfortable clothing is recommended.";
-    }
+        if (maxTemp >= 38) {
 
-    return "Choose breathable, lightweight clothing.";
-}
+            advice =
+                "Very hot: Wear light cotton outfits and breathable fabrics.";
 
-async function loadWeddingWeather(location) {
+        } else if (maxTemp >= 34) {
 
-    const city = location.name.toLowerCase();
+            advice =
+                "Hot: Choose light, breathable and comfortable clothing.";
 
-    const ticker = document.getElementById("ticker-" + city);
-    const tickerCopy = document.getElementById("ticker-" + city + "-copy");
+        } else if (minTemp <= 12) {
 
-    const clothing = document.getElementById("clothing-" + city);
-    const clothingCopy = document.getElementById("clothing-" + city + "-copy");
+            advice =
+                "Cold: Carry a warm jacket or shawl and dress in layers.";
 
-    try {
+        } else if (minTemp <= 18) {
 
-        const url = new URL("https://api.open-meteo.com/v1/forecast");
+            advice =
+                "Cool: A light jacket or shawl is recommended.";
 
-        url.search = new URLSearchParams({
-            latitude: location.latitude,
-            longitude: location.longitude,
-            current: "temperature_2m,weather_code",
-            daily: "temperature_2m_max,temperature_2m_min,precipitation_probability_max",
-            timezone: "Asia/Kolkata",
-            forecast_days: "1"
-        }).toString();
+        } else if (maxTemp <= 24) {
 
-        const response = await fetch(url);
+            advice =
+                "Pleasant: Comfortable outfits with a light layer.";
 
-        if (!response.ok) {
-            throw new Error("Weather information unavailable.");
+        } else {
+
+            advice =
+                "Mild: Choose comfortable, season-appropriate outfits.";
+
         }
 
-        const data = await response.json();
+        if (rainExpected) {
 
-        if (
-            !data.current ||
-            !data.daily ||
-            !data.daily.temperature_2m_max ||
-            !data.daily.temperature_2m_min
-        ) {
-            throw new Error("Incomplete weather information.");
+            advice +=
+                " Rain expected: Carry an umbrella and suitable footwear.";
+
         }
 
-        const temperature = Math.round(data.current.temperature_2m);
-        const weatherCode = data.current.weather_code;
-
-        const maximum = Math.round(data.daily.temperature_2m_max[0]);
-        const minimum = Math.round(data.daily.temperature_2m_min[0]);
-
-        const rainChance =
-            data.daily.precipitation_probability_max?.[0] ?? 0;
-
-        const weatherDescription = getWeatherDescription(weatherCode);
-
-        const weatherText =
-            `${location.name}: ${temperature}°C | ${weatherDescription} | ` +
-            `High ${maximum}°C / Low ${minimum}°C | Rain ${rainChance}%`;
-
-        const clothingText =
-            getClothingSuggestion(temperature, rainChance, weatherCode);
-
-        if (ticker) ticker.textContent = weatherText;
-        if (tickerCopy) tickerCopy.textContent = weatherText;
-
-        if (clothing) clothing.textContent = clothingText;
-        if (clothingCopy) clothingCopy.textContent = clothingText;
-
-    } catch (error) {
-
-        console.error(`${location.name} weather error:`, error);
-
-        const unavailableText =
-            `${location.name}: Weather currently unavailable`;
-
-        const fallbackClothing =
-            "Please check the weather before travelling.";
-
-        if (ticker) ticker.textContent = unavailableText;
-        if (tickerCopy) tickerCopy.textContent = unavailableText;
-
-        if (clothing) clothing.textContent = fallbackClothing;
-        if (clothingCopy) clothingCopy.textContent = fallbackClothing;
+        return advice;
     }
+
+
+    // UPDATE BOTH TICKER COPIES
+
+    function updateTicker(city, weatherText, clothingAdvice) {
+
+        const firstWeather = document.getElementById(
+            "ticker-" + city
+        );
+
+        const secondWeather = document.getElementById(
+            "ticker-" + city + "-copy"
+        );
+
+        const firstClothing = document.getElementById(
+            "clothing-" + city
+        );
+
+        const secondClothing = document.getElementById(
+            "clothing-" + city + "-copy"
+        );
+
+        if (firstWeather) {
+            firstWeather.textContent = weatherText;
+        }
+
+        if (secondWeather) {
+            secondWeather.textContent = weatherText;
+        }
+
+        if (firstClothing) {
+            firstClothing.textContent = clothingAdvice;
+        }
+
+        if (secondClothing) {
+            secondClothing.textContent = clothingAdvice;
+        }
+    }
+
+
+    // FETCH WEATHER FOR EACH CITY
+
+    for (const city of cities) {
+
+        try {
+
+            const url = new URL(
+                "https://api.open-meteo.com/v1/forecast"
+            );
+
+            url.search = new URLSearchParams({
+
+                latitude: city.latitude,
+
+                longitude: city.longitude,
+
+                current: "temperature_2m,weather_code",
+
+                daily: "temperature_2m_max,temperature_2m_min,precipitation_probability_max,weather_code",
+
+                timezone: "Asia/Kolkata",
+
+                forecast_days: "1"
+
+            });
+
+
+            const response = await fetch(url);
+
+            if (!response.ok) {
+                throw new Error("Weather unavailable");
+            }
+
+            const data = await response.json();
+
+
+            // CURRENT WEATHER
+
+            const currentTemp = Math.round(
+                data.current.temperature_2m
+            );
+
+            const currentCondition = getWeatherDescription(
+                data.current.weather_code
+            );
+
+
+            // DAILY FORECAST
+
+            const minTemp = Math.round(
+                data.daily.temperature_2m_min[0]
+            );
+
+            const maxTemp = Math.round(
+                data.daily.temperature_2m_max[0]
+            );
+
+            const rainChance =
+                data.daily.precipitation_probability_max[0] ?? 0;
+
+            const forecastCode =
+                data.daily.weather_code[0];
+
+
+            // WEATHER DISPLAY
+
+            const weatherText =
+                currentTemp + "°C | " +
+                currentCondition +
+                " | HIGH " + maxTemp + "°C" +
+                " / LOW " + minTemp + "°C";
+
+
+            // CLOTHING DISPLAY
+
+            const clothingAdvice = getClothingAdvice(
+                minTemp,
+                maxTemp,
+                rainChance,
+                forecastCode
+            );
+
+
+            // UPDATE TICKER
+
+            updateTicker(
+                city.name,
+                weatherText,
+                clothingAdvice
+            );
+
+
+            console.log(
+                city.name.toUpperCase() +
+                " weather updated successfully."
+            );
+
+        }
+
+        catch (error) {
+
+            console.error(
+                "Weather error for " + city.name,
+                error
+            );
+
+            updateTicker(
+                city.name,
+                "UPDATE UNAVAILABLE",
+                "Please check the local weather forecast."
+            );
+
+        }
+
+    }
+
 }
 
-async function loadAllWeddingWeather() {
 
-    await Promise.all(
-        weatherLocations.map(location => loadWeddingWeather(location))
-    );
-}
+// ==========================================
+// 5. AUTOMATIC WEATHER REFRESH
+// ==========================================
 
-loadAllWeddingWeather();
+loadWeddingWeather();
 
-// Refresh weather every 30 minutes.
-setInterval(loadAllWeddingWeather, 30 * 60 * 1000);
+setInterval(
+    loadWeddingWeather,
+    30 * 60 * 1000
+);
 
-// Refresh weather when the visitor returns to the page.
-document.addEventListener("visibilitychange", function () {
+document.addEventListener("visibilitychange", function() {
 
     if (!document.hidden) {
-        loadAllWeddingWeather();
+        loadWeddingWeather();
     }
+
 });
 
 
 // ==========================================
-// 4. CONSTELLATION STAR ANIMATION
+// 6. MARIAM & HUSAIN CONSTELLATION
 // ==========================================
 
 (function () {
 
-    const intro = document.getElementById("constellation-intro");
-    const canvas = document.getElementById("star-canvas");
-    const enterButton = document.getElementById("enter-invitation");
+    function startConstellation() {
 
-    if (!intro || !canvas) return;
-
-    const ctx = canvas.getContext("2d");
-
-    if (!ctx) return;
-
-    let width = 0;
-    let height = 0;
-
-    let animationFrame = null;
-
-    let stars = [];
-    let shootingStars = [];
-
-    let lastShootingStar = 0;
-
-    const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
-
-    function resizeCanvas() {
-
-        width = window.innerWidth;
-        height = window.innerHeight;
-
-        canvas.width = Math.floor(width * pixelRatio);
-        canvas.height = Math.floor(height * pixelRatio);
-
-        canvas.style.width = width + "px";
-        canvas.style.height = height + "px";
-
-        ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
-
-        createStars();
-    }
-
-    function createStars() {
-
-        stars = [];
-
-        const numberOfStars = Math.min(
-            Math.floor((width * height) / 1800),
-            350
+        const intro = document.getElementById(
+            "constellation-intro"
         );
 
-        for (let i = 0; i < numberOfStars; i++) {
+        const canvas = document.getElementById(
+            "star-canvas"
+        );
 
-            stars.push({
-                x: Math.random() * width,
-                y: Math.random() * height,
-                radius: Math.random() * 1.5 + 0.3,
-                opacity: Math.random() * 0.7 + 0.2,
-                speed: Math.random() * 0.015 + 0.003,
-                phase: Math.random() * Math.PI * 2
-            });
+        const enterButton = document.getElementById(
+            "enter-invitation"
+        );
+
+        if (!intro || !canvas || !enterButton) return;
+
+        const ctx = canvas.getContext("2d");
+
+        if (!ctx) return;
+
+        let width;
+        let height;
+
+        let stars = [];
+        let shootingStars = [];
+
+        let animationFrame;
+
+        let lastShootingStar = 0;
+
+        let isClosed = false;
+
+        const startTime = performance.now();
+
+        const originalOverflow =
+            document.body.style.overflow;
+
+        document.body.style.overflow = "hidden";
+
+
+        // CANVAS RESIZE
+
+        function resizeCanvas() {
+
+            const dpr = Math.min(
+                window.devicePixelRatio || 1,
+                2
+            );
+
+            width = window.innerWidth;
+            height = window.innerHeight;
+
+            canvas.width = width * dpr;
+            canvas.height = height * dpr;
+
+            canvas.style.width = width + "px";
+            canvas.style.height = height + "px";
+
+            ctx.setTransform(
+                dpr, 0, 0, dpr, 0, 0
+            );
+
+            createStars();
         }
-    }
 
-    function drawBackground() {
 
-        const gradient = ctx.createLinearGradient(
-            0, 0, width, height
-        );
+        // BACKGROUND STARS
 
-        gradient.addColorStop(0, "#080b1c");
-        gradient.addColorStop(0.5, "#10142b");
-        gradient.addColorStop(1, "#080b1c");
+        function createStars() {
 
-        ctx.fillStyle = gradient;
-        ctx.fillRect(0, 0, width, height);
+            stars = [];
 
-        // Milky Way glow.
-        const milkyWay = ctx.createRadialGradient(
-            width * 0.5,
-            height * 0.45,
-            10,
-            width * 0.5,
-            height * 0.45,
-            Math.max(width, height) * 0.7
-        );
-
-        milkyWay.addColorStop(0, "rgba(180, 160, 210, 0.10)");
-        milkyWay.addColorStop(0.5, "rgba(120, 130, 190, 0.045)");
-        milkyWay.addColorStop(1, "rgba(0, 0, 0, 0)");
-
-        ctx.fillStyle = milkyWay;
-        ctx.fillRect(0, 0, width, height);
-    }
-
-    function drawStars(time) {
-
-        stars.forEach(function (star) {
-
-            const twinkle =
-                Math.sin(time * star.speed + star.phase) * 0.35;
-
-            const opacity = Math.max(
-                0.1,
-                Math.min(1, star.opacity + twinkle)
+            const totalStars = Math.min(
+                300,
+                Math.floor(
+                    (width * height) / 3500
+                )
             );
 
-            ctx.beginPath();
+            for (let i = 0; i < totalStars; i++) {
 
-            ctx.arc(
-                star.x,
-                star.y,
-                star.radius,
-                0,
-                Math.PI * 2
-            );
+                stars.push({
 
-            ctx.fillStyle = `rgba(255, 245, 220, ${opacity})`;
+                    x: Math.random() * width,
 
-            ctx.fill();
-        });
-    }
+                    y: Math.random() * height,
 
-    function createShootingStar() {
+                    radius: Math.random() * 1.3 + 0.3,
 
-        const startX = Math.random() * width;
-        const startY = Math.random() * height * 0.55;
+                    opacity: Math.random() * 0.65 + 0.2,
 
-        shootingStars.push({
-            x: startX,
-            y: startY,
-            length: Math.random() * 100 + 70,
-            speed: Math.random() * 7 + 5,
-            opacity: 1
-        });
-    }
+                    speed: Math.random() * 0.002 + 0.001
 
-    function drawShootingStars() {
+                });
 
-        shootingStars.forEach(function (star) {
+            }
+        }
 
-            const gradient = ctx.createLinearGradient(
-                star.x,
-                star.y,
-                star.x - star.length,
-                star.y - star.length * 0.45
-            );
 
-            gradient.addColorStop(
-                0,
-                `rgba(255,255,255,${star.opacity})`
-            );
+        // MILKY WAY EFFECT
 
-            gradient.addColorStop(
-                1,
-                "rgba(255,255,255,0)"
-            );
-
-            ctx.beginPath();
-
-            ctx.moveTo(star.x, star.y);
-
-            ctx.lineTo(
-                star.x - star.length,
-                star.y - star.length * 0.45
-            );
-
-            ctx.strokeStyle = gradient;
-            ctx.lineWidth = 1.5;
-
-            ctx.stroke();
-
-            star.x += star.speed;
-            star.y += star.speed * 0.45;
-            star.opacity -= 0.012;
-        });
-
-        shootingStars = shootingStars.filter(
-            star => star.opacity > 0
-        );
-    }
-
-    function drawConstellation(time) {
-
-        const centerX = width / 2;
-        const centerY = height / 2;
-
-        const firstStar = {
-            x: centerX - Math.min(width * 0.16, 120),
-            y: centerY - 20
-        };
-
-        const secondStar = {
-            x: centerX + Math.min(width * 0.16, 120),
-            y: centerY + 20
-        };
-
-        // Connecting line.
-        ctx.beginPath();
-
-        ctx.moveTo(firstStar.x, firstStar.y);
-        ctx.lineTo(secondStar.x, secondStar.y);
-
-        ctx.strokeStyle = "rgba(245, 223, 170, 0.35)";
-        ctx.lineWidth = 1;
-
-        ctx.stroke();
-
-        // Glowing constellation stars.
-        [firstStar, secondStar].forEach(function (star, index) {
-
-            const pulse = Math.sin(time * 0.002 + index) * 2;
+        function drawMilkyWay() {
 
             const glow = ctx.createRadialGradient(
-                star.x,
-                star.y,
-                1,
-                star.x,
-                star.y,
-                25 + pulse
+                width * 0.5,
+                height * 0.4,
+                10,
+                width * 0.5,
+                height * 0.4,
+                width * 0.65
             );
 
-            glow.addColorStop(0, "rgba(255,255,235,1)");
-            glow.addColorStop(0.2, "rgba(255,235,180,0.8)");
-            glow.addColorStop(1, "rgba(255,220,160,0)");
-
-            ctx.beginPath();
-
-            ctx.arc(
-                star.x,
-                star.y,
-                25 + pulse,
+            glow.addColorStop(
                 0,
-                Math.PI * 2
+                "rgba(100, 130, 170, 0.09)"
+            );
+
+            glow.addColorStop(
+                0.5,
+                "rgba(90, 115, 150, 0.035)"
+            );
+
+            glow.addColorStop(
+                1,
+                "rgba(0, 0, 0, 0)"
             );
 
             ctx.fillStyle = glow;
-            ctx.fill();
+
+            ctx.fillRect(
+                0, 0, width, height
+            );
+        }
+
+
+        // SHOOTING STARS
+
+        function createShootingStar() {
+
+            shootingStars.push({
+
+                x: Math.random() * width * 0.8,
+
+                y: Math.random() * height * 0.45,
+
+                length: Math.random() * 65 + 35,
+
+                speed: Math.random() * 4 + 4,
+
+                opacity: 1,
+
+                angle: Math.PI / 5
+
+            });
+
+        }
+
+
+        function drawShootingStars() {
+
+            shootingStars.forEach(
+                function (star, index) {
+
+                    const tailX =
+                        star.x -
+                        Math.cos(star.angle) *
+                        star.length;
+
+                    const tailY =
+                        star.y -
+                        Math.sin(star.angle) *
+                        star.length;
+
+                    const gradient =
+                        ctx.createLinearGradient(
+                            tailX,
+                            tailY,
+                            star.x,
+                            star.y
+                        );
+
+                    gradient.addColorStop(
+                        0,
+                        "rgba(255, 220, 160, 0)"
+                    );
+
+                    gradient.addColorStop(
+                        1,
+                        `rgba(255, 239, 200, ${star.opacity})`
+                    );
+
+                    ctx.beginPath();
+
+                    ctx.moveTo(tailX, tailY);
+
+                    ctx.lineTo(star.x, star.y);
+
+                    ctx.strokeStyle = gradient;
+
+                    ctx.lineWidth = 1.3;
+
+                    ctx.shadowBlur = 8;
+
+                    ctx.shadowColor = "#ffe2a8";
+
+                    ctx.stroke();
+
+                    ctx.shadowBlur = 0;
+
+
+                    // SHOOTING STAR HEAD
+
+                    ctx.beginPath();
+
+                    ctx.arc(
+                        star.x,
+                        star.y,
+                        1.7,
+                        0,
+                        Math.PI * 2
+                    );
+
+                    ctx.fillStyle = "#fff8e8";
+
+                    ctx.fill();
+
+
+                    // MOVEMENT
+
+                    star.x +=
+                        Math.cos(star.angle) *
+                        star.speed;
+
+                    star.y +=
+                        Math.sin(star.angle) *
+                        star.speed;
+
+                    star.opacity -= 0.008;
+
+
+                    if (
+                        star.opacity <= 0 ||
+                        star.x > width + 100 ||
+                        star.y > height + 100
+                    ) {
+
+                        shootingStars.splice(
+                            index,
+                            1
+                        );
+
+                    }
+
+                }
+            );
+
+        }
+
+
+        // TWO MAIN CONSTELLATION STARS
+
+        function getConstellationPoints() {
+
+            return {
+
+                first: {
+                    x: width * 0.34,
+                    y: height * 0.39
+                },
+
+                second: {
+                    x: width * 0.66,
+                    y: height * 0.39
+                }
+
+            };
+
+        }
+
+
+        // GLOWING STAR DRAWING
+
+        function drawMainStar(
+            x,
+            y,
+            size,
+            glow
+        ) {
+
+            ctx.save();
+
+            ctx.shadowBlur = glow;
+
+            ctx.shadowColor = "#f7d99b";
+
+            const gradient =
+                ctx.createRadialGradient(
+                    x, y, 0,
+                    x, y, size * 4
+                );
+
+            gradient.addColorStop(
+                0,
+                "#ffffff"
+            );
+
+            gradient.addColorStop(
+                0.3,
+                "#ffe9b8"
+            );
+
+            gradient.addColorStop(
+                1,
+                "rgba(255,220,150,0)"
+            );
+
+            ctx.fillStyle = gradient;
 
             ctx.beginPath();
 
-            ctx.arc(star.x, star.y, 3, 0, Math.PI * 2);
+            ctx.arc(
+                x,
+                y,
+                size * 4,
+                0,
+                Math.PI * 2
+            );
 
-            ctx.fillStyle = "#fff4d4";
             ctx.fill();
-        });
-    }
 
-    function animate(time) {
+            ctx.fillStyle = "#fff9e9";
 
-        if (!intro.isConnected || intro.classList.contains("intro-hidden")) {
-            return;
+            ctx.beginPath();
+
+            ctx.arc(
+                x,
+                y,
+                size,
+                0,
+                Math.PI * 2
+            );
+
+            ctx.fill();
+
+            ctx.restore();
+
         }
 
-        drawBackground();
-        drawStars(time);
-        drawConstellation(time);
 
-        if (time - lastShootingStar > 2200) {
+        // MAIN ANIMATION
 
-            createShootingStar();
+        function animate(now) {
 
-            lastShootingStar = time;
+            if (isClosed) return;
+
+            ctx.clearRect(
+                0, 0, width, height
+            );
+
+            const elapsed = now - startTime;
+
+
+            // MILKY WAY
+
+            drawMilkyWay();
+
+
+            // BACKGROUND TWINKLING STARS
+
+            stars.forEach(function (star) {
+
+                const twinkle =
+                    0.55 +
+                    Math.sin(now * star.speed) *
+                    0.35;
+
+                ctx.beginPath();
+
+                ctx.arc(
+                    star.x,
+                    star.y,
+                    star.radius,
+                    0,
+                    Math.PI * 2
+                );
+
+                ctx.fillStyle =
+                    `rgba(255,245,220,${
+                        star.opacity * twinkle
+                    })`;
+
+                ctx.fill();
+
+            });
+
+
+            // SHOOTING STARS APPEAR OCCASIONALLY
+
+            if (
+                now - lastShootingStar > 1800 &&
+                Math.random() < 0.035 &&
+                shootingStars.length < 2
+            ) {
+
+                createShootingStar();
+
+                lastShootingStar = now;
+
+            }
+
+            drawShootingStars();
+
+
+            const points =
+                getConstellationPoints();
+
+
+            // TWO SPECIAL STARS APPEAR
+
+            if (elapsed > 1200) {
+
+                const appear = Math.min(
+                    1,
+                    (elapsed - 1200) / 1200
+                );
+
+                ctx.globalAlpha = appear;
+
+                drawMainStar(
+                    points.first.x,
+                    points.first.y,
+                    2.5,
+                    28
+                );
+
+                drawMainStar(
+                    points.second.x,
+                    points.second.y,
+                    2.5,
+                    28
+                );
+
+                ctx.globalAlpha = 1;
+
+            }
+
+
+            // GOLDEN CONNECTING CONSTELLATION LINE
+
+            if (elapsed > 2500) {
+
+                const progress = Math.min(
+                    1,
+                    (elapsed - 2500) / 1800
+                );
+
+                const lineEnd =
+                    points.first.x +
+                    (
+                        points.second.x -
+                        points.first.x
+                    ) * progress;
+
+                ctx.beginPath();
+
+                ctx.moveTo(
+                    points.first.x,
+                    points.first.y
+                );
+
+                ctx.lineTo(
+                    lineEnd,
+                    points.second.y
+                );
+
+                ctx.strokeStyle =
+                    "rgba(224,194,135,0.8)";
+
+                ctx.lineWidth = 1;
+
+                ctx.shadowBlur = 10;
+
+                ctx.shadowColor = "#e4c987";
+
+                ctx.stroke();
+
+                ctx.shadowBlur = 0;
+
+            }
+
+
+            animationFrame =
+                requestAnimationFrame(animate);
+
         }
 
-        drawShootingStars();
 
-        animationFrame = requestAnimationFrame(animate);
-    }
+        // ENTER WEDDING INVITATION
 
-    function startConstellation() {
+        function enterInvitation() {
 
-        cancelAnimationFrame(animationFrame);
+            if (isClosed) return;
+
+            isClosed = true;
+
+            intro.classList.add(
+                "intro-hidden"
+            );
+
+            document.body.style.overflow =
+                originalOverflow;
+
+            cancelAnimationFrame(
+                animationFrame
+            );
+
+            setTimeout(function () {
+
+                intro.style.display = "none";
+
+                shootingStars = [];
+
+                stars = [];
+
+            }, 1900);
+
+        }
+
+
+        enterButton.addEventListener(
+            "click",
+            enterInvitation
+        );
+
+
+        // START ANIMATION
+
+        window.addEventListener(
+            "resize",
+            resizeCanvas
+        );
 
         resizeCanvas();
 
-        animationFrame = requestAnimationFrame(animate);
+        animationFrame =
+            requestAnimationFrame(animate);
+
     }
 
-    // Resize canvas when screen dimensions change.
-    window.addEventListener("resize", resizeCanvas);
 
-    startConstellation();
+    // WAIT UNTIL HTML IS READY
 
+    if (
+        document.readyState === "loading"
+    ) {
 
-    // ======================================
-    // ENTER WEDDING INVITATION
-    // ======================================
+        document.addEventListener(
+            "DOMContentLoaded",
+            startConstellation
+        );
 
-    let invitationEntered = false;
+    } else {
 
-    function enterInvitation() {
+        startConstellation();
 
-        if (invitationEntered) return;
-
-        invitationEntered = true;
-
-        intro.classList.add("intro-hidden");
-
-        document.body.style.overflow = "";
-
-        cancelAnimationFrame(animationFrame);
-
-        setTimeout(function () {
-
-            intro.style.display = "none";
-
-        }, 1000);
     }
-
-    if (enterButton) {
-
-        enterButton.addEventListener("click", enterInvitation);
-    }
-
-    // Keep the page from scrolling behind the intro.
-    document.body.style.overflow = "hidden";
-
-    // Expose function for other website interactions.
-    window.enterWeddingInvitation = enterInvitation;
 
 })();
 
 
 // ==========================================
-// 5. WEDDING MUSIC + STAR TOUCH INTERACTION
+// 7. WEDDING BACKGROUND MUSIC
+// AUTOPLAY + FIRST TOUCH + MUSIC BUTTON
 // ==========================================
 
 (function () {
 
     const music = document.getElementById("weddingMusic");
     const musicToggle = document.getElementById("musicToggle");
-
     const intro = document.getElementById("constellation-intro");
     const enterButton = document.getElementById("enter-invitation");
-
-    const starMessage = document.getElementById("star-touch-message");
 
     if (!music) return;
 
     music.loop = true;
     music.volume = 0.35;
 
-    let userPausedMusic = false;
-    let musicPlayRequest = null;
-    let firstStarInteractionRecognized = false;
+    let userStartedMusic = false;
 
 
-    // ======================================
     // UPDATE MUSIC BUTTON
-    // ======================================
 
     function updateMusicButton() {
 
@@ -672,161 +1064,90 @@ document.addEventListener("visibilitychange", function () {
             ? "♫ Play Music"
             : "♫ Pause Music";
 
-        musicToggle.setAttribute(
-            "aria-label",
-            music.paused ? "Play wedding music" : "Pause wedding music"
+    }
+
+
+    // REMOVE FIRST-INTERACTION LISTENERS
+
+    function removeInteractionListeners() {
+
+        document.removeEventListener(
+            "pointerdown",
+            handleFirstInteraction,
+            true
         );
+
+        document.removeEventListener(
+            "touchend",
+            handleFirstInteraction,
+            true
+        );
+
+        document.removeEventListener(
+            "click",
+            handleFirstInteraction,
+            true
+        );
+
+        document.removeEventListener(
+            "keydown",
+            handleFirstInteraction,
+            true
+        );
+
     }
 
 
-    // ======================================
-    // HIDE STAR MESSAGE
-    // ======================================
-
-    function hideStarMessage() {
-
-        if (!starMessage) return;
-
-        starMessage.classList.add("message-hidden");
-    }
-
-
-    // ======================================
-    // PLAY WEDDING MUSIC
-    // ======================================
+    // PLAY MUSIC
 
     function playWeddingMusic() {
 
-        if (userPausedMusic || !music.paused) {
-            return;
+        if (!music.paused) return;
+
+        const playPromise = music.play();
+
+        if (playPromise !== undefined) {
+
+            playPromise
+                .then(function () {
+
+                    userStartedMusic = true;
+
+                    updateMusicButton();
+
+                    removeInteractionListeners();
+
+                    console.log(
+                        "Wedding music is playing."
+                    );
+
+                })
+                .catch(function (error) {
+
+                    updateMusicButton();
+
+                    console.log(
+                        "Music playback blocked:",
+                        error
+                    );
+
+                });
+
         }
 
-        // Prevent multiple simultaneous play requests.
-        if (musicPlayRequest) {
-            return;
-        }
-
-        try {
-
-            musicPlayRequest = music.play();
-
-            if (musicPlayRequest !== undefined) {
-
-                musicPlayRequest
-                    .then(function () {
-
-                        updateMusicButton();
-
-                    })
-                    .catch(function (error) {
-
-                        console.log("Music playback blocked:", error);
-
-                        updateMusicButton();
-
-                    })
-                    .finally(function () {
-
-                        musicPlayRequest = null;
-                    });
-
-            } else {
-
-                musicPlayRequest = null;
-                updateMusicButton();
-            }
-
-        } catch (error) {
-
-            musicPlayRequest = null;
-
-            console.log("Music playback error:", error);
-
-            updateMusicButton();
-        }
     }
 
 
-    // ======================================
-    // ATTEMPT AUTOPLAY ON WEBSITE LOAD
-    // ======================================
+    // 1. ATTEMPT AUTOPLAY AS SOON AS WEBSITE OPENS
 
-    // Browsers may block autoplay until a visitor interacts.
     playWeddingMusic();
 
 
-    // ======================================
-    // STAR TOUCH / MOBILE SCROLL INTERACTION
-    // ======================================
+    // 2. START MUSIC ON FIRST TOUCH / CLICK ANYWHERE
 
-    function handleStarTouch(event) {
+    function handleFirstInteraction(event) {
 
-        if (firstStarInteractionRecognized) return;
-
-        firstStarInteractionRecognized = true;
-
-        // Hide the message only after an actual interaction.
-        hideStarMessage();
-
-        // Start music if it has not already started.
-        if (!userPausedMusic && music.paused) {
-
-            playWeddingMusic();
-        }
-    }
-
-    if (intro) {
-
-        // pointerdown detects finger touches, mouse clicks,
-        // and the beginning of finger scrolling on the intro.
-        intro.addEventListener(
-            "pointerdown",
-            handleStarTouch,
-            { passive: true }
-        );
-
-        // Fallback for browsers that do not support Pointer Events.
-        if (!("PointerEvent" in window)) {
-
-            intro.addEventListener(
-                "touchstart",
-                handleStarTouch,
-                { passive: true }
-            );
-
-            intro.addEventListener(
-                "mousedown",
-                handleStarTouch,
-                { passive: true }
-            );
-        }
-    }
-
-
-    // ======================================
-    // ENTER INVITATION BUTTON
-    // ======================================
-
-    if (enterButton) {
-
-        enterButton.addEventListener("click", function () {
-
-            hideStarMessage();
-
-            if (!userPausedMusic && music.paused) {
-
-                playWeddingMusic();
-            }
-        });
-    }
-
-
-    // ======================================
-    // OTHER WEBSITE INTERACTIONS
-    // ======================================
-
-    function handleOtherInteraction(event) {
-
+        // Ignore the music button because it has its own handler
         if (
             event.target instanceof Element &&
             event.target.closest("#musicToggle")
@@ -834,74 +1155,124 @@ document.addEventListener("visibilitychange", function () {
             return;
         }
 
-        if (intro && intro.contains(event.target)) {
-            return;
-        }
+        if (!userStartedMusic && music.paused) {
 
-        if (!userPausedMusic && music.paused) {
-
+            // Call play() directly during the user interaction
             playWeddingMusic();
+
         }
+
     }
+
+
+    // Listen for first touch, click, or keyboard interaction
 
     document.addEventListener(
         "pointerdown",
-        handleOtherInteraction,
-        { passive: true }
+        handleFirstInteraction,
+        true
     );
 
-    document.addEventListener("keydown", function () {
+    document.addEventListener(
+        "touchend",
+        handleFirstInteraction,
+        true
+    );
 
-        if (!userPausedMusic && music.paused) {
+    document.addEventListener(
+        "click",
+        handleFirstInteraction,
+        true
+    );
 
-            playWeddingMusic();
-        }
-    });
+    document.addEventListener(
+        "keydown",
+        handleFirstInteraction,
+        true
+    );
 
 
-    // ======================================
-    // MUSIC BUTTON - MANUAL PLAY / PAUSE
-    // ======================================
+    // 3. START MUSIC WHEN ENTER INVITATION IS PRESSED
 
-    if (musicToggle) {
+    if (enterButton) {
 
-        musicToggle.addEventListener("click", function (event) {
+        enterButton.addEventListener(
+            "click",
+            function () {
 
-            event.stopPropagation();
+                if (!userStartedMusic && music.paused) {
 
-            if (music.paused) {
+                    playWeddingMusic();
 
-                userPausedMusic = false;
+                }
 
-                playWeddingMusic();
-
-            } else {
-
-                userPausedMusic = true;
-
-                music.pause();
-
-                updateMusicButton();
             }
-        });
+        );
+
     }
 
 
-    // ======================================
-    // KEEP MUSIC BUTTON SYNCHRONIZED
-    // ======================================
+    // 4. PLAY / PAUSE BACKUP BUTTON
 
-    music.addEventListener("play", updateMusicButton);
+    if (musicToggle) {
 
-    music.addEventListener("pause", updateMusicButton);
+        musicToggle.addEventListener(
+            "click",
+            function (event) {
 
-    music.addEventListener("ended", updateMusicButton);
+                event.stopPropagation();
+
+                if (music.paused) {
+
+                    playWeddingMusic();
+
+                } else {
+
+                    music.pause();
+
+                    updateMusicButton();
+
+                }
+
+            }
+        );
+
+    }
+
+
+    // 5. KEEP BUTTON TEXT SYNCHRONISED WITH MUSIC
+
+    music.addEventListener(
+        "play",
+        function () {
+
+            userStartedMusic = true;
+
+            updateMusicButton();
+
+            removeInteractionListeners();
+
+        }
+    );
+
+    music.addEventListener(
+        "pause",
+        function () {
+
+            updateMusicButton();
+
+        }
+    );
+
+    music.addEventListener(
+        "ended",
+        function () {
+
+            updateMusicButton();
+
+        }
+    );
 
     updateMusicButton();
 
 })();
-
-
-// ==========================================
-// END OF MARIAM & HUSAIN WEDDING WEBSITE JS
-// ==========================================
