@@ -1604,36 +1604,83 @@ footer p {
         font-size: 12px !important;
     }
 }
+
+/* =====================================
+   CENTRED STAR TOUCH MESSAGE
+===================================== */
+
 #star-touch-message {
     position: absolute;
-    top: 12%;
+
+    /* Exact centre of the constellation screen */
+    top: 50%;
     left: 50%;
-    transform: translateX(-50%);
+    transform: translate(-50%, -50%);
+
     width: 90%;
+    max-width: 500px;
+    padding: 20px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
     text-align: center;
+
     color: #f5dfaa;
     font-family: 'Cormorant Garamond', serif;
-    font-size: 20px;
+    font-size: clamp(20px, 4vw, 27px);
+    font-weight: 500;
     letter-spacing: 1.5px;
     line-height: 1.7;
-    z-index: 10;
+
+    text-shadow:
+        0 0 10px rgba(245, 223, 170, 0.45),
+        0 0 25px rgba(245, 223, 170, 0.2);
+
+    z-index: 20;
+
+    /* Do not block the visitor's touch */
     pointer-events: none;
-    opacity: 0;
-    animation: starMessage 1.5s ease-in-out forwards;
+
+    /* Stay visible until JavaScript detects a touch */
+    opacity: 1;
+    visibility: visible;
+
+    animation: none;
+
+    transition:
+        opacity 0.4s ease,
+        visibility 0.4s ease;
 }
 
 #star-touch-message span {
     display: block;
-    font-size: 15px;
+    margin-top: 5px;
+
+    font-size: clamp(14px, 3vw, 18px);
     letter-spacing: 1px;
+    color: #e8d5b2;
 }
 
-@keyframes starMessage {
-    0%, 100% {
-        opacity: 0;
-    }
-    20%, 80% {
-        opacity: 1;
-    }
+/* Message disappears after touch */
+#star-touch-message.message-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
 }
 
+/* Small mobile screens */
+@media (max-width: 600px) {
+    #star-touch-message {
+        width: 92%;
+        padding: 15px;
+        font-size: 22px;
+        letter-spacing: 1px;
+    }
+
+    #star-touch-message span {
+        font-size: 15px;
+    }
+}
