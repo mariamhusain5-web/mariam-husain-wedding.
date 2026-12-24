@@ -1604,3 +1604,67 @@ footer p {
         font-size: 12px !important;
     }
 }
+/* =====================================
+   STAR SCREEN INTRO MESSAGE
+===================================== */
+
+#star-touch-message {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    width: 90%;
+    max-width: 520px;
+
+    text-align: center;
+
+    z-index: 100001;
+
+    opacity: 1;
+    visibility: visible;
+
+    pointer-events: none;
+
+    animation: none;
+
+    transition:
+        opacity 0.5s ease,
+        visibility 0.5s ease;
+}
+
+/* HIDE MESSAGE AFTER FIRST TOUCH */
+
+#star-touch-message.message-hidden {
+    opacity: 0;
+    visibility: hidden;
+}
+
+/* HIDE NAMES BEFORE TOUCH */
+
+#constellation-intro:not(.started) .constellation-content {
+    opacity: 0;
+    visibility: hidden;
+}
+
+/* REVEAL NAMES AFTER TOUCH */
+
+#constellation-intro.started .constellation-content {
+    opacity: 1;
+    visibility: visible;
+
+    transition: opacity 1s ease;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media screen and (max-width: 768px) {
+
+    #star-touch-message {
+        width: 90%;
+        max-width: 400px;
+        font-size: 15px;
+        padding: 0 10px;
+    }
+
+}
