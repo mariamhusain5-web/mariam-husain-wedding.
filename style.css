@@ -820,3 +820,30 @@ footer p {
 }
 
 
+/* MAKE BISMILLAH MORE VISIBLE */
+
+.hero-content .arabic {
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+    font-size: 36px !important;
+    font-weight: 800 !important;
+    text-shadow:
+        0 2px 5px rgba(0, 0, 0, 0.9),
+        0 0 12px rgba(0, 0, 0, 0.55) !important;
+    margin-bottom: 30px;
+}
+
+/* MAKE AMPERSAND MORE VISIBLE */
+
+.hero-content .ampersand {
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+    font-size: 58px !important;
+    font-weight: 700 !important;
+    text-shadow:
+        0 2px 6px rgba(0, 0, 0, 0.9),
+        0 0 12px rgba(0, 0, 0, 0.55) !important;
+    margin: 12px 0;
+}
+
+
