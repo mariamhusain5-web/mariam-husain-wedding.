@@ -1,7 +1,7 @@
 
-/* =================================
+/* =====================================
    GENERAL SETTINGS
-================================= */
+===================================== */
 
 * {
     margin: 0;
@@ -25,13 +25,14 @@
 
 body {
     background: var(--ivory);
-    color: var(--dark);
+    color: var(--text);
     font-family: 'Montserrat', sans-serif;
 }
 
-/* =================================
+
+/* =====================================
    NAVIGATION
-================================= */
+===================================== */
 
 .navbar {
     min-height: 85px;
@@ -63,12 +64,7 @@ nav a {
     text-decoration: none;
     color: var(--dark);
     font-size: 12px;
-    font-weight: 500;
     letter-spacing: 2px;
-}
-
-nav a:hover {
-    color: var(--gold);
 }
 
 .nav-button {
@@ -77,18 +73,18 @@ nav a:hover {
     padding: 12px 24px;
     color: var(--dark);
     font-size: 11px;
-    font-weight: 600;
     letter-spacing: 2px;
 }
 
-/* =================================
-   HERO / MAIN INVITATION
-================================= */
+
+/* =====================================
+   HERO / INVITATION BACKGROUND
+===================================== */
 
 .hero {
     position: relative;
     min-height: 750px;
-    padding: 90px 20px 50px;
+    padding: 70px 20px 50px;
     text-align: center;
 
     display: flex;
@@ -98,8 +94,8 @@ nav a:hover {
 
     background-image:
         linear-gradient(
-            rgba(250, 248, 244, 0.38),
-            rgba(250, 248, 244, 0.48)
+            rgba(250, 248, 244, 0.12),
+            rgba(250, 248, 244, 0.18)
         ),
         url("./couple.jpg");
 
@@ -117,78 +113,108 @@ nav a:hover {
 .hero-content {
     max-width: 850px;
     width: 100%;
-    padding: 40px 35px;
-    background: rgba(250, 248, 244, 0.94);
-    border: 1px solid rgba(167, 131, 69, 0.45);
-    box-shadow: 0 8px 30px rgba(53, 41, 31, 0.12);
+    padding: 35px 30px;
+
+    /* Photograph remains visible behind the invitation */
+    background: rgba(250, 248, 244, 0.42);
+
+    border: 1px solid rgba(167, 131, 69, 0.35);
+    box-shadow: 0 8px 30px rgba(53, 41, 31, 0.08);
 }
 
-/* =================================
-   BISMILLAH
-================================= */
+
+/* =====================================
+   ARABIC BISMILLAH
+===================================== */
 
 .arabic {
     font-size: 27px;
     margin-bottom: 30px;
     color: var(--heading);
     font-weight: 700;
+    text-shadow: none;
 }
 
-/* =================================
-   INTRODUCTION
-================================= */
+
+/* =====================================
+   RELIGIOUS INTRODUCTION
+===================================== */
 
 .eyebrow {
-    font-size: 13px;
+    font-size: 15px;
     letter-spacing: 2px;
     line-height: 1.8;
     color: var(--gold);
-    font-weight: 600;
+    font-weight: 700;
     margin-bottom: 20px;
+    text-shadow: none;
 }
 
-.hero .eyebrow {
-    font-size: 16px;
-    color: var(--heading);
-}
 
-/* =================================
-   FAMILY NAME
-================================= */
+/* =====================================
+   FAMILY INVITATION
+===================================== */
 
 .family-invitation {
     font-family: 'Montserrat', sans-serif;
     font-size: 15px;
-    font-weight: 600;
     letter-spacing: 3px;
-    line-height: 1.8;
+    font-weight: 700;
     color: var(--gold);
-    margin: 25px 0 15px;
-    text-align: center;
+    margin: 15px 0 25px;
 }
 
-/* =================================
-   COUPLE NAMES
-================================= */
 
-.couple-names h1,
-.hero h1 {
+/* =====================================
+   COUPLE NAMES
+===================================== */
+
+.hero h1,
+.couple-names h1 {
     font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(55px, 9vw, 85px);
+    font-size: clamp(55px, 8vw, 85px);
     font-weight: 600;
     margin: 15px 0;
     color: var(--heading);
+    text-shadow: none;
 }
 
-.couple-names h1 span,
-.hero h1 span {
-    color: var(--gold);
+.hero h1 span,
+.couple-names h1 span {
+    color: var(--antique-gold);
     font-style: italic;
 }
 
-/* =================================
-   FAMILY DETAILS
-================================= */
+
+/* =====================================
+   GOLD DIVIDER
+===================================== */
+
+.gold-line {
+    width: 75px;
+    height: 2px;
+    background: var(--antique-gold);
+    margin: 25px auto;
+}
+
+
+/* =====================================
+   INVITATION TEXT
+===================================== */
+
+.invitation-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 25px;
+    line-height: 1.6;
+    color: var(--dark);
+    font-weight: 600;
+    text-shadow: none;
+}
+
+
+/* =====================================
+   BRIDE AND GROOM DETAILS
+===================================== */
 
 .person-details {
     margin: 18px auto;
@@ -198,7 +224,7 @@ nav a:hover {
 
 .person-details h1 {
     font-family: 'Cormorant Garamond', serif;
-    font-size: 48px;
+    font-size: clamp(38px, 5vw, 52px);
     font-weight: 600;
     margin-bottom: 8px;
     color: var(--heading);
@@ -206,7 +232,7 @@ nav a:hover {
 
 .person-details p {
     font-family: 'Montserrat', sans-serif;
-    font-size: 12px;
+    font-size: 13px;
     line-height: 1.9;
     font-weight: 500;
     color: var(--dark);
@@ -214,51 +240,28 @@ nav a:hover {
 
 .with-text {
     font-family: 'Cormorant Garamond', serif;
-    font-size: 20px;
+    font-size: 22px;
     font-style: italic;
+    margin: 18px 0;
     color: var(--gold);
-    margin: 14px 0;
 }
 
-/* =================================
-   GOLD DIVIDER
-================================= */
 
-.gold-line {
-    width: 75px;
-    height: 1px;
-    background: var(--gold);
-    margin: 25px auto;
-}
-
-/* =================================
-   INVITATION TEXT
-================================= */
-
-.invitation-text {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 25px;
-    line-height: 1.6;
-    color: var(--dark);
-    font-weight: 600;
-}
-
-/* =================================
+/* =====================================
    MAIN FUNCTION DETAILS
-================================= */
+===================================== */
 
 .main-function {
-    margin: 25px auto;
+    margin: 28px auto;
     text-align: center;
+    color: var(--dark);
 }
 
-.main-function h2,
-.hero h2 {
-    margin-top: 15px;
+.main-function h2 {
     font-family: 'Cormorant Garamond', serif;
-    font-size: 30px;
+    font-size: 32px;
     font-weight: 700;
-    letter-spacing: 2px;
+    letter-spacing: 3px;
     color: var(--heading);
 }
 
@@ -270,54 +273,67 @@ nav a:hover {
     color: var(--secondary);
 }
 
+.main-function .venue {
+    font-size: 12px;
+    letter-spacing: 2px;
+    line-height: 1.8;
+    color: var(--dark);
+}
+
+
+/* =====================================
+   VENUE
+===================================== */
+
 .venue {
     margin-top: 12px;
     font-size: 12px;
     letter-spacing: 2px;
     color: var(--dark);
     font-weight: 700;
-    line-height: 1.8;
+    text-shadow: none;
 }
 
-/* =================================
+
+/* =====================================
    BUTTONS
-================================= */
+===================================== */
 
 .primary-button {
     display: inline-block;
-    background: var(--heading);
+    background: var(--gold);
     color: var(--white);
     border: none;
     padding: 16px 30px;
-    margin-top: 30px;
+    margin-top: 35px;
     text-decoration: none;
-    font-size: 11px;
-    font-weight: 600;
+    font-size: 10px;
     letter-spacing: 2px;
     cursor: pointer;
     transition: 0.3s;
 }
 
 .primary-button:hover {
-    background: var(--gold);
+    background: var(--dark);
 }
 
-/* =================================
+
+/* =====================================
    COUNTDOWN
-================================= */
+===================================== */
 
 .countdown-container {
-    margin-top: 50px;
-    background: rgba(250, 248, 244, 0.96);
-    padding: 22px 35px;
-    border: 1px solid var(--light-gold);
-    border-radius: 6px;
+    margin-top: 55px;
+    padding: 20px 30px;
+    background: rgba(250, 248, 244, 0.82);
+    border: 1px solid rgba(167, 131, 69, 0.35);
+    border-radius: 5px;
 }
 
 .countdown-container > p {
     font-size: 11px;
     letter-spacing: 3px;
-    margin-bottom: 20px;
+    margin-bottom: 25px;
     color: var(--dark);
     font-weight: 700;
 }
@@ -347,9 +363,10 @@ nav a:hover {
     font-weight: 700;
 }
 
-/* =================================
+
+/* =====================================
    GENERAL SECTIONS
-================================= */
+===================================== */
 
 .section-padding {
     padding: 100px 10%;
@@ -359,7 +376,7 @@ nav a:hover {
 .section-title {
     font-family: 'Cormorant Garamond', serif;
     font-size: 55px;
-    font-weight: 500;
+    font-weight: 400;
     color: var(--heading);
 }
 
@@ -372,9 +389,10 @@ nav a:hover {
     color: var(--text);
 }
 
-/* =================================
+
+/* =====================================
    EVENTS
-================================= */
+===================================== */
 
 .events {
     background: #F0EBE3;
@@ -410,27 +428,28 @@ nav a:hover {
 .event-item p {
     font-size: 13px;
     line-height: 2;
-    color: var(--dark);
-    font-weight: 500;
+    color: var(--text);
 }
 
 .event-item a {
-    color: #76552D;
+    color: #76552F;
     text-decoration: underline;
     cursor: pointer;
     font-weight: 600;
 }
 
 .event-item a:hover {
-    color: #493528;
+    color: var(--dark);
 }
 
-/* =================================
+
+/* =====================================
    RSVP
-================================= */
+===================================== */
 
 .rsvp {
     background: var(--ivory);
+    color: var(--dark);
 }
 
 .rsvp form {
@@ -441,10 +460,10 @@ nav a:hover {
 
 .rsvp label {
     display: block;
-    font-size: 13px;
-    font-weight: 600;
+    font-size: 12px;
     margin: 22px 0 10px;
     color: var(--dark);
+    font-weight: 600;
 }
 
 .rsvp input,
@@ -452,7 +471,7 @@ nav a:hover {
 .rsvp textarea {
     width: 100%;
     padding: 15px;
-    border: 1px solid #BDA984;
+    border: 1px solid #BBA98E;
     background: #FFFFFF;
     font-family: inherit;
     font-size: 13px;
@@ -460,22 +479,15 @@ nav a:hover {
     outline: none;
 }
 
-.rsvp input::placeholder,
-.rsvp textarea::placeholder {
-    color: #766B60;
-    opacity: 1;
-}
-
 .rsvp input:focus,
 .rsvp select:focus,
 .rsvp textarea:focus {
     border-color: var(--gold);
-    box-shadow: 0 0 0 2px rgba(150, 115, 66, 0.12);
 }
 
-.rsvp select option {
-    color: var(--dark);
-    background: var(--white);
+.rsvp input::placeholder,
+.rsvp textarea::placeholder {
+    color: #776B5F;
 }
 
 .rsvp textarea {
@@ -491,16 +503,16 @@ nav a:hover {
     margin-top: 20px;
     font-size: 13px;
     color: var(--dark);
-    font-weight: 600;
 }
 
-/* =================================
+
+/* =====================================
    FOOTER
-================================= */
+===================================== */
 
 footer {
     text-align: center;
-    background: #EAE2D6;
+    background: #EEE7DD;
     padding: 55px 20px;
     color: var(--dark);
 }
@@ -508,7 +520,7 @@ footer {
 footer h2 {
     font-family: 'Cormorant Garamond', serif;
     font-size: 42px;
-    font-weight: 500;
+    font-weight: 400;
     margin-bottom: 15px;
     color: var(--heading);
 }
@@ -516,13 +528,12 @@ footer h2 {
 footer p {
     font-size: 12px;
     line-height: 2;
-    color: var(--dark);
+    color: var(--text);
 }
 
 .footer-date {
     margin-top: 15px;
     letter-spacing: 3px;
-    font-weight: 600;
 }
 
 .copyright {
@@ -531,9 +542,10 @@ footer p {
     letter-spacing: 2px;
 }
 
-/* =================================
+
+/* =====================================
    MOBILE RESPONSIVENESS
-================================= */
+===================================== */
 
 @media (max-width: 700px) {
 
@@ -565,7 +577,8 @@ footer p {
 
     .hero-content {
         max-width: 100%;
-        padding: 30px 18px;
+        padding: 25px 15px;
+        background: rgba(250, 248, 244, 0.48);
     }
 
     .arabic {
@@ -573,7 +586,7 @@ footer p {
         margin-bottom: 22px;
     }
 
-    .hero .eyebrow {
+    .eyebrow {
         font-size: 12px;
         letter-spacing: 1px;
     }
@@ -583,22 +596,22 @@ footer p {
         letter-spacing: 2px;
     }
 
-    .couple-names h1,
-    .hero h1 {
-        font-size: clamp(42px, 11vw, 65px);
-    }
-
-    .person-details p {
-        font-size: 11px;
+    .hero h1,
+    .couple-names h1 {
+        font-size: clamp(45px, 11vw, 65px);
     }
 
     .invitation-text {
         font-size: 20px;
     }
 
-    .main-function h2,
-    .hero h2 {
-        font-size: 24px;
+    .person-details p {
+        font-size: 11px;
+    }
+
+    .main-function h2 {
+        font-size: 25px;
+        letter-spacing: 2px;
     }
 
     .function-title {
@@ -606,13 +619,13 @@ footer p {
     }
 
     .venue {
-        font-size: 10px;
+        font-size: 9px;
         letter-spacing: 1px;
     }
 
     .countdown-container {
-        margin-top: 35px;
-        padding: 18px 20px;
+        margin-top: 40px;
+        padding: 15px;
     }
 
     .countdown {
@@ -631,13 +644,8 @@ footer p {
         font-size: 43px;
     }
 
-    .section-description {
-        font-size: 20px;
-    }
-
     .event-item {
         gap: 20px;
-        padding: 25px 5px;
     }
 
     .event-item h3 {
@@ -646,9 +654,5 @@ footer p {
 
     .event-item p {
         font-size: 12px;
-    }
-
-    footer h2 {
-        font-size: 36px;
     }
 }
