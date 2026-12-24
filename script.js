@@ -1044,6 +1044,8 @@ document.addEventListener("visibilitychange", function() {
 
     const music = document.getElementById("weddingMusic");
     const musicToggle = document.getElementById("musicToggle");
+    const intro = document.getElementById("constellation-intro");
+    const enterButton = document.getElementById("enter-invitation");
 
     if (!music) return;
 
@@ -1066,75 +1068,7 @@ document.addEventListener("visibilitychange", function() {
     }
 
 
-    // PLAY MUSIC
-
-    function playWeddingMusic() {
-
-        const playPromise = music.play();
-
-        if (playPromise !== undefined) {
-
-            playPromise
-                .then(function () {
-
-                    userStartedMusic = true;
-
-                    updateMusicButton();
-
-                    console.log("Wedding music is playing.");
-
-                })
-                .catch(function (error) {
-
-                    updateMusicButton();
-
-                    console.log(
-                        "Music playback blocked:",
-                        error
-                    );
-
-                });
-
-        }
-
-    }
-
-
-    // ATTEMPT AUTOPLAY ON WEBSITE OPEN
-
-    playWeddingMusic();
-
-
-    // FIRST USER INTERACTION
-
-    function handleFirstInteraction(event) {
-
-        // Ignore music button itself
-        if (
-            event.target.closest &&
-            event.target.closest("#musicToggle")
-        ) {
-            return;
-        }
-
-        // Start music directly from user interaction
-        if (!userStartedMusic && music.paused) {
-
-            playWeddingMusic();
-
-        }
-
-        // Remove listeners only after successful playback
-        if (userStartedMusic) {
-
-            removeInteractionListeners();
-
-        }
-
-    }
-
-
-    // REMOVE INTERACTION LISTENERS
+    // REMOVE FIRST-INTERACTION LISTENERS
 
     function removeInteractionListeners() {
 
@@ -1165,7 +1099,74 @@ document.addEventListener("visibilitychange", function() {
     }
 
 
-    // MOBILE TOUCH
+    // PLAY MUSIC
+
+    function playWeddingMusic() {
+
+        if (!music.paused) return;
+
+        const playPromise = music.play();
+
+        if (playPromise !== undefined) {
+
+            playPromise
+                .then(function () {
+
+                    userStartedMusic = true;
+
+                    updateMusicButton();
+
+                    removeInteractionListeners();
+
+                    console.log(
+                        "Wedding music is playing."
+                    );
+
+                })
+                .catch(function (error) {
+
+                    updateMusicButton();
+
+                    console.log(
+                        "Music playback blocked:",
+                        error
+                    );
+
+                });
+
+        }
+
+    }
+
+
+    // 1. ATTEMPT AUTOPLAY AS SOON AS WEBSITE OPENS
+
+    playWeddingMusic();
+
+
+    // 2. START MUSIC ON FIRST TOUCH / CLICK ANYWHERE
+
+    function handleFirstInteraction(event) {
+
+        // Ignore the music button because it has its own handler
+        if (
+            event.target instanceof Element &&
+            event.target.closest("#musicToggle")
+        ) {
+            return;
+        }
+
+        if (!userStartedMusic && music.paused) {
+
+            // Call play() directly during the user interaction
+            playWeddingMusic();
+
+        }
+
+    }
+
+
+    // Listen for first touch, click, or keyboard interaction
 
     document.addEventListener(
         "pointerdown",
@@ -1179,17 +1180,11 @@ document.addEventListener("visibilitychange", function() {
         true
     );
 
-
-    // DESKTOP CLICK
-
     document.addEventListener(
         "click",
         handleFirstInteraction,
         true
     );
-
-
-    // KEYBOARD
 
     document.addEventListener(
         "keydown",
@@ -1198,11 +1193,7 @@ document.addEventListener("visibilitychange", function() {
     );
 
 
-    // ENTER INVITATION BUTTON
-
-    const enterButton = document.getElementById(
-        "enter-invitation"
-    );
+    // 3. START MUSIC WHEN ENTER INVITATION IS PRESSED
 
     if (enterButton) {
 
@@ -1222,7 +1213,7 @@ document.addEventListener("visibilitychange", function() {
     }
 
 
-    // MANUAL PLAY / PAUSE BUTTON
+    // 4. PLAY / PAUSE BACKUP BUTTON
 
     if (musicToggle) {
 
@@ -1250,7 +1241,7 @@ document.addEventListener("visibilitychange", function() {
     }
 
 
-    // KEEP BUTTON SYNCHRONISED
+    // 5. KEEP BUTTON TEXT SYNCHRONISED WITH MUSIC
 
     music.addEventListener(
         "play",
@@ -1267,12 +1258,20 @@ document.addEventListener("visibilitychange", function() {
 
     music.addEventListener(
         "pause",
-        updateMusicButton
+        function () {
+
+            updateMusicButton();
+
+        }
     );
 
     music.addEventListener(
         "ended",
-        updateMusicButton
+        function () {
+
+            updateMusicButton();
+
+        }
     );
 
     updateMusicButton();
