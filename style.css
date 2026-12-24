@@ -733,3 +733,10 @@ footer p {
         font-size: 32px;
     }
 }
+
+
+/* Make the religious introduction pure white */
+.hero-content .eyebrow {
+    color: #ffffff !important;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+}
