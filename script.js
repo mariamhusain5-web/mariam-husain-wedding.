@@ -1054,3 +1054,19 @@ document.addEventListener("visibilitychange", function() {
     }
 
 })();
+const music = document.getElementById("weddingMusic");
+const musicToggle = document.getElementById("musicToggle");
+
+music.volume = 0.35;
+
+musicToggle.addEventListener("click", function () {
+
+    if (music.paused) {
+        music.play();
+        musicToggle.innerHTML = "♫ Pause Music";
+    } else {
+        music.pause();
+        musicToggle.innerHTML = "♫ Play Music";
+    }
+
+});
