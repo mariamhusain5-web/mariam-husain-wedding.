@@ -704,5 +704,21 @@ footer p {
 .hero-content .family-invitation {
     color: #8B1E2D !important; /* Deep elegant red */
     text-shadow: none !important;
+} 
+
+
+/* PURE WHITE INVITATION TEXT */
+
+.hero-content .eyebrow,
+.hero-content .invitation-text,
+.hero-content .person-details h1,
+.hero-content .person-details p,
+.hero-content .with-text,
+.hero-content .main-function h2,
+.hero-content .function-title,
+.hero-content .venue {
+    color: #FFFFFF !important;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
 }
+
 
