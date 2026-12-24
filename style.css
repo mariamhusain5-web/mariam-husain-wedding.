@@ -722,3 +722,33 @@ footer p {
 }
 
 
+/* SOFT BLUR EFFECT ON BACKGROUND PHOTO */
+
+.hero {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    background-image: none !important;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: -6px;
+    z-index: -1;
+
+    background-image:
+        linear-gradient(
+            rgba(20, 20, 20, 0.18),
+            rgba(20, 20, 20, 0.22)
+        ),
+        url("./couple.jpg");
+
+    background-size: cover;
+    background-position: center 20%;
+    background-repeat: no-repeat;
+
+    filter: blur(3px);
+    transform: scale(1.02);
+}
+
