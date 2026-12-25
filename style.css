@@ -1700,3 +1700,12 @@ footer p {
     }
 
 }
+/* WEBSITE MAINTENANCE MODE */
+
+body[data-maintenance="true"] > *:not(#maintenance-screen) {
+    display: none !important;
+}
+
+body[data-maintenance="false"] #maintenance-screen {
+    display: none !important;
+}
