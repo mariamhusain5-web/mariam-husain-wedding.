@@ -1698,15 +1698,30 @@ footer p {
     opacity: 0;
     visibility: hidden;
 }
+/* =====================================
+   SOUND / MUSIC ON INTRO MESSAGE
+===================================== */
+
 #soundIntro {
     position: absolute;
     inset: 0;
-    display: flex;
+
+    display: none;
     align-items: center;
     justify-content: center;
+
+    width: 100%;
+    padding: 20px;
+
     text-align: center;
-    color: white;
-    font-size: 20px;
-    z-index: 100;
+
+    color: #E8D5B2;
+
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(20px, 4vw, 28px);
+    font-weight: 500;
+    letter-spacing: 2px;
+
+    z-index: 100002;
     pointer-events: none;
 }
