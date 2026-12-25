@@ -712,7 +712,6 @@ footer p {
     max-width: none;
     animation: weddingTicker 30s linear infinite;
     -webkit-animation: weddingTicker 30s linear infinite;
-    -webkit-transform: translate3d(0, 0, 0);
     transform: translate3d(0, 0, 0);
     will-change: transform;
 }
@@ -802,7 +801,6 @@ footer p {
     .section-padding {
         padding: 70px 5%;
     }
-
 }
 
 
@@ -842,7 +840,7 @@ footer p {
 
     .hero {
         min-height: auto;
-        padding: 35px 12px 35px;
+        padding: 35px 12px;
         background-position: center;
     }
 
@@ -1106,7 +1104,6 @@ footer p {
         overflow: hidden;
         padding: 11px 0;
         white-space: nowrap;
-        -webkit-mask-image: -webkit-linear-gradient(white, white);
     }
 
     .ticker-track {
@@ -1114,9 +1111,8 @@ footer p {
         flex-wrap: nowrap;
         width: max-content;
         max-width: none;
-        animation: weddingTicker 25s linear infinite !important;
-        -webkit-animation: weddingTicker 25s linear infinite !important;
-        -webkit-transform: translate3d(0, 0, 0);
+        animation: weddingTicker 25s linear infinite;
+        -webkit-animation: weddingTicker 25s linear infinite;
         transform: translate3d(0, 0, 0);
         will-change: transform;
     }
@@ -1136,7 +1132,6 @@ footer p {
         letter-spacing: 1px;
         white-space: nowrap;
     }
-
 }
 
 
@@ -1208,7 +1203,6 @@ footer p {
     .event-item h3 {
         font-size: 18px;
     }
-
 }
 
 
@@ -1277,26 +1271,8 @@ footer p {
 
 
 /* =====================================
-   ACCESSIBILITY
-===================================== */
-
-@media (prefers-reduced-motion: reduce) {
-
-    .ticker-track {
-        animation-duration: 30s !important;
-        -webkit-animation-duration: 30s !important;
-    }
-
-    * {
-        scroll-behavior: auto;
-    }
-
-}
-
-
-/* =========================================
    CONSTELLATION INTRODUCTION
-========================================= */
+===================================== */
 
 #constellation-intro {
     position: fixed;
@@ -1327,13 +1303,20 @@ footer p {
         visibility 1.8s ease;
 }
 
+
+/* STAR CANVAS */
+
 #star-canvas {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
     pointer-events: none;
+    z-index: 0;
 }
+
+
+/* CONSTELLATION CONTENT */
 
 .constellation-content {
     position: relative;
@@ -1345,6 +1328,15 @@ footer p {
     display: flex;
     flex-direction: column;
     align-items: center;
+
+    opacity: 0;
+    visibility: hidden;
+}
+
+#constellation-intro.started .constellation-content {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 1s ease;
 }
 
 .celestial-subtitle {
@@ -1451,6 +1443,9 @@ footer p {
     letter-spacing: 3px;
 }
 
+
+/* CONSTELLATION ANIMATIONS */
+
 @keyframes celestialText {
     from {
         opacity: 0;
@@ -1483,137 +1478,47 @@ footer p {
 }
 
 
-/* CONSTELLATION MOBILE */
-
-@media (max-width: 600px) {
-
-    .celestial-subtitle {
-        font-size: 9px;
-        letter-spacing: 3px;
-    }
-
-    .constellation-names {
-        gap: 7px;
-    }
-
-    .celestial-message {
-        max-width: 290px;
-        line-height: 1.8;
-    }
-
-    #enter-invitation {
-        padding: 14px 23px;
-        font-size: 10px;
-    }
-
-}
-
-
-/* REDUCED MOTION ACCESSIBILITY */
-
-@media (prefers-reduced-motion: reduce) {
-
-    #constellation-intro *,
-    #constellation-intro {
-        animation-duration: 0.01ms !important;
-        transition-duration: 0.01ms !important;
-    }
-
-}
-
-
 /* =====================================
-   WEDDING BACKGROUND MUSIC BUTTON
+   SOUND / MUSIC INTRO MESSAGE
 ===================================== */
 
-.music-btn {
-    position: fixed;
-    bottom: 25px;
-    right: 25px;
+#soundIntro {
+    position: absolute;
+    inset: 0;
 
-    /* Above the constellation introduction */
-    z-index: 100000;
+    display: none;
+    align-items: center;
+    justify-content: center;
 
-    background: linear-gradient(
-        135deg,
-        #967342,
-        #c5a46b
-    );
+    width: 100%;
+    height: 100%;
+    padding: 20px;
 
-    color: #FFFFFF;
+    text-align: center;
 
-    border: 1px solid #f5e6c5;
-    border-radius: 30px;
+    color: #E8D5B2;
 
-    padding: 12px 20px;
-    font-family: 'Montserrat', sans-serif;
-    font-size: 14px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(20px, 4vw, 28px);
     font-weight: 500;
-    letter-spacing: 0.5px;
+    letter-spacing: 2px;
+    line-height: 1.5;
 
-    cursor: pointer;
+    text-shadow:
+        0 0 10px rgba(232, 213, 178, 0.5),
+        0 0 25px rgba(232, 213, 178, 0.2);
 
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-
-    transition: transform 0.3s ease,
-                box-shadow 0.3s ease;
+    z-index: 5;
+    pointer-events: none;
 }
 
-.music-btn:hover {
-    transform: scale(1.05);
-
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
-}
-
-.music-btn:focus-visible {
-    outline: 2px solid #FFFFFF;
-    outline-offset: 4px;
-}
-
-
-/* MUSIC BUTTON MOBILE */
-
-@media (max-width: 600px) {
-
-    .music-btn {
-        bottom: 18px;
-        right: 15px;
-        padding: 10px 16px;
-        font-size: 12px;
-    }
-
-}
-
-/* MUSIC BUTTON - MOBILE VISIBILITY */
-.music-btn {
-    display: block !important;
-    position: fixed !important;
-    bottom: 20px !important;
-    right: 15px !important;
-    z-index: 100000 !important;
-    visibility: visible !important;
-    opacity: 1 !important;
-    pointer-events: auto !important;
-}
-
-@media (max-width: 768px) {
-    .music-btn {
-        bottom: 15px !important;
-        right: 12px !important;
-        padding: 9px 15px !important;
-        font-size: 12px !important;
-    }
-}
-/* =====================================
-   STAR SCREEN INTRO MESSAGE
-===================================== */
 
 /* =====================================
    SILVER STAR TOUCH MESSAGE
 ===================================== */
 
 #star-touch-message {
-    position: fixed;
+    position: absolute;
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
@@ -1622,7 +1527,7 @@ footer p {
     max-width: 650px;
 
     text-align: center;
-    z-index: 100001;
+    z-index: 4;
 
     font-size: clamp(22px, 3vw, 32px);
     font-weight: 500;
@@ -1653,19 +1558,46 @@ footer p {
     visibility: visible;
     pointer-events: none;
 
-    transition: opacity 0.5s ease, visibility 0.5s ease;
+    transition:
+        opacity 0.5s ease,
+        visibility 0.5s ease;
 }
+
 
 /* HIDE AFTER TOUCH */
 
 #star-touch-message.message-hidden {
     opacity: 0;
     visibility: hidden;
+    pointer-events: none;
 }
 
-/* MOBILE */
 
-@media screen and (max-width: 768px) {
+/* =====================================
+   CONSTELLATION MOBILE
+===================================== */
+
+@media (max-width: 600px) {
+
+    .celestial-subtitle {
+        font-size: 9px;
+        letter-spacing: 3px;
+    }
+
+    .constellation-names {
+        gap: 7px;
+    }
+
+    .celestial-message {
+        max-width: 290px;
+        line-height: 1.8;
+    }
+
+    #enter-invitation {
+        padding: 14px 23px;
+        font-size: 10px;
+    }
+
     #star-touch-message {
         width: 90%;
         max-width: 450px;
@@ -1673,55 +1605,98 @@ footer p {
         letter-spacing: 1px;
         padding: 0 12px;
     }
-}
-/* KEEP CONSTELLATION CONTENT HIDDEN UNTIL TOUCH */
 
-#constellation-intro:not(.started) .constellation-content {
-    opacity: 0 !important;
-    visibility: hidden !important;
 }
 
-#constellation-intro.started .constellation-content {
-    opacity: 1 !important;
-    visibility: visible !important;
-    transition: opacity 1s ease;
-}
 
-/* KEEP TOUCH MESSAGE VISIBLE UNTIL TOUCH */
-
-#star-touch-message {
-    opacity: 1;
-    visibility: visible;
-}
-
-#star-touch-message.message-hidden {
-    opacity: 0;
-    visibility: hidden;
-}
 /* =====================================
-   SOUND / MUSIC ON INTRO MESSAGE
+   WEDDING BACKGROUND MUSIC BUTTON
 ===================================== */
 
-#soundIntro {
-    position: absolute;
-    inset: 0;
+.music-btn {
+    display: block;
+    position: fixed;
+    bottom: 20px;
+    right: 15px;
 
-    display: none;
-    align-items: center;
-    justify-content: center;
+    z-index: 100001;
 
-    width: 100%;
-    padding: 20px;
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
 
-    text-align: center;
+    background: linear-gradient(
+        135deg,
+        #967342,
+        #c5a46b
+    );
 
-    color: #E8D5B2;
+    color: #FFFFFF;
 
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(20px, 4vw, 28px);
+    border: 1px solid #f5e6c5;
+    border-radius: 30px;
+
+    padding: 12px 20px;
+
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
     font-weight: 500;
-    letter-spacing: 2px;
+    letter-spacing: 0.5px;
 
-    z-index: 100002;
-    pointer-events: none;
+    cursor: pointer;
+
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.music-btn:hover {
+    transform: scale(1.05);
+
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.music-btn:focus-visible {
+    outline: 2px solid #FFFFFF;
+    outline-offset: 4px;
+}
+
+
+/* MUSIC BUTTON MOBILE */
+
+@media (max-width: 768px) {
+
+    .music-btn {
+        bottom: 15px;
+        right: 12px;
+        padding: 9px 15px;
+        font-size: 12px;
+    }
+
+}
+
+
+/* =====================================
+   ACCESSIBILITY
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .ticker-track {
+        animation-duration: 30s !important;
+        -webkit-animation-duration: 30s !important;
+    }
+
+    #constellation-intro *,
+    #constellation-intro {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    * {
+        scroll-behavior: auto;
+    }
+
 }
