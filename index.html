@@ -1,10 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <meta name="description" content="Join Mariam and Husain in celebrating their wedding.">
 
     <title>Mariam &amp; Husain | Wedding Invitation</title>
@@ -26,18 +26,20 @@
 
 <div id="constellation-intro">
 
-    <!-- FIRST MESSAGE: SOUND ON -->
+    <!-- FIRST MESSAGE: SOUND INTRO -->
     <div id="soundIntro">
         🔊 Sound / Music On
     </div>
 
     <!-- SECOND MESSAGE: TOUCH STAR -->
     <div id="star-touch-message">
-        Touch a Shooting Star to Begin the Celebration ✨
+        ✨ Touch a Shooting Star to Begin the Celebration ✨
     </div>
 
+    <!-- STAR ANIMATION CANVAS -->
     <canvas id="star-canvas"></canvas>
 
+    <!-- CONSTELLATION CONTENT -->
     <div class="constellation-content">
 
         <p class="celestial-subtitle">
@@ -66,37 +68,6 @@
 
     </div>
 
-</div>
-
-    <canvas id="star-canvas"></canvas>
-
-    <div class="constellation-content">
-
-        <p class="celestial-subtitle">
-            A BEAUTIFUL BEGINNING
-        </p>
-
-        <div class="constellation-names">
-            <span>Mariam</span>
-            <span class="ampersand">&amp;</span>
-            <span>Husain</span>
-        </div>
-
-        <div class="celestial-divider"></div>
-
-        <p class="celestial-message">
-            Some stars are destined to shine together.
-        </p>
-
-        <button id="enter-invitation" type="button">
-            ENTER INVITATION <span>✦</span>
-        </button>
-
-        <p class="tap-instruction">
-            A CELEBRATION WRITTEN IN THE STARS
-        </p>
-
-    </div>
 </div>
 
 
@@ -153,7 +124,6 @@
             <span>✦ WE LOOK FORWARD TO CELEBRATING WITH YOU ✦</span>
 
         </div>
-
 
         <!-- DUPLICATE FOR CONTINUOUS ANIMATION -->
 
@@ -236,7 +206,6 @@
             on the auspicious occasion of the wedding ceremony of their beloved
         </p>
 
-
         <!-- BRIDE -->
 
         <div class="person-details">
@@ -259,9 +228,7 @@
 
         </div>
 
-
         <h2 class="ampersand">&amp;</h2>
-
 
         <!-- GROOM -->
 
@@ -278,9 +245,7 @@
 
         </div>
 
-
         <div class="gold-line"></div>
-
 
         <!-- BRIDE'S MAIN FUNCTION -->
 
@@ -297,7 +262,6 @@
 
         </div>
 
-
         <!-- GROOM'S MAIN FUNCTION -->
 
         <div class="main-function">
@@ -313,13 +277,11 @@
 
         </div>
 
-
         <a href="#events" class="primary-button">
             EXPLORE EVENTS
         </a>
 
     </div>
-
 
     <!-- COUNTDOWN -->
 
@@ -375,7 +337,6 @@
         in celebrating these special moments.
     </p>
 
-
     <!-- BRIDE'S SIDE -->
 
     <div class="family-events">
@@ -389,7 +350,6 @@
             <div class="small-gold-line"></div>
 
         </div>
-
 
         <div class="event-list">
 
@@ -410,7 +370,6 @@
                 </div>
 
             </article>
-
 
             <article class="event-item">
 
@@ -435,7 +394,6 @@
                 </div>
 
             </article>
-
 
             <article class="event-item">
 
@@ -465,7 +423,6 @@
 
     </div>
 
-
     <!-- GROOM'S SIDE -->
 
     <div class="family-events groom-events">
@@ -479,7 +436,6 @@
             <div class="small-gold-line"></div>
 
         </div>
-
 
         <div class="event-list">
 
@@ -507,7 +463,6 @@
 
             </article>
 
-
             <article class="event-item">
 
                 <p class="event-number">05</p>
@@ -532,7 +487,6 @@
 
             </article>
 
-
             <article class="event-item">
 
                 <p class="event-number">06</p>
@@ -544,7 +498,6 @@
                 </div>
 
             </article>
-
 
             <article class="event-item">
 
@@ -569,7 +522,6 @@
                 </div>
 
             </article>
-
 
             <article class="event-item">
 
@@ -619,7 +571,6 @@
         Kindly confirm your attendance.
     </p>
 
-
     <form id="rsvpForm">
 
         <label for="guestName">Full Name</label>
@@ -631,19 +582,15 @@
             required
         >
 
-
         <label for="attendance">Will you be joining us?</label>
 
         <select id="attendance" required>
 
             <option value="">Select your response</option>
-
             <option value="Joyfully Accepts">Joyfully Accepts</option>
-
             <option value="Regretfully Declines">Regretfully Declines</option>
 
         </select>
-
 
         <label for="guests">Number of Attendees</label>
 
@@ -656,7 +603,6 @@
             required
         >
 
-
         <label for="message">Personal Message (Optional)</label>
 
         <textarea
@@ -664,13 +610,11 @@
             placeholder="Leave a message for the couple..."
         ></textarea>
 
-
         <button type="submit" class="primary-button">
             SUBMIT RSVP
         </button>
 
     </form>
-
 
     <p id="responseMessage"></p>
 
