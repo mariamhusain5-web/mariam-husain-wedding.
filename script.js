@@ -484,6 +484,10 @@ document.addEventListener("visibilitychange", function() {
             "star-touch-message"
         );
 
+        const soundIntro = document.getElementById(
+            "soundIntro"
+        );
+
         if (!intro || !canvas || !enterButton) return;
 
         const ctx = canvas.getContext("2d");
@@ -515,6 +519,41 @@ document.addEventListener("visibilitychange", function() {
 
 
         // ======================================
+        // INTRO MESSAGE SEQUENCE
+        // ======================================
+
+        // Initially show Sound / Music On
+        if (soundIntro) {
+            soundIntro.style.display = "flex";
+        }
+
+        // Keep touch message hidden initially
+        if (touchMessage) {
+            touchMessage.classList.add("message-hidden");
+        }
+
+        // After exactly 3 seconds, show touch message
+        const introMessageTimer = setTimeout(function() {
+
+            if (
+                !celebrationStarted &&
+                !isClosed
+            ) {
+
+                if (soundIntro) {
+                    soundIntro.style.display = "none";
+                }
+
+                if (touchMessage) {
+                    touchMessage.classList.remove("message-hidden");
+                }
+
+            }
+
+        }, 3000);
+
+
+        // ======================================
         // START CELEBRATION ON FIRST INTERACTION
         // ======================================
 
@@ -533,16 +572,24 @@ document.addEventListener("visibilitychange", function() {
 
             celebrationStarted = true;
 
+            // Stop the introductory message timer
+            clearTimeout(introMessageTimer);
+
+            // Hide Sound / Music On
+            if (soundIntro) {
+                soundIntro.style.display = "none";
+            }
+
+            // Hide Touch a Shooting Star message
+            if (touchMessage) {
+                touchMessage.classList.add("message-hidden");
+            }
+
             // Start animation timing from the actual touch
             startTime = performance.now();
 
             // Reveal the constellation content
             intro.classList.add("started");
-
-            // Hide the introductory message
-            if (touchMessage) {
-                touchMessage.classList.add("message-hidden");
-            }
 
             console.log(
                 "Mariam & Husain celebration has begun!"
@@ -918,22 +965,6 @@ document.addEventListener("visibilitychange", function() {
 
             });
 
-            // ==========================================
-// SOUND ON INTRO MESSAGE (3 SECONDS)
-// ==========================================
-
-const soundIntro = document.getElementById("soundIntro");
-const touchStarMessage = document.getElementById("touchStarMessage");
-
-soundIntro.style.display = "flex";
-touchStarMessage.style.display = "none";
-
-setTimeout(() => {
-    soundIntro.style.display = "none";
-    touchStarMessage.style.display = "flex";
-}, 3000);
-
-
 
             // SHOOTING STARS APPEAR OCCASIONALLY
 
@@ -1061,6 +1092,18 @@ setTimeout(() => {
 
             isClosed = true;
 
+            // Stop the introductory timer
+            clearTimeout(introMessageTimer);
+
+            // Hide both messages
+            if (soundIntro) {
+                soundIntro.style.display = "none";
+            }
+
+            if (touchMessage) {
+                touchMessage.classList.add("message-hidden");
+            }
+
             intro.classList.add(
                 "intro-hidden"
             );
@@ -1093,25 +1136,30 @@ setTimeout(() => {
 
         // ======================================
         // FIRST TOUCH / CLICK / TAP
+        // DESKTOP + MOBILE
         // ======================================
 
-      // ======================================
-// FIRST TOUCH / CLICK / TAP - DESKTOP + MOBILE
-// ======================================
+        intro.addEventListener("pointerdown", function(event) {
 
-intro.addEventListener("pointerdown", function(event) {
-    if (event.button !== 0 && event.pointerType === "mouse") {
-        return;
-    }
+            if (
+                event.button !== 0 &&
+                event.pointerType === "mouse"
+            ) {
+                return;
+            }
 
-    beginCelebration(event);
-});
+            beginCelebration(event);
 
-intro.addEventListener("click", function(event) {
-    if (!celebrationStarted) {
-        beginCelebration(event);
-    }
-});
+        });
+
+        intro.addEventListener("click", function(event) {
+
+            if (!celebrationStarted) {
+                beginCelebration(event);
+            }
+
+        });
+
 
         // ======================================
         // START ANIMATION
@@ -1436,4 +1484,3 @@ intro.addEventListener("click", function(event) {
     updateMusicButton();
 
 })();
-
