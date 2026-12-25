@@ -918,6 +918,22 @@ document.addEventListener("visibilitychange", function() {
 
             });
 
+            // ==========================================
+// SOUND ON INTRO MESSAGE (3 SECONDS)
+// ==========================================
+
+const soundIntro = document.getElementById("soundIntro");
+const touchStarMessage = document.getElementById("touchStarMessage");
+
+soundIntro.style.display = "flex";
+touchStarMessage.style.display = "none";
+
+setTimeout(() => {
+    soundIntro.style.display = "none";
+    touchStarMessage.style.display = "flex";
+}, 3000);
+
+
 
             // SHOOTING STARS APPEAR OCCASIONALLY
 
@@ -1421,17 +1437,3 @@ intro.addEventListener("click", function(event) {
 
 })();
 
-// ==========================================
-// SOUND ON INTRO MESSAGE (3 SECONDS)
-// ==========================================
-
-const soundIntro = document.getElementById("soundIntro");
-const touchStarMessage = document.getElementById("touchStarMessage");
-
-soundIntro.style.display = "flex";
-touchStarMessage.style.display = "none";
-
-setTimeout(() => {
-    soundIntro.style.display = "none";
-    touchStarMessage.style.display = "flex";
-}, 3000);
