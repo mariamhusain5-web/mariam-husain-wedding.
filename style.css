@@ -1700,12 +1700,181 @@ footer p {
     }
 
 }
-/* WEBSITE MAINTENANCE MODE */
+
+
+/* =====================================
+   WEBSITE UNDER DEVELOPMENT
+===================================== */
+
+/* Hidden when maintenance mode is OFF */
+
+#maintenance-screen {
+    display: none;
+}
+
+/* Maintenance mode ON */
+
+body[data-maintenance="true"] {
+    overflow: hidden !important;
+}
+
+body[data-maintenance="true"] #maintenance-screen {
+    position: fixed !important;
+    inset: 0 !important;
+
+    z-index: 99999999 !important;
+
+    display: flex !important;
+    justify-content: center;
+    align-items: center;
+
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    padding: 25px;
+    box-sizing: border-box;
+
+    text-align: center;
+
+    background:
+        radial-gradient(
+            circle at 50% 45%,
+            rgba(70, 91, 145, 0.35),
+            transparent 55%
+        ),
+        linear-gradient(
+            135deg,
+            #080F20,
+            #142442,
+            #080F20
+        );
+
+    color: #FAF8F4;
+}
+
+/* Hide every other direct child of BODY */
 
 body[data-maintenance="true"] > *:not(#maintenance-screen) {
     display: none !important;
 }
 
-body[data-maintenance="false"] #maintenance-screen {
-    display: none !important;
+/* Maintenance screen content */
+
+.maintenance-content {
+    width: 100%;
+    max-width: 550px;
+    animation: maintenanceFade 1.5s ease;
+}
+
+.maintenance-star {
+    font-size: 48px;
+    color: #D8BD82;
+    margin-bottom: 25px;
+
+    animation: maintenanceGlow 2s infinite alternate;
+}
+
+.maintenance-content h1 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: clamp(30px, 5vw, 46px);
+    font-weight: 500;
+    line-height: 1.25;
+
+    color: #E8D3A3;
+    margin-bottom: 20px;
+}
+
+.maintenance-line {
+    width: 100px;
+    height: 1px;
+    background: #B99A61;
+    margin: 20px auto 25px;
+}
+
+.maintenance-content p {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 15px;
+    line-height: 1.9;
+
+    color: #F5F0E8;
+    margin-bottom: 25px;
+}
+
+.maintenance-content h3 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 22px;
+    font-weight: 500;
+
+    color: #E8D3A3;
+    margin-bottom: 12px;
+}
+
+.maintenance-content span {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    color: #D9DCE5;
+}
+
+.maintenance-names {
+    margin-top: 35px;
+
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 30px;
+
+    color: #E8D3A3;
+}
+
+.maintenance-heart {
+    color: #D8BD82;
+    font-size: 24px;
+    margin-top: 10px;
+}
+
+
+/* MAINTENANCE ANIMATIONS */
+
+@keyframes maintenanceFade {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes maintenanceGlow {
+    from {
+        opacity: 0.55;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+
+/* MAINTENANCE MOBILE */
+
+@media (max-width: 480px) {
+
+    .maintenance-content {
+        max-width: 100%;
+    }
+
+    .maintenance-content p {
+        font-size: 14px;
+    }
+
+    .maintenance-content h1 {
+        font-size: 32px;
+    }
+
+    .maintenance-names {
+        font-size: 27px;
+    }
+
 }
