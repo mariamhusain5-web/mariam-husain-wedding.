@@ -1,12 +1,14 @@
 
-// ==========================================
-// MARIAM & HUSAIN WEDDING WEBSITE
-// ==========================================
+/* ==========================================
+   MARIAM & HUSAIN WEDDING WEBSITE
+   COMPLETE JAVASCRIPT
+   WHATSAPP RSVP VERSION
+========================================== */
 
 
-// ==========================================
-// 1. WEDDING COUNTDOWN
-// ==========================================
+/* ==========================================
+   1. WEDDING COUNTDOWN
+========================================== */
 
 const weddingDate = new Date("March 12, 2027 00:00:00").getTime();
 
@@ -62,104 +64,186 @@ updateCountdown();
 setInterval(updateCountdown, 1000);
 
 
-// ==========================================
-// 2. GOOGLE SHEETS DATABASE
-// ==========================================
+/* ==========================================
+   2. WHATSAPP RSVP CONFIGURATION
+========================================== */
 
-const scriptURL = "https://script.google.com/macros/s/AKfycbzjk9sctlUyNdO1c_kdmaCAGx1eFkG3pIAzUUnjvOKYoLOdWmy9l2kDXAMr3EiiMKAJ/exec";
+// Enter the receiving WhatsApp number.
+// Use country code, without + or spaces.
+
+const WHATSAPP_NUMBER = "91XXXXXXXXXX";
 
 
-// ==========================================
-// 3. RSVP FORM CONNECTION
-// ==========================================
+/* ==========================================
+   3. WHATSAPP RSVP FORM CONNECTION
+========================================== */
 
 const rsvpForm = document.getElementById("rsvpForm");
 
 if (rsvpForm) {
 
-    rsvpForm.addEventListener("submit", async function(event) {
+    rsvpForm.addEventListener("submit", function(event) {
 
         event.preventDefault();
 
-        const submitButton = rsvpForm.querySelector("button");
+        const submitButton =
+            rsvpForm.querySelector('button[type="submit"]') ||
+            rsvpForm.querySelector("button");
 
         const responseMessage =
             document.getElementById("responseMessage");
 
+        const guestName =
+            document.getElementById("guestName");
+
+        const attendance =
+            document.getElementById("attendance");
+
+        const guests =
+            document.getElementById("guests");
+
+        const message =
+            document.getElementById("message");
+
+
+        // Collect guest information
+
         const guestData = {
 
-            name: document.getElementById("guestName").value.trim(),
+            name: guestName ? guestName.value.trim() : "",
 
-            attendance: document.getElementById("attendance").value,
+            attendance: attendance ? attendance.value : "",
 
-            guests: document.getElementById("guests").value,
+            guests: guests ? guests.value : "",
 
-            message: document.getElementById("message").value.trim()
+            message: message ? message.value.trim() : ""
 
         };
+
+
+        // Validate required fields
 
         if (!guestData.name || !guestData.attendance) {
 
             if (responseMessage) {
+
                 responseMessage.textContent =
-                    "Please complete all required fields.";
+                    "Please enter your name and attendance response.";
+
+                responseMessage.style.color = "#b00020";
+
             }
 
             return;
         }
 
-        if (submitButton) {
-            submitButton.disabled = true;
-            submitButton.textContent = "SUBMITTING...";
+
+        // Validate WhatsApp number
+
+        if (
+            !/^\d{10,15}$/.test(WHATSAPP_NUMBER) ||
+            WHATSAPP_NUMBER === "918435981465"
+        ) {
+
+            if (responseMessage) {
+
+                responseMessage.textContent =
+                    "Please configure the WhatsApp receiving number.";
+
+                responseMessage.style.color = "#b00020";
+
+            }
+
+            return;
         }
+
+
+        // Build WhatsApp RSVP message
+
+        const whatsappMessage =
+
+`*MARIAM & HUSAIN*
+*WEDDING RSVP*
+
+━━━━━━━━━━━━━━━━━━
+
+*GUEST DETAILS*
+
+Name: ${guestData.name}
+
+Attendance: ${guestData.attendance}
+
+Number of Guests: ${guestData.guests || "Not specified"}
+
+Personal Message:
+${guestData.message || "No additional message"}
+
+━━━━━━━━━━━━━━━━━━
+
+Thank you!`;
+
+
+        // Create WhatsApp URL
+
+        const whatsappURL =
+            "https://wa.me/" +
+            WHATSAPP_NUMBER +
+            "?text=" +
+            encodeURIComponent(whatsappMessage);
+
+
+        // Update button
+
+        if (submitButton) {
+
+            submitButton.disabled = true;
+
+            submitButton.textContent = "OPENING WHATSAPP...";
+
+        }
+
 
         if (responseMessage) {
-            responseMessage.textContent = "";
+
+            responseMessage.textContent =
+                "Opening WhatsApp. Please press SEND to confirm your RSVP.";
+
+            responseMessage.style.color = "#54745a";
+
         }
 
-        try {
 
-            await fetch(scriptURL, {
+        // Open WhatsApp
 
-                method: "POST",
+        const whatsappWindow = window.open(
+            whatsappURL,
+            "_blank"
+        );
 
-                mode: "no-cors",
 
-                headers: {
-                    "Content-Type": "text/plain;charset=utf-8"
-                },
+        // Handle popup blocking
 
-                body: JSON.stringify(guestData)
-
-            });
+        if (!whatsappWindow) {
 
             if (responseMessage) {
-                responseMessage.textContent =
-                    "Thank you, " + guestData.name +
-                    "! Your response has been sent. Please contact us if you need to confirm your RSVP.";
-            }
 
-            rsvpForm.reset();
+                responseMessage.innerHTML =
+                    'WhatsApp could not open automatically. ' +
+                    '<a href="' + whatsappURL + '" target="_blank" rel="noopener noreferrer">' +
+                    'Click here to send your RSVP on WhatsApp.</a>';
+
+            }
 
         }
 
-        catch (error) {
 
-            if (responseMessage) {
-                responseMessage.textContent =
-                    "Unable to send your response. Please try again.";
-            }
+        // Restore button
 
-            console.error("RSVP submission error:", error);
+        if (submitButton) {
 
-        }
+            submitButton.disabled = false;
 
-        finally {
-
-            if (submitButton) {
-                submitButton.disabled = false;
-                submitButton.textContent = "SUBMIT RSVP";
-            }
+            submitButton.textContent = "SUBMIT RSVP";
 
         }
 
@@ -168,10 +252,10 @@ if (rsvpForm) {
 }
 
 
-// ==========================================
-// 4. LIVE WEDDING WEATHER
-// BHOPAL & UJJAIN
-// ==========================================
+/* ==========================================
+   4. LIVE WEDDING WEATHER
+   BHOPAL & UJJAIN
+========================================== */
 
 async function loadWeddingWeather() {
 
@@ -414,9 +498,9 @@ async function loadWeddingWeather() {
 }
 
 
-// ==========================================
-// 5. AUTOMATIC WEATHER REFRESH
-// ==========================================
+/* ==========================================
+   5. AUTOMATIC WEATHER REFRESH
+========================================== */
 
 loadWeddingWeather();
 
@@ -434,10 +518,10 @@ document.addEventListener("visibilitychange", function() {
 });
 
 
-// ==========================================
-// 6. MARIAM & HUSAIN CONSTELLATION
-// SOUND INTRO + TOUCH TO BEGIN
-// ==========================================
+/* ==========================================
+   6. MARIAM & HUSAIN CONSTELLATION
+   SOUND INTRO + TOUCH TO BEGIN
+========================================== */
 
 (function () {
 
@@ -491,9 +575,7 @@ document.addEventListener("visibilitychange", function() {
         document.body.style.overflow = "hidden";
 
 
-        // ======================================
-        // SOUND INTRO MESSAGE - EXACTLY 3 SECONDS
-        // ======================================
+        // SOUND INTRO MESSAGE - 3 SECONDS
 
         if (soundIntro && touchMessage) {
 
@@ -520,9 +602,7 @@ document.addEventListener("visibilitychange", function() {
         }
 
 
-        // ======================================
         // START CELEBRATION ON FIRST INTERACTION
-        // ======================================
 
         function beginCelebration(event) {
 
@@ -557,9 +637,7 @@ document.addEventListener("visibilitychange", function() {
         }
 
 
-        // ======================================
         // CANVAS RESIZE
-        // ======================================
 
         function resizeCanvas() {
 
@@ -585,9 +663,7 @@ document.addEventListener("visibilitychange", function() {
         }
 
 
-        // ======================================
         // BACKGROUND STARS
-        // ======================================
 
         function createStars() {
 
@@ -620,9 +696,7 @@ document.addEventListener("visibilitychange", function() {
         }
 
 
-        // ======================================
         // MILKY WAY EFFECT
-        // ======================================
 
         function drawMilkyWay() {
 
@@ -658,9 +732,7 @@ document.addEventListener("visibilitychange", function() {
         }
 
 
-        // ======================================
         // SHOOTING STARS
-        // ======================================
 
         function createShootingStar() {
 
@@ -777,9 +849,7 @@ document.addEventListener("visibilitychange", function() {
         }
 
 
-        // ======================================
         // TWO MAIN CONSTELLATION STARS
-        // ======================================
 
         function getConstellationPoints() {
 
@@ -800,9 +870,7 @@ document.addEventListener("visibilitychange", function() {
         }
 
 
-        // ======================================
         // GLOWING STAR DRAWING
-        // ======================================
 
         function drawMainStar(
             x,
@@ -871,9 +939,7 @@ document.addEventListener("visibilitychange", function() {
         }
 
 
-        // ======================================
         // MAIN ANIMATION
-        // ======================================
 
         function animate(now) {
 
@@ -1017,9 +1083,7 @@ document.addEventListener("visibilitychange", function() {
         }
 
 
-        // ======================================
         // ENTER WEDDING INVITATION
-        // ======================================
 
         function enterInvitation() {
 
@@ -1061,9 +1125,7 @@ document.addEventListener("visibilitychange", function() {
         );
 
 
-        // ======================================
         // FIRST TOUCH / CLICK / TAP
-        // ======================================
 
         intro.addEventListener("pointerdown", function(event) {
 
@@ -1087,9 +1149,7 @@ document.addEventListener("visibilitychange", function() {
         });
 
 
-        // ======================================
         // START ANIMATION
-        // ======================================
 
         window.addEventListener(
             "resize",
@@ -1122,10 +1182,10 @@ document.addEventListener("visibilitychange", function() {
 })();
 
 
-// ==========================================
-// 7. WEDDING BACKGROUND MUSIC
-// AUTOPLAY + FIRST TOUCH + MUSIC BUTTON
-// ==========================================
+/* ==========================================
+   7. WEDDING BACKGROUND MUSIC
+   AUTOPLAY + FIRST TOUCH + MUSIC BUTTON
+========================================== */
 
 (function () {
 
